@@ -1,0 +1,213 @@
+schema_version: "1.0.0"
+record_type: analytics_catalog
+owner: analytics_owner
+pseudonym_secret_name: ANALYTICS_PSEUDONYM_SECRET
+privacy_threshold: 25
+retention_days: 730
+notes: >-
+  Standard analytics events cover the session, action, resource, inventory,
+  progression, quest, achievement, ad, purchase, offer, experiment, match,
+  social, sync, error, and performance domains. Client events are untrusted;
+  server-authored business events are the authority for economy and purchase
+  analysis. Custom studio events must register a schema before ingestion.
+events:
+  - name: session_start
+    domain: session
+    trusted_sources: [client, server]
+    fields:
+      session_id: string
+      client_version: string
+      platform: string
+  - name: session_end
+    domain: session
+    trusted_sources: [client, server]
+    fields:
+      session_id: string
+      duration_ms: integer
+  - name: action_performed
+    domain: action
+    trusted_sources: [client, server]
+    fields:
+      action_id: string
+      outcome: string
+  - name: resource_changed
+    domain: resource
+    trusted_sources: [server]
+    fields:
+      resource_id: string
+      delta: integer
+      balance: integer
+  - name: inventory_changed
+    domain: inventory
+    trusted_sources: [server]
+    fields:
+      item_id: string
+      delta: integer
+  - name: progression_event
+    domain: progression
+    trusted_sources: [client, server]
+    fields:
+      node_id: string
+      status: string
+  - name: quest_event
+    domain: quest
+    trusted_sources: [client, server]
+    fields:
+      quest_id: string
+      status: string
+  - name: achievement_event
+    domain: achievement
+    trusted_sources: [client, server]
+    fields:
+      achievement_id: string
+      status: string
+  - name: ad_opportunity
+    domain: ad
+    trusted_sources: [client]
+    fields:
+      placement: string
+      shown: boolean
+  - name: ad_rewarded
+    domain: ad
+    trusted_sources: [server]
+    fields:
+      placement: string
+      reward_id: string
+  - name: purchase_completed
+    domain: purchase
+    trusted_sources: [server]
+    fields:
+      sku: string
+      price_amount: integer
+      currency: string
+      receipt_id: string
+  - name: offer_exposed
+    domain: offer
+    trusted_sources: [client, server]
+    fields:
+      offer_id: string
+  - name: experiment_exposed
+    domain: experiment
+    trusted_sources: [client, server]
+    fields:
+      experiment_id: string
+      variant: string
+      layer: string
+  - name: match_event
+    domain: match
+    trusted_sources: [client, server]
+    fields:
+      match_id: string
+      status: string
+  - name: social_event
+    domain: social
+    trusted_sources: [client, server]
+    fields:
+      kind: string
+      target: string
+  - name: sync_completed
+    domain: sync
+    trusted_sources: [server]
+    fields:
+      device_id: string
+      accepted_sequence: integer
+  - name: economy_transaction
+    domain: resource
+    trusted_sources: [server]
+    fields:
+      transaction_id: string
+      receipt_id: string
+      status: string
+  - name: error_reported
+    domain: error
+    trusted_sources: [client, server]
+    fields:
+      code: string
+      message: string
+  - name: performance_sample
+    domain: performance
+    trusted_sources: [client, server]
+    fields:
+      metric: string
+      value_ms: integer
+business_mappings:
+  # Business (server) events feed the analytics lake. Field expressions are
+  # `payload:<field>` or `literal:<value>`; envelope context is added by the
+  # mapper. Only events whose payload can honestly fill the target's required
+  # fields are mapped.
+  - business_event: achievement.progressed.v1
+    analytics_event: achievement_event
+    field_map:
+      achievement_id: "payload:achievement_id"
+      status: "literal:progressed"
+  - business_event: achievement.unlocked.v1
+    analytics_event: achievement_event
+    field_map:
+      achievement_id: "payload:achievement_id"
+      status: "literal:unlocked"
+  - business_event: economy.action_committed.v1
+    analytics_event: economy_transaction
+    field_map:
+      transaction_id: "payload:transaction_id"
+      receipt_id: "payload:receipt_id"
+      status: "payload:status"
+  - business_event: inventory.item_history.v1
+    analytics_event: inventory_changed
+    field_map:
+      item_id: "payload:item_id"
+      delta: "payload:delta"
+  - business_event: match.state_changed.v1
+    analytics_event: match_event
+    field_map:
+      match_id: "payload:match_id"
+      status: "payload:status"
+  - business_event: notification.reward_claimed.v1
+    analytics_event: action_performed
+    field_map:
+      action_id: "payload:action_id"
+      outcome: "literal:reward_claimed"
+  - business_event: progression.node_unlocked.v1
+    analytics_event: progression_event
+    field_map:
+      node_id: "payload:node_id"
+      status: "literal:unlocked"
+  - business_event: progression.node_completed.v1
+    analytics_event: progression_event
+    field_map:
+      node_id: "payload:node_id"
+      status: "literal:completed"
+  - business_event: quest.started.v1
+    analytics_event: quest_event
+    field_map:
+      quest_id: "payload:quest_id"
+      status: "literal:started"
+  - business_event: quest.objective_completed.v1
+    analytics_event: quest_event
+    field_map:
+      quest_id: "payload:quest_id"
+      status: "literal:objective_completed"
+  - business_event: quest.completed.v1
+    analytics_event: quest_event
+    field_map:
+      quest_id: "payload:quest_id"
+      status: "literal:completed"
+  - business_event: quest.claimed.v1
+    analytics_event: quest_event
+    field_map:
+      quest_id: "payload:quest_id"
+      status: "literal:claimed"
+  - business_event: social.friend_added.v1
+    analytics_event: social_event
+    field_map:
+      kind: "literal:friend_added"
+      target: "payload:friend_id"
+  - business_event: sync.committed.v1
+    analytics_event: sync_completed
+    field_map:
+      device_id: "payload:device_id"
+      accepted_sequence: "payload:accepted_sequence"
+  - business_event: timer.fired.v1
+    analytics_event: action_performed
+    field_map:
+      action_id: "payload:action_id"
+      outcome: "literal:timer_fired"

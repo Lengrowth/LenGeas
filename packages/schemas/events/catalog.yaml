@@ -47,7 +47,7 @@ events:
     partition: player
     retention_days: 30
     pii_class: pseudonymous
-    analytics: achievement
+    analytics: achievement_event
     owner: game_systems_owner
     dashboard: progression-quests
     replay: outbox-replay
@@ -60,7 +60,7 @@ events:
     partition: player
     retention_days: 365
     pii_class: pseudonymous
-    analytics: achievement
+    analytics: achievement_event
     owner: game_systems_owner
     dashboard: progression-quests
     replay: outbox-replay
@@ -115,7 +115,7 @@ events:
     partition: player
     retention_days: 365
     pii_class: pseudonymous
-    analytics: inventory
+    analytics: null
     owner: economy_owner
     dashboard: economy-ledger
     replay: outbox-replay
@@ -156,7 +156,7 @@ events:
     partition: player
     retention_days: 730
     pii_class: pseudonymous
-    analytics: economy_action
+    analytics: economy_transaction
     owner: economy_owner
     dashboard: economy-ledger
     replay: outbox-replay
@@ -173,7 +173,7 @@ events:
     partition: player
     retention_days: 365
     pii_class: pseudonymous
-    analytics: purchase
+    analytics: null
     owner: economy_owner
     dashboard: entitlements
     replay: outbox-replay
@@ -212,7 +212,7 @@ events:
     partition: player
     retention_days: 90
     pii_class: pseudonymous
-    analytics: session
+    analytics: null
     owner: identity_owner
     dashboard: identity-lifecycle
     replay: outbox-replay
@@ -224,7 +224,7 @@ events:
     partition: player
     retention_days: 90
     pii_class: pseudonymous
-    analytics: session
+    analytics: null
     owner: identity_owner
     dashboard: identity-lifecycle
     replay: outbox-replay
@@ -236,7 +236,7 @@ events:
     partition: player
     retention_days: 365
     pii_class: pseudonymous
-    analytics: session
+    analytics: null
     owner: identity_owner
     dashboard: identity-lifecycle
     replay: outbox-replay
@@ -276,7 +276,7 @@ events:
     partition: player
     retention_days: 730
     pii_class: pseudonymous
-    analytics: inventory
+    analytics: inventory_changed
     owner: economy_owner
     dashboard: economy-ledger
     replay: outbox-replay
@@ -290,7 +290,7 @@ events:
     partition: player
     retention_days: 90
     pii_class: none
-    analytics: offer
+    analytics: null
     owner: liveops_owner
     dashboard: liveops
     replay: outbox-replay
@@ -317,7 +317,7 @@ events:
     partition: player
     retention_days: 90
     pii_class: none
-    analytics: offer
+    analytics: null
     owner: liveops_owner
     dashboard: liveops
     replay: outbox-replay
@@ -344,7 +344,7 @@ events:
     partition: match
     retention_days: 30
     pii_class: pseudonymous
-    analytics: match
+    analytics: match_event
     owner: multiplayer_owner
     dashboard: matches
     replay: broker-replay
@@ -401,7 +401,7 @@ events:
     partition: player
     retention_days: 365
     pii_class: pseudonymous
-    analytics: economy_action
+    analytics: action_performed
     owner: economy_owner
     dashboard: notifications
     replay: outbox-replay
@@ -465,7 +465,7 @@ events:
     partition: player
     retention_days: 365
     pii_class: pseudonymous
-    analytics: progression
+    analytics: progression_event
     owner: game_systems_owner
     dashboard: progression-quests
     replay: outbox-replay
@@ -477,7 +477,7 @@ events:
     partition: player
     retention_days: 365
     pii_class: pseudonymous
-    analytics: progression
+    analytics: progression_event
     owner: game_systems_owner
     dashboard: progression-quests
     replay: outbox-replay
@@ -589,7 +589,7 @@ events:
     partition: player
     retention_days: 90
     pii_class: pseudonymous
-    analytics: quest
+    analytics: quest_event
     owner: game_systems_owner
     dashboard: progression-quests
     replay: outbox-replay
@@ -602,7 +602,7 @@ events:
     partition: player
     retention_days: 90
     pii_class: pseudonymous
-    analytics: quest
+    analytics: quest_event
     owner: game_systems_owner
     dashboard: progression-quests
     replay: outbox-replay
@@ -616,7 +616,7 @@ events:
     partition: player
     retention_days: 365
     pii_class: pseudonymous
-    analytics: quest
+    analytics: quest_event
     owner: game_systems_owner
     dashboard: progression-quests
     replay: outbox-replay
@@ -629,7 +629,7 @@ events:
     partition: player
     retention_days: 365
     pii_class: pseudonymous
-    analytics: quest
+    analytics: quest_event
     owner: game_systems_owner
     dashboard: progression-quests
     replay: outbox-replay
@@ -655,7 +655,7 @@ events:
     partition: match
     retention_days: 30
     pii_class: pseudonymous
-    analytics: performance
+    analytics: null
     owner: multiplayer_owner
     dashboard: realtime
     replay: broker-replay
@@ -818,7 +818,7 @@ events:
     partition: player
     retention_days: 90
     pii_class: pseudonymous
-    analytics: action
+    analytics: null
     owner: runtime_owner
     dashboard: runtime
     replay: outbox-replay
@@ -830,7 +830,7 @@ events:
     partition: player
     retention_days: 90
     pii_class: pseudonymous
-    analytics: session
+    analytics: null
     owner: platform_operations_owner
     dashboard: sessions
     replay: outbox-replay
@@ -843,7 +843,7 @@ events:
     partition: player
     retention_days: 90
     pii_class: pseudonymous
-    analytics: social
+    analytics: social_event
     owner: multiplayer_owner
     dashboard: social
     replay: outbox-replay
@@ -907,7 +907,7 @@ events:
     partition: player
     retention_days: 90
     pii_class: pseudonymous
-    analytics: sync
+    analytics: sync_completed
     owner: data_owner
     dashboard: sync
     replay: outbox-replay
@@ -936,7 +936,7 @@ events:
     partition: player
     retention_days: 365
     pii_class: pseudonymous
-    analytics: action
+    analytics: action_performed
     owner: platform_operations_owner
     dashboard: timers
     replay: outbox-replay

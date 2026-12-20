@@ -347,7 +347,7 @@ def test_catalog_digests_are_stable_and_payloads_type_check() -> None:
     entry = CATALOG.event("economy.action_committed.v1")
     assert entry.partition == "player"
     assert entry.retention_days == 730
-    assert entry.analytics == "economy_action"
+    assert entry.analytics == "economy_transaction"
     full_payload = {
         "transaction_id": "t",
         "receipt_id": "r",

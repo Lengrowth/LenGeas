@@ -17,3 +17,7 @@
 {"command":"task test:unit -- phase10","result":"PASS","observed":"56 passed after P10-T04 (outbox 17, consumers 12, Celery 13, timers 14)"}
 {"command":"task test:integration -- phase10","result":"PASS","observed":"13 passed after P10-T04 including scheduler races, lease loss, duplicate fire, and time-travel catch-up"}
 {"command":"task test:e2e -- phase10","result":"PASS","observed":"3 passed after P10-T04 including the beat-scan/firing-worker timer lifecycle"}
+{"command":"task test:unit -- phase10","result":"PASS","observed":"71 passed after P10-T05 (analytics catalog/ingestion/partition suites included)"}
+{"command":"task test:integration -- phase10","result":"PASS","observed":"17 passed after P10-T05 including hourly partition reconciliation and replay idempotency"}
+{"command":"task test:e2e -- phase10","result":"PASS","observed":"4 passed after P10-T05 including the broker-to-lake business event flow"}
+{"command":"uv add pyarrow==26.0.1","result":"PASS","observed":"Pinned Parquet writer dependency added to pyproject.toml and uv.lock; prior-phase manifests that hash uv.lock are regenerated at phase end"}
