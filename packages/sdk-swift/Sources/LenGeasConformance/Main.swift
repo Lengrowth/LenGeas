@@ -168,6 +168,7 @@ enum ConformanceMain {
             "observed_requests": observed.count,
             "expected_requests": expected.count,
             "mismatches": mismatches,
+            "failures": failures,
         ]
         print(canonicalJson(payload))
         if status == "fail" {

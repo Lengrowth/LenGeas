@@ -120,7 +120,7 @@ public final class LenGeasClient: Sendable {
                 attempt += 1
                 continue
             }
-            let retryAfterMs = response.headers[LenGeasCatalog.retryAfterHeader]
+            let retryAfterMs = response.headers["retry-after"]
                 .flatMap { Int($0) }
                 .map { $0 * 1000 }
             let decision = Retry.classify(
@@ -181,7 +181,8 @@ public final class LenGeasClient: Sendable {
             headers[LenGeasCatalog.ifMatchHeader] = ifMatch
         }
         let response = try await request("GET", path, extraHeaders: headers)
-        return (response.body, response.headers[LenGeasCatalog.etagHeader] ?? "")
+        let etag = response.headers["etag"] ?? response.headers[LenGeasCatalog.etagHeader] ?? ""
+        return (response.body, etag)
     }
 
     public func executeAction(
