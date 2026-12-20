@@ -1,0 +1,321 @@
+{
+  "agent_identity": "Codex root phase agent",
+  "artifacts": [
+    {
+      "path": "Taskfile.yml",
+      "sha256": "cc03e448fad7bea7430217a01930dc433a967cde340192a858a48e9abee36c3d"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "99dd8390655d2a34f718d06f12cdb03cae8cb41f85413ac6fae7d244cd6a100c"
+    },
+    {
+      "path": "tools/dev/test_harness.py",
+      "sha256": "4d3280e6cfe622cc3b5b216769e43cb4ff7769412680c57dc0df3df8292d0d1d"
+    },
+    {
+      "path": "tools/dev/evidence.py",
+      "sha256": "5032e4479d985f2cd7c9b7e858ed70275a6eb1070f38a204e0f481ad225f218a"
+    },
+    {
+      "path": "tools/dev/phase_gate.py",
+      "sha256": "578dfb76e0b99b659649d3faf04130d38027d57e23ff29e4ed9bbdef49981847"
+    },
+    {
+      "path": "tools/dev/generate.py",
+      "sha256": "8eb56e40f03a25ecfb4bbf779f30711dac9b742ec067439732b872045eda3500"
+    },
+    {
+      "path": "tools/dev/typecheck.py",
+      "sha256": "f153eabb146f285abef0382956c1ffdb6a806d243b8ce8f866f993de1895ff5a"
+    },
+    {
+      "path": "tools/dev/ci_checks.py",
+      "sha256": "e298fca837f2d3b4683dbda4ef6a49558664ec9d4929e3452cb71968ddfd3b0d"
+    },
+    {
+      "path": "tools/dev/sdk_generate.py",
+      "sha256": "e4b8f0edb5cf0e803ff598d3b701b767495bf6cd9206f57ef09c7da46b7a3935"
+    },
+    {
+      "path": "tools/dev/sdk_conformance.py",
+      "sha256": "5bdfcca6dc080aeb5ebe9cf77a9ff1427cd037c507a5f3424ab7f055de368106"
+    },
+    {
+      "path": "tools/dev/sdk_release.py",
+      "sha256": "94894e2fa04859e1356a7691023fcfdb72877fc40869d6065ef4c69dda8d8c41"
+    },
+    {
+      "path": "apps/api/app/progression_api.py",
+      "sha256": "ff290f70a81c33534fcf54732b3d0d702b55c1cbdeae591e945e3f9188499dbd"
+    },
+    {
+      "path": "packages/domain/progression.py",
+      "sha256": "8df6c738d01f65412f505d6c86e93e0d1dace01133025292711a55da9dc6d158"
+    },
+    {
+      "path": "packages/domain/progression_runtime.py",
+      "sha256": "b00cf131af3746a8a26dce909ab12993b07270a8dfc87ceae265e45a84e26a0d"
+    },
+    {
+      "path": "packages/domain/quests.py",
+      "sha256": "e3abdbdcd785e716cf268d056d0a3d2486f44e43fe4d55d61e56b8dab48f8c30"
+    },
+    {
+      "path": "packages/domain/achievements.py",
+      "sha256": "7e5c82dac06109df3b22d0b24ad63bc6447c7604a4c4fb7d921936e4a3042497"
+    },
+    {
+      "path": "packages/domain/modifiers.py",
+      "sha256": "7713c4ad5e85c271cc7c8920324fe887f15cb903a351ae78d9da0e7a8dfa0e60"
+    },
+    {
+      "path": "packages/persistence/mongodb/progression.py",
+      "sha256": "a84e91aafb2210e57765671f7a84220b55142ecb900254f992c151f4044a9f04"
+    },
+    {
+      "path": "packages/schemas/sdk",
+      "sha256": "308c297c46879a8180c68aaac79ea9ba6694c30bd14aacad7210245bbe2564d1"
+    },
+    {
+      "path": "packages/sdk-python/lengeas_sdk",
+      "sha256": "e940170d100b49ba41bd5fc45b920a1856c48b91bdde5aad800e64e405ad7336"
+    },
+    {
+      "path": "packages/sdk-python/pyproject.toml",
+      "sha256": "2265de3f882e8b9ae845079f6793b5e912a94d7407285f91abed1dfd4c5afe67"
+    },
+    {
+      "path": "packages/sdk-python/README.md",
+      "sha256": "46ea605bb5d597d25811605a182f4f61f46cd22fc2b31ae028f4296f20957d3a"
+    },
+    {
+      "path": "packages/sdk-typescript/src",
+      "sha256": "6091b46c164258a477a3710bd5139dd7b4e70d36feae9cca600a4e8c78444958"
+    },
+    {
+      "path": "packages/sdk-typescript/README.md",
+      "sha256": "86d2f5bc59fbba376ac7b9906bd9e97ca3efd51d5e0edebb4ec0c9b0b9dd3e25"
+    },
+    {
+      "path": "packages/sdk-csharp",
+      "sha256": "968d25cdd71d71ce792545aac86e497dbe4826db4da09d80ef4718087d790261"
+    },
+    {
+      "path": "packages/sdk-kotlin",
+      "sha256": "b5cc2df98765429958a1db8d82f5c1cd1bf6fef325ba50a954946e7e44376dc2"
+    },
+    {
+      "path": "packages/sdk-swift",
+      "sha256": "a096ed6c38fa5489a680f705e9f0e7768f5a891e184727c31facdb9d77367884"
+    },
+    {
+      "path": "tests/unit/phase07",
+      "sha256": "2a65eb1c9827812536bf72c6ade8621f1875b4f5a5aa08d0b9c021c1a12251ae"
+    },
+    {
+      "path": "tests/property/phase07",
+      "sha256": "ce069ba4558e844317460d6caaeed639f50aaaefd3f7a3b9bc37adcae4c1a8ae"
+    },
+    {
+      "path": "tests/contract/phase07",
+      "sha256": "c66bfdaaebc65f067e8907f342cd2f7ab5b482ec78c343e679cdbda649c6abad"
+    },
+    {
+      "path": "tests/integration/phase07",
+      "sha256": "07f1f21bdbdfbcce301d912822517c666cd5767f34d5267b5808e0e17da991c1"
+    },
+    {
+      "path": "tests/e2e/phase07",
+      "sha256": "ef675b4a9ae49976d7b669b87e620a16a405bbc2bf58e47285114a329688b715"
+    },
+    {
+      "path": "tests/security/phase07",
+      "sha256": "aa3c40829f52f04a1ec4447875cded02a0ef53864e2173e8ee8f14db2fbff6ca"
+    },
+    {
+      "path": "tests/performance/phase07",
+      "sha256": "3088a868e4013ab3abd879db5f6ce5b1a4a34c806e19a4f41493efce72cd61c5"
+    },
+    {
+      "path": "tests/contract/sdk-conformance",
+      "sha256": "fc72a0f425ee9100b3458ee33818d44c155f997d857356b918571c7a3ef8a015"
+    },
+    {
+      "path": ".github/workflows/phase-07-qualification.yml",
+      "sha256": "f2216f88b9f576bd9a438c05891b90ca4ecd2ddaa6adba3da9e481997a29fc85"
+    },
+    {
+      "path": "docs/phases/07-progression-and-sdks.md",
+      "sha256": "66d96599ba39caa31a69df8d130433527dd88f6b36178df379aa47070cadd5cf"
+    },
+    {
+      "path": "docs/23-traceability-matrix.md",
+      "sha256": "d7a09fb0c49c79b13d0158c4eea737ed981094ce3eeafb61ce311ca9c5837c29"
+    },
+    {
+      "path": "docs/governance/requirement-register.yaml",
+      "sha256": "4633330470c4840326d6a8beca7e915d31f5be84de2b05fc4507ed3ee8bfaba7"
+    },
+    {
+      "path": "docs/governance/requirements.yaml",
+      "sha256": "1fdc3f76920640a194029f56f494a8d4694bc5a45661e2247eab35f8d3919ea1"
+    },
+    {
+      "path": "docs/governance/traceability-matrix.generated.md",
+      "sha256": "5f5b937b04af3af76aa965c1ef715d5b4212d8bbc6c8e7b98c3d7c1d2abb6d05"
+    },
+    {
+      "path": "docs/reference/progression-quests-achievements-v1.md",
+      "sha256": "65caefd581887fca84e17a439f6d328ccfe5343daeb063d139b6592bf720bdd5"
+    },
+    {
+      "path": "docs/reference/sdks-v1.md",
+      "sha256": "dda8b688e5a3567b23a37d66341117a8caca8a935ed46ee7e767b1fcf02796f7"
+    },
+    {
+      "path": "docs/runbooks/progression-support.md",
+      "sha256": "9d7573de770b5121a9f5ba51ed96b05ee6af9cffd9e1a04ef486db67fc848bc8"
+    },
+    {
+      "path": "docs/evidence/phase-07/tasks/P07-T01.md",
+      "sha256": "49f1a94c9672613f15fef3ef6b6e932633053e83d00888b6d2eb1bc58d88422c"
+    },
+    {
+      "path": "docs/evidence/phase-07/tasks/P07-T02.md",
+      "sha256": "bd1dc114500190f77496f5f085d4d7299673166829cf30eb72f517386a171c2a"
+    },
+    {
+      "path": "docs/evidence/phase-07/tasks/P07-T03.md",
+      "sha256": "116f651b41bdfe1a07d3d303bc0e3d7a4216677e2f8887b848d6f9d96f5a4dbc"
+    },
+    {
+      "path": "docs/evidence/phase-07/tasks/P07-T04.md",
+      "sha256": "9bcb97259ad5022d9b17d6ca6fb5786f8de6020ca7f03cc26ea4b6e0ea1c1032"
+    },
+    {
+      "path": "docs/evidence/phase-07/tasks/P07-T05.md",
+      "sha256": "0dcf591c1b42269ca5480f675c5a84dbcbdc2dbbca67d3c85ee74e10a136925a"
+    },
+    {
+      "path": "docs/evidence/phase-07/tasks/P07-T06.md",
+      "sha256": "a1305d51e0b69915353d22ca4bf6a3d07ad063fc42bb322ac5ab7c15c7d09e13"
+    },
+    {
+      "path": "docs/evidence/phase-07/tasks/P07-T07.md",
+      "sha256": "42e581c422e17e6fa9a0487c28388f75befb51ae2e6e41b52ff9a06bc7109dae"
+    },
+    {
+      "path": "docs/evidence/phase-07/tasks/P07-T08.md",
+      "sha256": "c42b780d59149453ed15411c228f5227cbceed9343bc7464877250b39a2c0b43"
+    },
+    {
+      "path": "docs/evidence/phase-07/security/README.md",
+      "sha256": "348e66c6f114164ef0193ca1193a9396b8369f6ca68ade845d7c4dd0f352518c"
+    },
+    {
+      "path": "docs/evidence/phase-07/performance/README.md",
+      "sha256": "f96a57b3828b6981899b22d4b28bc270be3fbd0e78c922795e9496cadbbe9f30"
+    },
+    {
+      "path": "docs/evidence/phase-07/performance/local-parity.json",
+      "sha256": "e01b6ce1f4ab460de7474570b39cd13fee365c7cf4d675aae8c3d2360c551827"
+    },
+    {
+      "path": "docs/evidence/phase-07/performance/hosted-qualification.json",
+      "sha256": "cd3b327265fe6edbcb8fa1c3fbdacc00dd40fd824d9bf293c185cf1b43150c67"
+    },
+    {
+      "path": "docs/evidence/phase-07/operations/README.md",
+      "sha256": "0fb09c8a8ac3f3a1801cbbdca00b6f5837211110331152b275d823b1c17e7b41"
+    },
+    {
+      "path": "docs/evidence/phase-07/blockers.md",
+      "sha256": "8c49481bd9aa44c7b3c04d8168a986dd6c9b7b4050df9012c34042b686467698"
+    },
+    {
+      "path": "docs/evidence/phase-07/decisions.md",
+      "sha256": "6a670860014345af82897aec03c7423f0c7c7a4a6cf07abde525b2a4988a53d7"
+    },
+    {
+      "path": "docs/evidence/phase-07/handoff.md",
+      "sha256": "26f8b1a4e4effe9db5a2687d5386509e810d0114c78e109af8d142af07b8d90a"
+    },
+    {
+      "path": "docs/evidence/phase-07/commands.ndjson",
+      "sha256": "7716b5ccfec4efa9c14592be81518638391e8dc2daa43c48c4ac4b3a1459063a"
+    },
+    {
+      "path": "docs/evidence/phase-07/test-report.xml",
+      "sha256": "1cdecfe6102c04e551167f684154c007b9aade0539e1f8bccd4934d0630315f3"
+    },
+    {
+      "path": "docs/evidence/phase-07/coverage.json",
+      "sha256": "f7e728a26ef2859b72381d8384444cdef5ced81e99637b609a3de3bbc2edaf8b"
+    }
+  ],
+  "base_commit": "49aeedd7c9ced8ed6623e88e1a2d0752d32e8901",
+  "blockers": [],
+  "completed_task_ids": [
+    "P07-T01",
+    "P07-T02",
+    "P07-T03",
+    "P07-T04",
+    "P07-T05",
+    "P07-T06",
+    "P07-T07",
+    "P07-T08"
+  ],
+  "end_utc": "2026-12-20T14:28:31.008691Z",
+  "final_commit": "49aeedd7c9ced8ed6623e88e1a2d0752d32e8901",
+  "next_phase_prerequisites": [
+    "Phase 08 consumes the progression/quest/achievement projections, the modifier order contract, generated schema and catalog digests, SDK package coordinates, and the compatibility-test commands documented in the Phase 07 handoff."
+  ],
+  "open_risks": [
+    "C#, Kotlin, and Swift toolchains are not installed on this workstation; their SDKs were compiled and conformance-tested only in the hosted CI matrix.",
+    "MongoDB replica-set index and transaction behavior for the progression, quest, and achievement repositories was not exercised locally: Docker and MONGODB_URI are not configured.",
+    "Live private-registry publish credentials are not configured; packages were built and clean-install verified, and the registry publish remains an owner-configured deployment step.",
+    "Production API composition (trusted principal, published-definition providers, and requirement evaluator) must be wired by the deployment composition before progression routes serve traffic."
+  ],
+  "phase": "07",
+  "requirement_ids": [
+    "RQ-005",
+    "RQ-022"
+  ],
+  "schema_version": "1.0.0",
+  "start_utc": "2026-12-20T14:28:31.008669Z",
+  "status": "in_review",
+  "tests": [
+    "task test:unit -- phase07",
+    "task test:property -- phase07",
+    "task test:contract -- phase07 (API contract, documentation contract, and SDK schemas)",
+    "task test:contract -- phase07 (five-SDK conformance parity gate)",
+    "task test:integration -- phase07 (in-memory atomicity and concurrency adapters)",
+    "task test:e2e -- phase07 (authenticated progression API TestClient)",
+    "task test:security -- phase07",
+    "task test:performance -- phase07",
+    "uv run --frozen python tools/dev/sdk_conformance.py run --language python",
+    "uv run --frozen python tools/dev/sdk_conformance.py run --language typescript",
+    "uv run --frozen python tools/dev/sdk_release.py build and verify-install",
+    "task lint",
+    "task typecheck",
+    "task generate",
+    "task phase:gate PHASE=07",
+    "task evidence PHASE=07",
+    "GitHub Actions hosted SDK qualification pending dispatch"
+  ],
+  "toolchain": {
+    "dotnet": "unavailable on workstation (no SDK installed)",
+    "gradle": "unavailable on workstation",
+    "hosted_qualification": "pending",
+    "mypy": "1.18.2",
+    "node": "22.16.0",
+    "pnpm": "11.20.0",
+    "pytest": "8.4.2",
+    "python": "3.13.5 via uv 0.11.29",
+    "ruff": "0.13.1",
+    "swift": "unavailable on workstation",
+    "task": "3.53.1",
+    "typescript": "5.9.2"
+  }
+}

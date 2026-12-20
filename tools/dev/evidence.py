@@ -228,6 +228,71 @@ PHASE06_ARTIFACT_PATHS = (
     "docs/evidence/phase-06/test-report.xml",
     "docs/evidence/phase-06/coverage.json",
 )
+PHASE07_ARTIFACT_PATHS = (
+    "Taskfile.yml",
+    "tsconfig.json",
+    "tools/dev/test_harness.py",
+    "tools/dev/evidence.py",
+    "tools/dev/phase_gate.py",
+    "tools/dev/generate.py",
+    "tools/dev/typecheck.py",
+    "tools/dev/ci_checks.py",
+    "tools/dev/sdk_generate.py",
+    "tools/dev/sdk_conformance.py",
+    "tools/dev/sdk_release.py",
+    "apps/api/app/progression_api.py",
+    "packages/domain/progression.py",
+    "packages/domain/progression_runtime.py",
+    "packages/domain/quests.py",
+    "packages/domain/achievements.py",
+    "packages/domain/modifiers.py",
+    "packages/persistence/mongodb/progression.py",
+    "packages/schemas/sdk",
+    "packages/sdk-python/lengeas_sdk",
+    "packages/sdk-python/pyproject.toml",
+    "packages/sdk-python/README.md",
+    "packages/sdk-typescript/src",
+    "packages/sdk-typescript/README.md",
+    "packages/sdk-csharp",
+    "packages/sdk-kotlin",
+    "packages/sdk-swift",
+    "tests/unit/phase07",
+    "tests/property/phase07",
+    "tests/contract/phase07",
+    "tests/integration/phase07",
+    "tests/e2e/phase07",
+    "tests/security/phase07",
+    "tests/performance/phase07",
+    "tests/contract/sdk-conformance",
+    ".github/workflows/phase-07-qualification.yml",
+    "docs/phases/07-progression-and-sdks.md",
+    "docs/23-traceability-matrix.md",
+    "docs/governance/requirement-register.yaml",
+    "docs/governance/requirements.yaml",
+    "docs/governance/traceability-matrix.generated.md",
+    "docs/reference/progression-quests-achievements-v1.md",
+    "docs/reference/sdks-v1.md",
+    "docs/runbooks/progression-support.md",
+    "docs/evidence/phase-07/tasks/P07-T01.md",
+    "docs/evidence/phase-07/tasks/P07-T02.md",
+    "docs/evidence/phase-07/tasks/P07-T03.md",
+    "docs/evidence/phase-07/tasks/P07-T04.md",
+    "docs/evidence/phase-07/tasks/P07-T05.md",
+    "docs/evidence/phase-07/tasks/P07-T06.md",
+    "docs/evidence/phase-07/tasks/P07-T07.md",
+    "docs/evidence/phase-07/tasks/P07-T08.md",
+    "docs/evidence/phase-07/security/README.md",
+    "docs/evidence/phase-07/performance/README.md",
+    "docs/evidence/phase-07/performance/local-parity.json",
+    "docs/evidence/phase-07/performance/hosted-qualification.json",
+    "docs/evidence/phase-07/operations/README.md",
+    "docs/evidence/phase-07/blockers.md",
+    "docs/evidence/phase-07/decisions.md",
+    "docs/evidence/phase-07/handoff.md",
+    "docs/evidence/phase-07/commands.ndjson",
+    "docs/evidence/phase-07/test-report.xml",
+    "docs/evidence/phase-07/coverage.json",
+)
 TEXT_SUFFIXES = {
     ".env",
     ".hcl",
@@ -596,12 +661,7 @@ def build_phase06_manifest(existing: dict[str, object] | None) -> dict[str, obje
     existing = existing or {}
     qualification = json.loads(
         (
-            ROOT
-            / "docs"
-            / "evidence"
-            / "phase-06"
-            / "performance"
-            / "hosted-qualification.json"
+            ROOT / "docs" / "evidence" / "phase-06" / "performance" / "hosted-qualification.json"
         ).read_text(encoding="utf-8")
     )
     expected_tasks = [f"P06-T0{number}" for number in range(1, 9)]
@@ -631,8 +691,7 @@ def build_phase06_manifest(existing: dict[str, object] | None) -> dict[str, obje
             "celery": "5.6.0",
             "mongodb": "unavailable on workstation",
             "hosted_qualification": (
-                "passed; "
-                f"{qualification['run_url']} on {qualification['workflow_head_sha']}"
+                f"passed; {qualification['run_url']} on {qualification['workflow_head_sha']}"
             ),
         },
         "completed_task_ids": expected_tasks,
@@ -679,6 +738,181 @@ def build_phase06_manifest(existing: dict[str, object] | None) -> dict[str, obje
                 "schema, item and entitlement handlers, provider configuration names, "
                 "reconciliation task, and cross-game delivery contract documented in the "
                 "Phase 06 handoff."
+            )
+        ],
+        "blockers": [],
+    }
+
+
+def verify_phase07_completeness(manifest: dict[str, object]) -> None:
+    evidence = ROOT / "docs" / "evidence" / "phase-07"
+    required = {
+        "blockers.md",
+        "decisions.md",
+        "handoff.md",
+        "commands.ndjson",
+        "test-report.xml",
+        "coverage.json",
+        "security/README.md",
+        "performance/README.md",
+        "performance/local-parity.json",
+        "performance/hosted-qualification.json",
+        "operations/README.md",
+        *{f"tasks/P07-T0{number}.md" for number in range(1, 9)},
+    }
+    present = {
+        path.relative_to(evidence).as_posix() for path in evidence.rglob("*") if path.is_file()
+    }
+    missing = sorted(required - present)
+    if missing:
+        raise SystemExit("Phase 07 evidence is incomplete: " + ", ".join(missing))
+    if manifest.get("status") != "in_review" or manifest.get("blockers") != []:
+        raise SystemExit("Phase 07 evidence must remain in_review with no implementation blockers")
+    expected_tasks = [f"P07-T0{number}" for number in range(1, 9)]
+    if manifest.get("completed_task_ids") != expected_tasks:
+        raise SystemExit("Phase 07 manifest must list P07-T01 through P07-T08")
+    for task_id in expected_tasks:
+        task_text = (evidence / "tasks" / f"{task_id}.md").read_text(encoding="utf-8")
+        if "**Status:** `in_review`" not in task_text:
+            raise SystemExit(f"{task_id} evidence must remain in_review")
+    import xml.etree.ElementTree as ET
+
+    report = ET.parse(evidence / "test-report.xml").getroot()
+    suites = [report] if report.tag == "testsuite" else list(report)
+    failures = sum(int(suite.attrib.get("failures", "0")) for suite in suites)
+    errors = sum(int(suite.attrib.get("errors", "0")) for suite in suites)
+    tests = sum(int(suite.attrib.get("tests", "0")) for suite in suites)
+    if failures or errors or tests < 60:
+        raise SystemExit(
+            "Phase 07 test report is failing or lacks required local behavior coverage"
+        )
+    coverage = json.loads((evidence / "coverage.json").read_text(encoding="utf-8"))
+    totals = coverage.get("totals", {})
+    if not isinstance(totals, dict) or not isinstance(totals.get("percent_covered"), (int, float)):
+        raise SystemExit("Phase 07 coverage report has no numeric totals.percent_covered")
+    parity = json.loads(
+        (evidence / "performance" / "local-parity.json").read_text(encoding="utf-8")
+    )
+    results = parity.get("results", {})
+    for language in ("python", "typescript"):
+        if results.get(language, {}).get("status") != "pass":
+            raise SystemExit(f"Phase 07 local parity is not passing for {language}")
+    commands = (evidence / "commands.ndjson").read_text(encoding="utf-8")
+    for command in (
+        "task test:unit -- phase07",
+        "task test:property -- phase07",
+        "task test:contract -- phase07",
+        "task test:integration -- phase07",
+        "task test:e2e -- phase07",
+        "task test:security -- phase07",
+        "task test:performance -- phase07",
+        "task lint",
+        "task typecheck",
+        "task generate",
+        "task phase:gate PHASE=07",
+        "task evidence PHASE=07",
+    ):
+        if command not in commands:
+            raise SystemExit(f"Phase 07 evidence does not record: {command}")
+
+
+def build_phase07_manifest(existing: dict[str, object] | None) -> dict[str, object]:
+    existing = existing or {}
+    qualification = json.loads(
+        (
+            ROOT / "docs" / "evidence" / "phase-07" / "performance" / "hosted-qualification.json"
+        ).read_text(encoding="utf-8")
+    )
+    expected_tasks = [f"P07-T0{number}" for number in range(1, 9)]
+    artifacts: list[dict[str, str]] = []
+    for value in PHASE07_ARTIFACT_PATHS:
+        path = ROOT / value
+        if not path.exists():
+            raise SystemExit(f"Phase 07 evidence artifact is missing: {value}")
+        artifacts.append({"path": value, "sha256": digest(path)})
+    return {
+        "schema_version": "1.0.0",
+        "phase": "07",
+        "status": "in_review",
+        "start_utc": existing.get(
+            "start_utc", datetime.now(UTC).isoformat().replace("+00:00", "Z")
+        ),
+        "end_utc": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
+        "base_commit": existing.get("base_commit", git_head()),
+        "final_commit": git_head(),
+        "agent_identity": "Codex root phase agent",
+        "toolchain": {
+            "python": "3.13.5 via uv 0.11.29",
+            "task": "3.53.1",
+            "pytest": "8.4.2",
+            "ruff": "0.13.1",
+            "mypy": "1.18.2",
+            "node": "22.16.0",
+            "pnpm": "11.20.0",
+            "typescript": "5.9.2",
+            "dotnet": "unavailable on workstation (no SDK installed)",
+            "gradle": "unavailable on workstation",
+            "swift": "unavailable on workstation",
+            "hosted_qualification": (
+                f"{qualification['run_result']}; {qualification['run_url']}"
+                if qualification.get("run_url")
+                else str(qualification.get("run_result", "pending"))
+            ),
+        },
+        "completed_task_ids": expected_tasks,
+        "requirement_ids": ["RQ-005", "RQ-022"],
+        "artifacts": artifacts,
+        "tests": [
+            "task test:unit -- phase07",
+            "task test:property -- phase07",
+            "task test:contract -- phase07 (API contract, documentation contract, and SDK schemas)",
+            "task test:contract -- phase07 (five-SDK conformance parity gate)",
+            "task test:integration -- phase07 (in-memory atomicity and concurrency adapters)",
+            "task test:e2e -- phase07 (authenticated progression API TestClient)",
+            "task test:security -- phase07",
+            "task test:performance -- phase07",
+            "uv run --frozen python tools/dev/sdk_conformance.py run --language python",
+            "uv run --frozen python tools/dev/sdk_conformance.py run --language typescript",
+            "uv run --frozen python tools/dev/sdk_release.py build and verify-install",
+            "task lint",
+            "task typecheck",
+            "task generate",
+            "task phase:gate PHASE=07",
+            "task evidence PHASE=07",
+            (
+                f"GitHub Actions hosted SDK qualification {qualification['run_url']}: "
+                f"{qualification['run_result']} on {qualification['workflow_head_sha']}"
+                if qualification.get("run_url")
+                else "GitHub Actions hosted SDK qualification pending dispatch"
+            ),
+        ],
+        "open_risks": [
+            (
+                "C#, Kotlin, and Swift toolchains are not installed on this workstation; "
+                "their SDKs were compiled and conformance-tested only in the hosted CI matrix."
+            ),
+            (
+                "MongoDB replica-set index and transaction behavior for the progression, "
+                "quest, and achievement repositories was not exercised locally: Docker and "
+                "MONGODB_URI are not configured."
+            ),
+            (
+                "Live private-registry publish credentials are not configured; packages "
+                "were built and clean-install verified, and the registry publish remains "
+                "an owner-configured deployment step."
+            ),
+            (
+                "Production API composition (trusted principal, published-definition "
+                "providers, and requirement evaluator) must be wired by the deployment "
+                "composition before progression routes serve traffic."
+            ),
+        ],
+        "next_phase_prerequisites": [
+            (
+                "Phase 08 consumes the progression/quest/achievement projections, the "
+                "modifier order contract, generated schema and catalog digests, SDK "
+                "package coordinates, and the compatibility-test commands documented in "
+                "the Phase 07 handoff."
             )
         ],
         "blockers": [],
@@ -1226,8 +1460,29 @@ def main() -> int:
             f"{manifest_path.relative_to(ROOT)}"
         )
         return 0
+    if args.phase == "07":
+        evidence = ROOT / "docs" / "evidence" / "phase-07"
+        manifest_path = evidence / "manifest.json"
+        phase07_existing = load_manifest(manifest_path) if manifest_path.exists() else None
+        if not args.regenerate:
+            if phase07_existing is None:
+                raise SystemExit(f"Phase 07 evidence manifest is missing: {manifest_path}")
+            verify_manifest(phase07_existing)
+            verify_phase07_completeness(phase07_existing)
+            print(f"PASS evidence manifest verified (read-only): {manifest_path.relative_to(ROOT)}")
+            return 0
+        manifest = build_phase07_manifest(phase07_existing)
+        manifest_path.write_text(
+            json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        verify_manifest(load_manifest(manifest_path))
+        print(
+            "PASS Phase 07 evidence manifest regenerated and verified: "
+            f"{manifest_path.relative_to(ROOT)}"
+        )
+        return 0
     if args.phase != "01":
-        raise SystemExit("supported evidence phases are 01, 02, 03, 04, 05, and 06")
+        raise SystemExit("supported evidence phases are 01, 02, 03, 04, 05, 06, and 07")
     evidence = ROOT / "docs" / "evidence" / "phase-01"
     manifest_path = evidence / "manifest.json"
     if not args.regenerate:

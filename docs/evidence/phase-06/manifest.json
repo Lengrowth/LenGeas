@@ -11,19 +11,19 @@
     },
     {
       "path": "Taskfile.yml",
-      "sha256": "2fbf18cc7f9b785234fc9a3552231c2d353dfed3c79f7906ee373e618812cdba"
+      "sha256": "cc03e448fad7bea7430217a01930dc433a967cde340192a858a48e9abee36c3d"
     },
     {
       "path": "tools/dev/test_harness.py",
-      "sha256": "dd55ba584be376f0023116b90371ef0a32378fc2b24a0f2f709028d14b6305a8"
+      "sha256": "4d3280e6cfe622cc3b5b216769e43cb4ff7769412680c57dc0df3df8292d0d1d"
     },
     {
       "path": "tools/dev/evidence.py",
-      "sha256": "caecfc5142165b8ce224d7951c26aa433d42bee5bfa1d21bf3c09b5ddda35835"
+      "sha256": "5032e4479d985f2cd7c9b7e858ed70275a6eb1070f38a204e0f481ad225f218a"
     },
     {
       "path": "tools/dev/phase_gate.py",
-      "sha256": "70536ae4179c9de253535d4d75529f6d6b544885806fffecfc17a8ed2474882f"
+      "sha256": "578dfb76e0b99b659649d3faf04130d38027d57e23ff29e4ed9bbdef49981847"
     },
     {
       "path": "tools/dev/value_qualification.py",
@@ -135,19 +135,19 @@
     },
     {
       "path": "docs/23-traceability-matrix.md",
-      "sha256": "1c0c67697c99da5ec88f40baa87a1385ac33b56c4085f92b3baebbc8ec4a769b"
+      "sha256": "d7a09fb0c49c79b13d0158c4eea737ed981094ce3eeafb61ce311ca9c5837c29"
     },
     {
       "path": "docs/governance/requirement-register.yaml",
-      "sha256": "0ebc7479f94a3c49a747b8ef488171cf92f507c04e651b5912542922272ee7ef"
+      "sha256": "4633330470c4840326d6a8beca7e915d31f5be84de2b05fc4507ed3ee8bfaba7"
     },
     {
       "path": "docs/governance/requirements.yaml",
-      "sha256": "3f64ae5a9dc32cf3eaf1b8f089f6715751b0e55fa42c89e01a1ed0188b2e5552"
+      "sha256": "1fdc3f76920640a194029f56f494a8d4694bc5a45661e2247eab35f8d3919ea1"
     },
     {
       "path": "docs/governance/traceability-matrix.generated.md",
-      "sha256": "d5cfb7e7c3b0ad45bf0ed2adf9a55f094fc4d7c5b8513e462983ff26e32a6af8"
+      "sha256": "5f5b937b04af3af76aa965c1ef715d5b4212d8bbc6c8e7b98c3d7c1d2abb6d05"
     },
     {
       "path": "docs/reference/state-economy-inventory-v1.md",
@@ -250,8 +250,8 @@
     "P06-T07",
     "P06-T08"
   ],
-  "end_utc": "2026-10-12T13:05:57.344240Z",
-  "final_commit": "780488ccc7145b3196e1fbab0765a8556304ab32",
+  "end_utc": "2026-12-20T14:28:12.842126Z",
+  "final_commit": "49aeedd7c9ced8ed6623e88e1a2d0752d32e8901",
   "next_phase_prerequisites": [
     "Phase 07 consumes the namespace state repository API, ledger transaction schema, item and entitlement handlers, provider configuration names, reconciliation task, and cross-game delivery contract documented in the Phase 06 handoff."
   ],

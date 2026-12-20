@@ -117,3 +117,15 @@ tasks:
   local:down:
     cmds:
       - '{{.PYTHON}} {{.RUNNER}} local-down'
+  sdk:generate:
+    desc: Regenerate the five SDK catalogs from the Phase 07 contract
+    cmds:
+      - 'uv run --frozen python tools/dev/sdk_generate.py'
+  sdk:conformance:
+    desc: Run the SDK conformance scenario for one language
+    cmds:
+      - 'uv run --frozen python tools/dev/sdk_conformance.py run --language {{.LANGUAGE | default "python"}}'
+  sdk:package:
+    desc: Build immutable prerelease SDK packages and verify clean installs
+    cmds:
+      - 'uv run --frozen python tools/dev/sdk_release.py build --output {{.OUTPUT | default "build/sdk"}}'

@@ -49,7 +49,7 @@ def main() -> int:
             file=sys.stderr,
         )
         return 1
-    if phase in {"03", "04", "06"}:
+    if phase in {"03", "04", "06", "07"}:
         evidence_path = ROOT / "tools" / "dev" / "evidence.py"
         import importlib.util
 
@@ -65,8 +65,10 @@ def main() -> int:
                 module.verify_phase03_completeness(manifest)
             elif phase == "04":
                 module.verify_phase04_completeness(manifest)
-            else:
+            elif phase == "06":
                 module.verify_phase06_completeness(manifest)
+            else:
+                module.verify_phase07_completeness(manifest)
         except SystemExit as error:
             print(f"FAIL phase gate: {error}", file=sys.stderr)
             return 1

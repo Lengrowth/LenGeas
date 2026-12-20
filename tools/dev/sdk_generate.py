@@ -571,6 +571,17 @@ def generate() -> None:
         if previous == content:
             continue
         path.write_text(content, encoding="utf-8", newline="\n")
+    import subprocess
+
+    completed = subprocess.run(
+        ["uv", "run", "--frozen", "ruff", "format", str(PYTHON_TARGET)],
+        cwd=ROOT,
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if completed.returncode != 0:
+        raise SystemExit(f"generated catalog formatting failed: {completed.stderr}")
     print(f"PASS sdk:generate: {len(targets)} catalogs regenerated from {CATALOG_PATH.name}")
 
 

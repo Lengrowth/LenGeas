@@ -1,0 +1,34 @@
+{
+  "all_required_passed": true,
+  "results": {
+    "csharp": {
+      "detail": "toolchain not installed",
+      "status": "unavailable"
+    },
+    "kotlin": {
+      "detail": "toolchain not installed",
+      "status": "unavailable"
+    },
+    "python": {
+      "expected_requests": 16,
+      "language": "python",
+      "mismatches": [],
+      "observed_requests": 16,
+      "scenario_id": "sdk-conformance-v1",
+      "status": "pass"
+    },
+    "swift": {
+      "detail": "toolchain not installed",
+      "status": "unavailable"
+    },
+    "typescript": {
+      "expected_requests": 16,
+      "language": "typescript",
+      "mismatches": [],
+      "observed_requests": 16,
+      "scenario_id": "sdk-conformance-v1",
+      "status": "pass"
+    }
+  },
+  "scenario_id": "sdk-conformance-v1"
+}
