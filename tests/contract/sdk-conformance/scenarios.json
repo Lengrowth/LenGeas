@@ -1,0 +1,76 @@
+{
+  "scenario_id": "sdk-conformance-v1",
+  "api_version": "1.0.0",
+  "sdk_version": "0.1.0",
+  "game_id": "fixture-game",
+  "player_id": "fixture-player",
+  "game_profile_id": "fixture-profile",
+  "tokens": {
+    "primary": "conformance-primary-token",
+    "refreshed": "conformance-refreshed-token"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "operation": "negotiate_version",
+      "expected_state_version": 0
+    },
+    {
+      "step": 2,
+      "operation": "read_state",
+      "expected_state_version": 3,
+      "expect_additive_fields": true
+    },
+    {
+      "step": 3,
+      "operation": "read_state_stale_if_match",
+      "expected_error_code": "state_conflict"
+    },
+    {
+      "step": 4,
+      "operation": "execute_action",
+      "action_id": "fixture_action",
+      "payload": {"fixture_input": 7},
+      "expected_receipt_status": "committed"
+    },
+    {
+      "step": 5,
+      "operation": "replay_action",
+      "action_id": "fixture_action",
+      "payload": {"fixture_input": 7}
+    },
+    {
+      "step": 6,
+      "operation": "execute_conflict_action",
+      "action_id": "fixture_conflict",
+      "expected_error_code": "state_conflict"
+    },
+    {
+      "step": 7,
+      "operation": "execute_retryable_action",
+      "action_id": "fixture_retry",
+      "expected_retry_attempts": 2,
+      "expected_receipt_status": "committed"
+    },
+    {
+      "step": 8,
+      "operation": "paginate_items",
+      "expected_pages": 2
+    },
+    {
+      "step": 9,
+      "operation": "poll_operation",
+      "expected_terminal_status": "succeeded"
+    },
+    {
+      "step": 10,
+      "operation": "token_refresh_read_state",
+      "expected_state_version": 3
+    },
+    {
+      "step": 11,
+      "operation": "read_missing_receipt",
+      "expected_error_code": "resource_not_found"
+    }
+  ]
+}

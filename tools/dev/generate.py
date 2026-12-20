@@ -39,6 +39,9 @@ def generate() -> None:
     from runtime_reference import generate as generate_runtime_reference
 
     generate_runtime_reference()
+    from sdk_generate import generate as generate_sdk_catalogs
+
+    generate_sdk_catalogs()
     # The checked-in API contract is generated from the actual FastAPI route graph.
     from apps.api.app.main import create_app
 

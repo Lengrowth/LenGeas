@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.lengeas.com/sdk/v1/sdk-catalog.schema.json",
+  "title": "LenGeas SDK contract catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "catalog_version",
+    "api_version",
+    "base_path",
+    "auth_header",
+    "auth_scheme",
+    "idempotency_header",
+    "version_header",
+    "sdk_version_header",
+    "request_id_header",
+    "retry_after_header",
+    "etag_header",
+    "if_match_header",
+    "cursor_query_parameter",
+    "paths",
+    "error_codes",
+    "operation_statuses",
+    "event_types",
+    "websocket_frames",
+    "retry_policy",
+    "compatibility"
+  ],
+  "properties": {
+    "catalog_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "api_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "base_path": {"type": "string", "pattern": "^/"},
+    "auth_header": {"type": "string", "minLength": 1},
+    "auth_scheme": {"type": "string", "minLength": 1},
+    "idempotency_header": {"type": "string", "minLength": 1},
+    "version_header": {"type": "string", "minLength": 1},
+    "sdk_version_header": {"type": "string", "minLength": 1},
+    "request_id_header": {"type": "string", "minLength": 1},
+    "retry_after_header": {"type": "string", "minLength": 1},
+    "etag_header": {"type": "string", "minLength": 1},
+    "if_match_header": {"type": "string", "minLength": 1},
+    "cursor_query_parameter": {"type": "string", "minLength": 1},
+    "paths": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["operation_id", "method", "template"],
+        "properties": {
+          "operation_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$"},
+          "method": {"enum": ["GET", "POST", "PATCH", "PUT", "DELETE"]},
+          "template": {"type": "string", "pattern": "^/api/v1/"},
+          "requires_idempotency": {"type": "boolean"}
+        }
+      }
+    },
+    "error_codes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "http_status", "retryable"],
+        "properties": {
+          "code": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$"},
+          "http_status": {"type": "integer", "minimum": 400, "maximum": 599},
+          "retryable": {"type": "boolean"}
+        }
+      }
+    },
+    "operation_statuses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string"}
+    },
+    "event_types": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*\\.v[0-9]+$"}
+    },
+    "websocket_frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["frame", "direction", "fields"],
+        "properties": {
+          "frame": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$"},
+          "direction": {"enum": ["client", "server"]},
+          "fields": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "retry_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_attempts",
+        "initial_delay_ms",
+        "max_delay_ms",
+        "backoff_multiplier",
+        "retry_on_statuses",
+        "respect_retry_after"
+      ],
+      "properties": {
+        "max_attempts": {"type": "integer", "minimum": 1, "maximum": 10},
+        "initial_delay_ms": {"type": "integer", "minimum": 1},
+        "max_delay_ms": {"type": "integer", "minimum": 1},
+        "backoff_multiplier": {"type": "integer", "minimum": 1, "maximum": 10},
+        "retry_on_statuses": {"type": "array", "items": {"type": "integer"}},
+        "respect_retry_after": {"type": "boolean"}
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["major", "minor", "patch", "additive_optional_response_fields", "major_mismatch"],
+      "properties": {
+        "major": {"type": "integer", "minimum": 0},
+        "minor": {"type": "integer", "minimum": 0},
+        "patch": {"type": "integer", "minimum": 0},
+        "additive_optional_response_fields": {"enum": ["tolerated", "rejected"]},
+        "major_mismatch": {"enum": ["rejected", "tolerated"]}
+      }
+    }
+  }
+}

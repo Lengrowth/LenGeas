@@ -259,6 +259,8 @@ def run_suite(suite: str, selector: str | None = None) -> int:
         print(f"ERROR unknown suite {suite!r}; expected one of: {suite_names}", file=sys.stderr)
         return 2
     if _is_phase07_selector(selector):
+        if suite == "contract":
+            return _run_phase_pytest(suite, "phase07", "sdk-conformance")
         return _run_phase_pytest(suite, "phase07")
     if _is_phase06_selector(selector):
         phase06_dir = TESTS / SUITES[suite][0] / "phase06"

@@ -1,0 +1,113 @@
+{
+  "catalog_version": "0.1.0",
+  "api_version": "1.0.0",
+  "base_path": "/api/v1",
+  "auth_header": "Authorization",
+  "auth_scheme": "Bearer",
+  "idempotency_header": "Idempotency-Key",
+  "version_header": "X-LenGeas-Api-Version",
+  "sdk_version_header": "X-LenGeas-Sdk-Version",
+  "request_id_header": "X-Request-Id",
+  "retry_after_header": "Retry-After",
+  "etag_header": "ETag",
+  "if_match_header": "If-Match",
+  "cursor_query_parameter": "cursor",
+  "paths": [
+    {
+      "operation_id": "read_state",
+      "method": "GET",
+      "template": "/api/v1/games/{game_id}/players/{player_id}/state"
+    },
+    {
+      "operation_id": "execute_action",
+      "method": "POST",
+      "template": "/api/v1/games/{game_id}/players/{player_id}/actions/{action_id}",
+      "requires_idempotency": true
+    },
+    {
+      "operation_id": "read_receipt",
+      "method": "GET",
+      "template": "/api/v1/games/{game_id}/players/{player_id}/receipts/{receipt_id}"
+    },
+    {
+      "operation_id": "list_progression",
+      "method": "GET",
+      "template": "/api/v1/games/{game_id}/players/{player_id}/progression"
+    },
+    {
+      "operation_id": "list_quests",
+      "method": "GET",
+      "template": "/api/v1/games/{game_id}/players/{player_id}/quests"
+    },
+    {
+      "operation_id": "list_achievements",
+      "method": "GET",
+      "template": "/api/v1/games/{game_id}/players/{player_id}/achievements"
+    },
+    {
+      "operation_id": "list_items",
+      "method": "GET",
+      "template": "/api/v1/games/{game_id}/players/{player_id}/items"
+    },
+    {
+      "operation_id": "read_operation",
+      "method": "GET",
+      "template": "/api/v1/games/{game_id}/players/{player_id}/operations/{operation_id}"
+    },
+    {
+      "operation_id": "negotiate_version",
+      "method": "GET",
+      "template": "/api/v1/version"
+    }
+  ],
+  "error_codes": [
+    {"code": "authentication_required", "http_status": 401, "retryable": false},
+    {"code": "authorization_denied", "http_status": 403, "retryable": false},
+    {"code": "resource_not_found", "http_status": 404, "retryable": false},
+    {"code": "state_conflict", "http_status": 409, "retryable": false},
+    {"code": "idempotency_conflict", "http_status": 409, "retryable": false},
+    {"code": "condition_failed", "http_status": 409, "retryable": false},
+    {"code": "quest_not_completed", "http_status": 409, "retryable": false},
+    {"code": "validation_failed", "http_status": 422, "retryable": false},
+    {"code": "condition_requirements_not_met", "http_status": 422, "retryable": false},
+    {"code": "rate_limited", "http_status": 429, "retryable": true},
+    {"code": "service_unavailable", "http_status": 503, "retryable": true},
+    {"code": "request_timeout", "http_status": 504, "retryable": true},
+    {"code": "unknown_error", "http_status": 500, "retryable": false}
+  ],
+  "operation_statuses": ["queued", "running", "succeeded", "failed"],
+  "event_types": [
+    "economy.action_committed.v1",
+    "progression.node_unlocked.v1",
+    "progression.node_completed.v1",
+    "quest.started.v1",
+    "quest.objective_completed.v1",
+    "quest.completed.v1",
+    "quest.claimed.v1",
+    "achievement.progressed.v1",
+    "achievement.unlocked.v1"
+  ],
+  "websocket_frames": [
+    {"frame": "hello", "direction": "client", "fields": ["protocol_version", "token"]},
+    {"frame": "welcome", "direction": "server", "fields": ["protocol_version", "session_id"]},
+    {"frame": "subscribe", "direction": "client", "fields": ["topics"]},
+    {"frame": "subscribed", "direction": "server", "fields": ["topics"]},
+    {"frame": "event", "direction": "server", "fields": ["event"]},
+    {"frame": "error", "direction": "server", "fields": ["error"]}
+  ],
+  "retry_policy": {
+    "max_attempts": 5,
+    "initial_delay_ms": 250,
+    "max_delay_ms": 8000,
+    "backoff_multiplier": 2,
+    "retry_on_statuses": [429, 503, 504],
+    "respect_retry_after": true
+  },
+  "compatibility": {
+    "major": 1,
+    "minor": 0,
+    "patch": 0,
+    "additive_optional_response_fields": "tolerated",
+    "major_mismatch": "rejected"
+  }
+}

@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -31,6 +33,26 @@ def main() -> int:
     )
     if result.returncode:
         return result.returncode
+    # The Python SDK lives below packages/sdk-python, whose directory name is
+    # not a valid Python package identifier for mypy. A temporary mirror lets
+    # the strict check run without renaming the documented package directory.
+    sdk_source = ROOT / "packages" / "sdk-python" / "lengeas_sdk"
+    if sdk_source.exists():
+        with tempfile.TemporaryDirectory(prefix="lengeas-sdk-mypy-") as temp_dir:
+            mirror = Path(temp_dir) / "lengeas_sdk"
+            shutil.copytree(
+                sdk_source,
+                mirror,
+                ignore=shutil.ignore_patterns("__pycache__"),
+                dirs_exist_ok=True,
+            )
+            result = subprocess.run(
+                ["uv", "run", "--frozen", "mypy", "--strict", str(mirror)],
+                cwd=ROOT,
+                check=False,
+            )
+            if result.returncode:
+                return result.returncode
     # The generated model lives below packages/sdk-python, whose directory name
     # is not a valid Python package identifier for mypy. compileall below checks
     # its syntax while the repository mypy pass checks all importable packages.

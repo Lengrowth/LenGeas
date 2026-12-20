@@ -1,0 +1,15 @@
+[build-system]
+requires = ["hatchling==1.27.1"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lengeas-sdk"
+version = "0.1.0a1"
+description = "LenGeas Python server SDK for platform REST contracts"
+requires-python = ">=3.13"
+dependencies = [
+    "httpx==0.28.1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["lengeas_sdk"]
