@@ -293,6 +293,64 @@ PHASE07_ARTIFACT_PATHS = (
     "docs/evidence/phase-07/test-report.xml",
     "docs/evidence/phase-07/coverage.json",
 )
+PHASE08_ARTIFACT_PATHS = (
+    "Taskfile.yml",
+    "tools/dev/test_harness.py",
+    "tools/dev/evidence.py",
+    "tools/dev/phase_gate.py",
+    "apps/api/app/registry_api.py",
+    "apps/api/app/liveops_api.py",
+    "apps/workers/publishing_workflow.py",
+    "apps/workers/asset_worker",
+    "packages/domain/registry.py",
+    "packages/domain/publishing.py",
+    "packages/domain/definition_migration.py",
+    "packages/domain/remote_config.py",
+    "packages/domain/liveops.py",
+    "packages/domain/assets.py",
+    "packages/domain/localization.py",
+    "packages/persistence/mongodb/registry.py",
+    "packages/persistence/r2",
+    "packages/schemas/domain/definition-version.schema.json",
+    "packages/schemas/domain/remote-override.schema.json",
+    "tests/unit/phase08",
+    "tests/contract/publishing",
+    "tests/integration/publishing",
+    "tests/e2e/publishing",
+    "tests/security/publishing",
+    ".github/workflows/phase-08-qualification.yml",
+    "docs/phases/08-registry-publishing-liveops.md",
+    "docs/23-traceability-matrix.md",
+    "docs/governance/requirement-register.yaml",
+    "docs/governance/requirements.yaml",
+    "docs/governance/traceability-matrix.generated.md",
+    "docs/reference/registry-publishing-liveops-v1.md",
+    "docs/runbooks/definition-publish.md",
+    "docs/runbooks/definition-rollback.md",
+    "docs/runbooks/bad-definition.md",
+    "docs/runbooks/module-revocation.md",
+    "docs/runbooks/liveops-kill-switch.md",
+    "docs/evidence/phase-08/tasks/P08-T01.md",
+    "docs/evidence/phase-08/tasks/P08-T02.md",
+    "docs/evidence/phase-08/tasks/P08-T03.md",
+    "docs/evidence/phase-08/tasks/P08-T04.md",
+    "docs/evidence/phase-08/tasks/P08-T05.md",
+    "docs/evidence/phase-08/tasks/P08-T06.md",
+    "docs/evidence/phase-08/tasks/P08-T07.md",
+    "docs/evidence/phase-08/tasks/P08-T08.md",
+    "docs/evidence/phase-08/tasks/P08-T09.md",
+    "docs/evidence/phase-08/security/README.md",
+    "docs/evidence/phase-08/performance/README.md",
+    "docs/evidence/phase-08/performance/hosted-qualification.json",
+    "docs/evidence/phase-08/operations/README.md",
+    "docs/evidence/phase-08/blockers.md",
+    "docs/evidence/phase-08/decisions.md",
+    "docs/evidence/phase-08/handoff.md",
+    "docs/evidence/phase-08/commands.ndjson",
+    "docs/evidence/phase-08/test-report.xml",
+    "docs/evidence/phase-08/coverage.json",
+)
+PHASE08_TASKS = tuple(f"P08-T0{number}" for number in range(1, 10))
 TEXT_SUFFIXES = {
     ".env",
     ".hcl",
@@ -924,6 +982,151 @@ def build_phase07_manifest(existing: dict[str, object] | None) -> dict[str, obje
     }
 
 
+def verify_phase08_completeness(manifest: dict[str, object]) -> None:
+    evidence = ROOT / "docs" / "evidence" / "phase-08"
+    required = {
+        "blockers.md",
+        "decisions.md",
+        "handoff.md",
+        "commands.ndjson",
+        "test-report.xml",
+        "coverage.json",
+        "security/README.md",
+        "performance/README.md",
+        "performance/hosted-qualification.json",
+        "operations/README.md",
+        *{f"tasks/P08-T0{number}.md" for number in range(1, 10)},
+    }
+    present = {
+        path.relative_to(evidence).as_posix() for path in evidence.rglob("*") if path.is_file()
+    }
+    missing = sorted(required - present)
+    if missing:
+        raise SystemExit("Phase 08 evidence is incomplete: " + ", ".join(missing))
+    if manifest.get("status") != "in_review" or manifest.get("blockers") != []:
+        raise SystemExit("Phase 08 evidence must remain in_review with no implementation blockers")
+    if manifest.get("completed_task_ids") != list(PHASE08_TASKS):
+        raise SystemExit("Phase 08 manifest must list P08-T01 through P08-T09")
+    for task_id in PHASE08_TASKS:
+        task_text = (evidence / "tasks" / f"{task_id}.md").read_text(encoding="utf-8")
+        if "**Status:** `in_review`" not in task_text:
+            raise SystemExit(f"{task_id} evidence must remain in_review")
+    import xml.etree.ElementTree as ET
+
+    report = ET.parse(evidence / "test-report.xml").getroot()
+    suites = [report] if report.tag == "testsuite" else list(report)
+    failures = sum(int(suite.attrib.get("failures", "0")) for suite in suites)
+    errors = sum(int(suite.attrib.get("errors", "0")) for suite in suites)
+    tests = sum(int(suite.attrib.get("tests", "0")) for suite in suites)
+    if failures or errors or tests < 60:
+        raise SystemExit(
+            "Phase 08 test report is failing or lacks required local behavior coverage"
+        )
+    coverage = json.loads((evidence / "coverage.json").read_text(encoding="utf-8"))
+    totals = coverage.get("totals", {})
+    if not isinstance(totals, dict) or not isinstance(totals.get("percent_covered"), (int, float)):
+        raise SystemExit("Phase 08 coverage report has no numeric totals.percent_covered")
+    commands = (evidence / "commands.ndjson").read_text(encoding="utf-8")
+    for command in (
+        "task test:unit -- phase08",
+        "task test:contract -- phase08",
+        "task test:integration -- phase08",
+        "task test:e2e -- phase08",
+        "task test:security -- phase08",
+        "task lint",
+        "task typecheck",
+        "task phase:gate PHASE=08",
+        "task evidence PHASE=08",
+    ):
+        if command not in commands:
+            raise SystemExit(f"Phase 08 evidence does not record: {command}")
+
+
+def build_phase08_manifest(existing: dict[str, object] | None) -> dict[str, object]:
+    existing = existing or {}
+    qualification = json.loads(
+        (
+            ROOT / "docs" / "evidence" / "phase-08" / "performance" / "hosted-qualification.json"
+        ).read_text(encoding="utf-8")
+    )
+    artifacts: list[dict[str, str]] = []
+    for value in PHASE08_ARTIFACT_PATHS:
+        path = ROOT / value
+        if not path.exists():
+            raise SystemExit(f"Phase 08 evidence artifact is missing: {value}")
+        artifacts.append({"path": value, "sha256": digest(path)})
+    return {
+        "schema_version": "1.0.0",
+        "phase": "08",
+        "status": "in_review",
+        "start_utc": existing.get(
+            "start_utc", datetime.now(UTC).isoformat().replace("+00:00", "Z")
+        ),
+        "end_utc": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
+        "base_commit": existing.get("base_commit", git_head()),
+        "final_commit": git_head(),
+        "agent_identity": "Codex root phase agent",
+        "toolchain": {
+            "python": "3.13.5 via uv 0.11.29",
+            "task": "3.53.1",
+            "pytest": "8.4.2",
+            "ruff": "0.13.1",
+            "mypy": "1.18.2",
+            "celery": "5.6.0",
+            "mongodb": "unavailable on workstation",
+            "clamav": "unavailable on workstation (injected scanner fixtures ran)",
+            "hosted_qualification": (
+                f"{qualification['run_result']}; {qualification['run_url']}"
+                if qualification.get("run_url")
+                else str(qualification.get("run_result", "pending"))
+            ),
+        },
+        "completed_task_ids": list(PHASE08_TASKS),
+        "requirement_ids": ["RQ-009", "RQ-013", "RQ-025"],
+        "artifacts": artifacts,
+        "tests": [
+            "task test:unit -- phase08",
+            "task test:contract -- phase08 (registry, publishing, LiveOps, asset, and localization API contracts)",  # noqa: E501
+            "task test:integration -- phase08 (pipeline races, stage failures, resume, audit reconstruction)",  # noqa: E501
+            "task test:e2e -- phase08 (author-to-publish-to-rollback flow)",
+            "task test:security -- phase08 (AI approval prohibition, allowlists, bounds, revocation, immutability)",  # noqa: E501
+            "task lint",
+            "task typecheck",
+            "task phase:gate PHASE=08",
+            "task evidence PHASE=08",
+            (
+                f"GitHub Actions hosted qualification {qualification['run_url']}: "
+                f"{qualification['run_result']} on {qualification['workflow_head_sha']}"
+                if qualification.get("run_url")
+                else "GitHub Actions hosted qualification pending dispatch"
+            ),
+        ],
+        "open_risks": [
+            (
+                "MongoDB registry and channel index/transaction behavior was not exercised "
+                "locally: Docker and MONGODB_URI are not configured."
+            ),
+            (
+                "Live ClamAV scanning, R2 event notifications, and Cloudflare Images delivery "
+                "were unavailable locally; fixture scanners and in-process stores ran instead."
+            ),
+            (
+                "Production composition must wire the registry, publishing, and LiveOps "
+                "services to durable Mongo repositories and the Celery broker before traffic."
+            ),
+        ],
+        "next_phase_prerequisites": [
+            (
+                "Phase 09 consumes the active-definition resolver, channel and pinning "
+                "interface, bundle/signature contract, migration hook, operation API, "
+                "remote-config resolver, LiveOps timer needs, asset and localization APIs, "
+                "audit event list, and rollback runbooks documented in the Phase 08 handoff."
+            )
+        ],
+        "blockers": [],
+    }
+
+
 def build_manifest(existing: dict[str, object] | None) -> dict[str, object]:
     artifacts = []
     for value in ARTIFACT_PATHS:
@@ -1486,8 +1689,29 @@ def main() -> int:
             f"{manifest_path.relative_to(ROOT)}"
         )
         return 0
+    if args.phase == "08":
+        evidence = ROOT / "docs" / "evidence" / "phase-08"
+        manifest_path = evidence / "manifest.json"
+        phase08_existing = load_manifest(manifest_path) if manifest_path.exists() else None
+        if not args.regenerate:
+            if phase08_existing is None:
+                raise SystemExit(f"Phase 08 evidence manifest is missing: {manifest_path}")
+            verify_manifest(phase08_existing)
+            verify_phase08_completeness(phase08_existing)
+            print(f"PASS evidence manifest verified (read-only): {manifest_path.relative_to(ROOT)}")
+            return 0
+        manifest = build_phase08_manifest(phase08_existing)
+        manifest_path.write_text(
+            json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        verify_manifest(load_manifest(manifest_path))
+        print(
+            "PASS Phase 08 evidence manifest regenerated and verified: "
+            f"{manifest_path.relative_to(ROOT)}"
+        )
+        return 0
     if args.phase != "01":
-        raise SystemExit("supported evidence phases are 01, 02, 03, 04, 05, 06, and 07")
+        raise SystemExit("supported evidence phases are 01, 02, 03, 04, 05, 06, 07, and 08")
     evidence = ROOT / "docs" / "evidence" / "phase-01"
     manifest_path = evidence / "manifest.json"
     if not args.regenerate:

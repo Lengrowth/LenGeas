@@ -10,15 +10,15 @@ Phase 07 is accepted.
 
 ## Tasks
 
-- [ ] **P08-T01 — Implement definition registry.** Store drafts, branches, immutable versions, bundle digests, R2 artifacts, channels, statuses, authors, and ancestry. Evidence: immutability tests.
-- [ ] **P08-T02 — Implement module registry.** Store signed package manifests/artifacts, exact dependency resolution, compatibility, revocation, and install validation. Depends on P08-T01. Evidence: resolution suite.
-- [ ] **P08-T03 — Implement publishing pipeline.** Orchestrate freeze, validation, tests, migration rehearsal, simulation hook, signed report, staging, soak, approvals, canary, and channel update. Depends on P08-T01–T02, P04-T05–T06. Evidence: full synthetic publish.
-- [ ] **P08-T04 — Implement definition migration/pinning.** Pin sessions, migrate players between sessions, enforce compatibility, report migration status, and stop incompatible rollback. Depends on P08-T03, P07-T01. Evidence: mixed-version tests.
-- [ ] **P08-T05 — Implement rollback.** Move channel pointers, monitor canary gates, warm caches, preserve granted value, and forward-repair incompatible state. Depends on P08-T03–T04. Evidence: rollback/re-promotion drill.
-- [ ] **P08-T06 — Implement remote config.** Enforce mutable-field allowlists, numeric bounds, cohorts, approvals, UTC windows, expiry, kill switch, and audit. Depends on P08-T03. Evidence: prohibited-field tests.
-- [ ] **P08-T07 — Implement LiveOps.** Deliver events, seasons, quest schedules, content activation, offers, calendars, closure behavior, and overlapping-schedule validation. Depends on P08-T06, P07-T02. Evidence: time-travel suite.
-- [ ] **P08-T08 — Secure publishing.** Enforce separation of duties, signed artifacts, provenance, environment permissions, AI prohibition, and complete audit reconstruction. Depends on P08-T03–T07. Evidence: authorization/red-team report.
-- [ ] **P08-T09 — Build assets and localization.** Implement asset metadata/lifecycle, R2 quarantine/approved storage, Queue-to-Celery scanning, ClamAV and image sanitization, Cloudflare Images variants, signed delivery, licenses/takedown, ICU MessageFormat catalogs, fallback, schema validation, and definition reference checks. Depends on P08-T01, P02-T06. Evidence: malicious-upload, CDN-revocation, and locale conformance reports.
+- [x] **P08-T01 — Implement definition registry.** Store drafts, branches, immutable versions, bundle digests, R2 artifacts, channels, statuses, authors, and ancestry. Evidence: immutability tests.
+- [x] **P08-T02 — Implement module registry.** Store signed package manifests/artifacts, exact dependency resolution, compatibility, revocation, and install validation. Depends on P08-T01. Evidence: resolution suite.
+- [x] **P08-T03 — Implement publishing pipeline.** Orchestrate freeze, validation, tests, migration rehearsal, simulation hook, signed report, staging, soak, approvals, canary, and channel update. Depends on P08-T01–T02, P04-T05–T06. Evidence: full synthetic publish.
+- [x] **P08-T04 — Implement definition migration/pinning.** Pin sessions, migrate players between sessions, enforce compatibility, report migration status, and stop incompatible rollback. Depends on P08-T03, P07-T01. Evidence: mixed-version tests.
+- [x] **P08-T05 — Implement rollback.** Move channel pointers, monitor canary gates, warm caches, preserve granted value, and forward-repair incompatible state. Depends on P08-T03–T04. Evidence: rollback/re-promotion drill.
+- [x] **P08-T06 — Implement remote config.** Enforce mutable-field allowlists, numeric bounds, cohorts, approvals, UTC windows, expiry, kill switch, and audit. Depends on P08-T03. Evidence: prohibited-field tests.
+- [x] **P08-T07 — Implement LiveOps.** Deliver events, seasons, quest schedules, content activation, offers, calendars, closure behavior, and overlapping-schedule validation. Depends on P08-T06, P07-T02. Evidence: time-travel suite.
+- [x] **P08-T08 — Secure publishing.** Enforce separation of duties, signed artifacts, provenance, environment permissions, AI prohibition, and complete audit reconstruction. Depends on P08-T03–T07. Evidence: authorization/red-team report.
+- [x] **P08-T09 — Build assets and localization.** Implement asset metadata/lifecycle, R2 quarantine/approved storage, Queue-to-Celery scanning, ClamAV and image sanitization, Cloudflare Images variants, signed delivery, licenses/takedown, ICU MessageFormat catalogs, fallback, schema validation, and definition reference checks. Depends on P08-T01, P02-T06. Evidence: malicious-upload, CDN-revocation, and locale conformance reports.
 
 ## Exit gate
 

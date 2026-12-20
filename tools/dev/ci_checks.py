@@ -21,6 +21,7 @@ EXPECTED_WORKFLOWS = {
     "codeql.yml",
     "phase-06-qualification.yml",
     "phase-07-qualification.yml",
+    "phase-08-qualification.yml",
 }
 ACTION_REF = re.compile(r"uses:\s*[^\s#]+@(?P<ref>v?\d+\.\d+\.\d+(?:\.\d+)?)\s*(?:#.*)?$")
 LOCAL_LINK = re.compile(r"(?<!!)\[[^]]*\]\(([^)]+)\)")

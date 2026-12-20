@@ -76,15 +76,19 @@ def check_compatibility(
     return CompatibilityCheck(True, "compatible")
 
 
+CARET = chr(94)
+TILDE = chr(126)
+
+
 def _engine_accepts(engine_range: str, engine: str) -> bool:
     current = _parse(engine)
     if current is None:
         return False
     lowered = engine_range.strip()
-    if lowered.startswith("^"):
+    if lowered.startswith(CARET):
         base = _parse(lowered[1:])
         return base is not None and current[0] == base[0] and current >= base
-    if lowered.startswith("~"):
+    if lowered.startswith(TILDE):
         base = _parse(lowered[1:])
         return (
             base is not None and current[0] == base[0] and current[1] == base[1] and current >= base

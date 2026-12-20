@@ -1,0 +1,280 @@
+{
+  "agent_identity": "Codex root phase agent",
+  "artifacts": [
+    {
+      "path": "Taskfile.yml",
+      "sha256": "cc03e448fad7bea7430217a01930dc433a967cde340192a858a48e9abee36c3d"
+    },
+    {
+      "path": "tools/dev/test_harness.py",
+      "sha256": "644f5fbd143c6d49970ca6f9004cd040f9b381700569111e02612214b47e56a0"
+    },
+    {
+      "path": "tools/dev/evidence.py",
+      "sha256": "7c00ea7cb7139f651b434459e6745fbe127d78c1ed252d923b7af753d558db2c"
+    },
+    {
+      "path": "tools/dev/phase_gate.py",
+      "sha256": "60f1c91e03133ddf784a00f63a06b2997ab2f6b05f92b345c908bff98a7b6bcb"
+    },
+    {
+      "path": "apps/api/app/registry_api.py",
+      "sha256": "ebf888005dee80ccec6b5d3d9a4c024244bd4177cfcf249480fe3443cc148201"
+    },
+    {
+      "path": "apps/api/app/liveops_api.py",
+      "sha256": "2eec3f7beb9f9a294745c460dd5bc58b77cbaca08dc4869b443353af48776094"
+    },
+    {
+      "path": "apps/workers/publishing_workflow.py",
+      "sha256": "cd8ab60c5dca8b1c595c134d20dad663d390892e42f9e45e992d5e67b6f49f52"
+    },
+    {
+      "path": "apps/workers/asset_worker",
+      "sha256": "34b00c8a0c68ce9802b923a3a95071aaaca10b8a7fb206215fd4508fe2df9878"
+    },
+    {
+      "path": "packages/domain/registry.py",
+      "sha256": "3cfac1de88854fd734998517e3442f5584130f337393bb7341eaf359f988dc5e"
+    },
+    {
+      "path": "packages/domain/publishing.py",
+      "sha256": "cc439cd04ba1297aa452af69fd57acbc184beafe2006f69db7122bcf7fe4032c"
+    },
+    {
+      "path": "packages/domain/definition_migration.py",
+      "sha256": "60bf645ac104a169cdc329a9350c4d5e173e33718391b103747e9555858ebd56"
+    },
+    {
+      "path": "packages/domain/remote_config.py",
+      "sha256": "cb2f734cc6d3f24e460ba0b12addd1cdbc6280de09ddc937e3bcaeddd7226816"
+    },
+    {
+      "path": "packages/domain/liveops.py",
+      "sha256": "487ab8368062a9192ba812c18dd8efaa23d0e44bbf359a10e86e42abbf613996"
+    },
+    {
+      "path": "packages/domain/assets.py",
+      "sha256": "6753bc7bb17d2e3d7a5f321a6b09e177fa8201a2172b8b630a1f8efb3672ef41"
+    },
+    {
+      "path": "packages/domain/localization.py",
+      "sha256": "3cf583f90d4dfb7b9cb91623ab44043dffcd95bc5c16d7a59012b2c8a7a9baff"
+    },
+    {
+      "path": "packages/persistence/mongodb/registry.py",
+      "sha256": "4bd9ef858e0b327baca87363044ffc8b456935714e63161cbf1c8915371685f9"
+    },
+    {
+      "path": "packages/persistence/r2",
+      "sha256": "a73863b53981236cddb52227cad6242c106a13b8325d13da81fd1d164e61e1df"
+    },
+    {
+      "path": "packages/schemas/domain/definition-version.schema.json",
+      "sha256": "4bda3e5542ae2ff9a17304c68c2d0e62bcd6a4d17d34c62368ff71878425d509"
+    },
+    {
+      "path": "packages/schemas/domain/remote-override.schema.json",
+      "sha256": "10956e075d2c4318e59e445989ade94fc048c38e82dbe5a320f8767d698b84ae"
+    },
+    {
+      "path": "tests/unit/phase08",
+      "sha256": "698590027e35404910c9f4aa7ceaf13d3c2240f06a2f68e6512838aa86f7d2eb"
+    },
+    {
+      "path": "tests/contract/publishing",
+      "sha256": "9d5008683443e870ddf7b945538bab43b2533a31c79da138c01505a03599a384"
+    },
+    {
+      "path": "tests/integration/publishing",
+      "sha256": "4abfb09820ad1cb720cc95daa5a101d5acc4d9ed1f804dad78c7718efc4c5b87"
+    },
+    {
+      "path": "tests/e2e/publishing",
+      "sha256": "0bd95f09df28966da137cc4668b113bfc082622b7e6edab5ab28ea5769004072"
+    },
+    {
+      "path": "tests/security/publishing",
+      "sha256": "42e75f6f72cf0228345f0c6c7dea39a98d7be1d788cde69459c8ad4a59772248"
+    },
+    {
+      "path": ".github/workflows/phase-08-qualification.yml",
+      "sha256": "b5be569dffe8248c8499acdc557190d21b3dd7e18ef8742641d1171acffcba31"
+    },
+    {
+      "path": "docs/phases/08-registry-publishing-liveops.md",
+      "sha256": "f9e42e4d61e0058b8e560d300fefb6de17617f921d2720ea614e876973247d7d"
+    },
+    {
+      "path": "docs/23-traceability-matrix.md",
+      "sha256": "c09656ed7b7f2423af4734b6dba43f8726fa21bff330279f61e3d425667e7cd2"
+    },
+    {
+      "path": "docs/governance/requirement-register.yaml",
+      "sha256": "8226361614af72d0f7b9386307b3fbb783203b6062e290c761a00e42f54ac84d"
+    },
+    {
+      "path": "docs/governance/requirements.yaml",
+      "sha256": "eac2fce72292a527800c613d224b0df695bce571133df1b7e182aaeef2fadb00"
+    },
+    {
+      "path": "docs/governance/traceability-matrix.generated.md",
+      "sha256": "5f5b937b04af3af76aa965c1ef715d5b4212d8bbc6c8e7b98c3d7c1d2abb6d05"
+    },
+    {
+      "path": "docs/reference/registry-publishing-liveops-v1.md",
+      "sha256": "38aed86c1febf0e6dc13053f2b52c905068b060c4beb95dfabf97ee69503ac0c"
+    },
+    {
+      "path": "docs/runbooks/definition-publish.md",
+      "sha256": "5f6483ac9785921efb49d762411088e14820e7cd7f8c90d911a472e3aa1d1f95"
+    },
+    {
+      "path": "docs/runbooks/definition-rollback.md",
+      "sha256": "1362e692fbd9fcb34d930618b88b3d485d47e4b22133b183264db4b60ba43550"
+    },
+    {
+      "path": "docs/runbooks/bad-definition.md",
+      "sha256": "f47f612ef3a08da717f6cd0a357c62b2e67e6b48cb1ba99ed754e7c1409c3bd9"
+    },
+    {
+      "path": "docs/runbooks/module-revocation.md",
+      "sha256": "ac9e84d821b4b4cb71194914964d17e6dbdc1a30e8ecd1e13609b8e200eae55b"
+    },
+    {
+      "path": "docs/runbooks/liveops-kill-switch.md",
+      "sha256": "6bc557eae7aa34cf3973a1a388f95a5b6e900c4d4d6610637a23810e114979e0"
+    },
+    {
+      "path": "docs/evidence/phase-08/tasks/P08-T01.md",
+      "sha256": "ac876d7c9a9c2818b99b47dd9739a4481cfa8f86aa89c1303293e0fbb798cca5"
+    },
+    {
+      "path": "docs/evidence/phase-08/tasks/P08-T02.md",
+      "sha256": "0c50ebb368c76d2e595780f2a40f088737e6b04ca396c1b00d70f4eed54f4693"
+    },
+    {
+      "path": "docs/evidence/phase-08/tasks/P08-T03.md",
+      "sha256": "d041348e983888e985cfcb7c25128d42152ca04ed215ebb817738c95b811e8a1"
+    },
+    {
+      "path": "docs/evidence/phase-08/tasks/P08-T04.md",
+      "sha256": "30c1f7249d3ee668e5107c04cf5b50243d44173b48f3142992495c2c5dd41f7d"
+    },
+    {
+      "path": "docs/evidence/phase-08/tasks/P08-T05.md",
+      "sha256": "1285a03777c09219d3ae5dec6081ac2291af107b12c88f57f58b8a1ccd2cb676"
+    },
+    {
+      "path": "docs/evidence/phase-08/tasks/P08-T06.md",
+      "sha256": "a3ea6cff20cb99cb88ad63eba57ff987e5c5c3e4ab1449b55a408a23bdf98593"
+    },
+    {
+      "path": "docs/evidence/phase-08/tasks/P08-T07.md",
+      "sha256": "bd00ec11b9e22de50fc0cf5123ba6a3f5ab05ada95c78d8bb2d745a97edc3ffc"
+    },
+    {
+      "path": "docs/evidence/phase-08/tasks/P08-T08.md",
+      "sha256": "fbe95efc158485bc1df77800a55f6d9c794daf02daaf6fe0efb8bc15b1ead225"
+    },
+    {
+      "path": "docs/evidence/phase-08/tasks/P08-T09.md",
+      "sha256": "d5a3e632402bc0032f77b2e24699c70f1391cd18483a08ecef5ab6a32b49c2d6"
+    },
+    {
+      "path": "docs/evidence/phase-08/security/README.md",
+      "sha256": "869436d2f3b288aa619e95285a44e22e7de875a5d7de7e987b4f7d9a652a6c94"
+    },
+    {
+      "path": "docs/evidence/phase-08/performance/README.md",
+      "sha256": "2603d3a8fa0ba8c6c6b75bc11e22987ae7a9ee7d52fc7cc9b196293bade802df"
+    },
+    {
+      "path": "docs/evidence/phase-08/performance/hosted-qualification.json",
+      "sha256": "cd3b327265fe6edbcb8fa1c3fbdacc00dd40fd824d9bf293c185cf1b43150c67"
+    },
+    {
+      "path": "docs/evidence/phase-08/operations/README.md",
+      "sha256": "3dd6c7a18f52d0a08b1b205d03dff9fc32778f23f0844528bd117daa81037717"
+    },
+    {
+      "path": "docs/evidence/phase-08/blockers.md",
+      "sha256": "f06cc5b1ed2a6265af11575b6d38f72c1909675887f7ead99569d56113c9360f"
+    },
+    {
+      "path": "docs/evidence/phase-08/decisions.md",
+      "sha256": "cded63833ccb1fed6cdac23fde36c67eeeed061c6602efc3db87a4e655dc3765"
+    },
+    {
+      "path": "docs/evidence/phase-08/handoff.md",
+      "sha256": "b6ec0ff0b148d28bbfab1be465846478a6232e071eda5d10590d9d0045944293"
+    },
+    {
+      "path": "docs/evidence/phase-08/commands.ndjson",
+      "sha256": "dbbf584fe68649fa6ab9679f006434ac6de00b7556162bb705b116e75bd2b167"
+    },
+    {
+      "path": "docs/evidence/phase-08/test-report.xml",
+      "sha256": "b8da17b5040986e84ab1d1932fd9ad5c572518003c43d5fcc563519d47a39b9d"
+    },
+    {
+      "path": "docs/evidence/phase-08/coverage.json",
+      "sha256": "148d2d7777e5e6bbdeecca703ae3dfc4645727fbf1c0b206417e7941f932027d"
+    }
+  ],
+  "base_commit": "59ffcf3018f993198a1808eb5b26c565dff063c2",
+  "blockers": [],
+  "completed_task_ids": [
+    "P08-T01",
+    "P08-T02",
+    "P08-T03",
+    "P08-T04",
+    "P08-T05",
+    "P08-T06",
+    "P08-T07",
+    "P08-T08",
+    "P08-T09"
+  ],
+  "end_utc": "2026-12-20T16:06:17.253503Z",
+  "final_commit": "59ffcf3018f993198a1808eb5b26c565dff063c2",
+  "next_phase_prerequisites": [
+    "Phase 09 consumes the active-definition resolver, channel and pinning interface, bundle/signature contract, migration hook, operation API, remote-config resolver, LiveOps timer needs, asset and localization APIs, audit event list, and rollback runbooks documented in the Phase 08 handoff."
+  ],
+  "open_risks": [
+    "MongoDB registry and channel index/transaction behavior was not exercised locally: Docker and MONGODB_URI are not configured.",
+    "Live ClamAV scanning, R2 event notifications, and Cloudflare Images delivery were unavailable locally; fixture scanners and in-process stores ran instead.",
+    "Production composition must wire the registry, publishing, and LiveOps services to durable Mongo repositories and the Celery broker before traffic."
+  ],
+  "phase": "08",
+  "requirement_ids": [
+    "RQ-009",
+    "RQ-013",
+    "RQ-025"
+  ],
+  "schema_version": "1.0.0",
+  "start_utc": "2026-12-20T16:06:17.253471Z",
+  "status": "in_review",
+  "tests": [
+    "task test:unit -- phase08",
+    "task test:contract -- phase08 (registry, publishing, LiveOps, asset, and localization API contracts)",
+    "task test:integration -- phase08 (pipeline races, stage failures, resume, audit reconstruction)",
+    "task test:e2e -- phase08 (author-to-publish-to-rollback flow)",
+    "task test:security -- phase08 (AI approval prohibition, allowlists, bounds, revocation, immutability)",
+    "task lint",
+    "task typecheck",
+    "task phase:gate PHASE=08",
+    "task evidence PHASE=08",
+    "GitHub Actions hosted qualification pending dispatch"
+  ],
+  "toolchain": {
+    "celery": "5.6.0",
+    "clamav": "unavailable on workstation (injected scanner fixtures ran)",
+    "hosted_qualification": "pending",
+    "mongodb": "unavailable on workstation",
+    "mypy": "1.18.2",
+    "pytest": "8.4.2",
+    "python": "3.13.5 via uv 0.11.29",
+    "ruff": "0.13.1",
+    "task": "3.53.1"
+  }
+}

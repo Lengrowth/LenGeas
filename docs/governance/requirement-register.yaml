@@ -70,9 +70,9 @@ requirements:
     title: Immutable versioning and publishing
     owner_role: release_manager
     source_anchors: [docs/00-product-charter.md#v1-completion-boundary, docs/10-versioning-publishing-liveops.md#publishing-state-machine]
-    phase_tasks: [P00-T01, P00-T06, P08-T01]
+    phase_tasks: [P00-T01, P00-T06, P08-T01, P08-T02, P08-T03, P08-T04, P08-T05, P08-T08]
     verification_method: rollback and re-promotion report
-    evidence_path: docs/evidence/phase-00/tasks/P00-T06.md
+    evidence_path: docs/evidence/phase-08/manifest.json
   - id: RQ-010
     title: Events, jobs, and timers
     owner_role: platform_operations_owner
@@ -98,9 +98,9 @@ requirements:
     title: LiveOps, monetization, and entitlements
     owner_role: economy_owner
     source_anchors: [docs/00-product-charter.md#v1-completion-boundary, docs/17-security-and-abuse-prevention.md#economy-and-purchase-integrity]
-    phase_tasks: [P00-T01, P00-T06, P11-T05]
+    phase_tasks: [P00-T01, P00-T06, P08-T06, P08-T07, P11-T05]
     verification_method: purchase and kill-switch report
-    evidence_path: docs/evidence/phase-00/tasks/P00-T06.md
+    evidence_path: docs/evidence/phase-08/manifest.json
   - id: RQ-014
     title: Game Studio
     owner_role: studio_owner
@@ -184,7 +184,7 @@ requirements:
     source_anchors: [docs/00-product-charter.md#v1-completion-boundary, docs/24-assets-localization-notifications.md#required-controls]
     phase_tasks: [P00-T01, P00-T06, P08-T09, P10-T09, P12-T09]
     verification_method: upload-to-delivery, locale, and provider-failover evidence
-    evidence_path: docs/evidence/phase-00/tasks/P00-T06.md
+    evidence_path: docs/evidence/phase-08/manifest.json
 mandatory_controls:
   - id: MC-001
     statement: Backend is authoritative for authenticated online state, economy value, inventory, entitlements, published definitions, competitive results, and cross-game rewards.

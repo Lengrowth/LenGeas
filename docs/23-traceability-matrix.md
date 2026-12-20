@@ -12,11 +12,11 @@ This matrix maps product requirements to authoritative design documents, deliver
 | RQ-006 Universal identity and guests | 08 | 03 | Identity/merge E2E report |
 | RQ-007 Tenant/game isolation | 01, 07, 08, 17 | 03, 05, 17 | Tenant escape report; Phase 05 namespace and scoped-action checks |
 | RQ-008 Saves, migrations, offline sync | 11 | 09 | Multi-device conflict report |
-| RQ-009 Immutable versioning/publishing | 10 | 08 | Rollback and re-promotion report |
+| RQ-009 Immutable versioning/publishing | 10 | 08 | Phase 08 registry immutability, promotion pipeline, canary rollback, and migration evidence |
 | RQ-010 Events/jobs/timers | 09 | 05, 10 | Phase 05 outbox/inbox duplicate-delivery contract and backlog report |
 | RQ-011 Simulation and balance | 12 | 10 | Deterministic simulation report |
 | RQ-012 Experiments and analytics | 12 | 10, 11 | SRM/data-quality/decision report |
-| RQ-013 LiveOps/monetization/entitlements | 10, 17 | 11 | Purchase and kill-switch report |
+| RQ-013 LiveOps/monetization/entitlements | 10, 17 | 08, 11 | Phase 08 LiveOps schedules, remote-config allowlists, and kill-switch evidence |
 | RQ-014 Game Studio | 13 | 12 | Author-to-publish E2E report |
 | RQ-015 Solo mechanics packages | 14 | 13 | Package release reports |
 | RQ-016 Social/async multiplayer | 15 | 14 | Async lifecycle/load report |
@@ -28,7 +28,7 @@ This matrix maps product requirements to authoritative design documents, deliver
 | RQ-022 Multi-language SDKs | 04, 09 | 07, 14, 15 | Phase 07 five-SDK parity report and clean-install packaging evidence |
 | RQ-023 Human/AI shared interfaces | 13, 16 | 12, 16 | Identical API audit |
 | RQ-024 Platform completion before first game | 00, 22 | 00, 17 | Owner-approved completion record |
-| RQ-025 Assets, localization, notifications | 24 | 08, 10, 12 | Upload-to-delivery, locale, and provider-failover evidence |
+| RQ-025 Assets, localization, notifications | 24 | 08, 10, 12 | Phase 08 asset lifecycle, scanning, and localization conformance; later phases add delivery/provider evidence |
 
 ## Maintenance rule
 

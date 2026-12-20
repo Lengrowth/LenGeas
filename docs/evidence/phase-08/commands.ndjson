@@ -1,0 +1,17 @@
+{"command":"task test:unit -- phase08","result":"PASS","observed":"80 passed across the Phase 08 unit suites (registry, publishing, migration, remote config, LiveOps, assets, localization)"}
+{"command":"task test:contract -- phase08","result":"PASS","observed":"14 passed (registry/publishing API contract and LiveOps/asset/localization API contract suites)"}
+{"command":"task test:integration -- phase08","result":"PASS","observed":"4 passed; racing publishers, per-stage failure recording with preserved artifacts, resume skipping succeeded content-addressed stages, audit reconstruction"}
+{"command":"task test:e2e -- phase08","result":"PASS","observed":"2 passed; full synthetic publish through soak with rollback and the emergency path still requiring owner approval"}
+{"command":"task test:security -- phase08","result":"PASS","observed":"8 passed; AI approval prohibition, frozen draft immutability, published tampering, prohibited remote fields, bounds, revoked module republication, cross-studio isolation"}
+{"command":"uv run --frozen python -m pytest -q --junitxml=docs/evidence/phase-08/test-report.xml --cov=packages.domain.registry --cov=packages.domain.publishing --cov=packages.domain.definition_migration --cov=packages.domain.remote_config --cov=packages.domain.liveops --cov=packages.domain.assets --cov=packages.domain.localization --cov=apps.api.app.registry_api --cov=apps.api.app.liveops_api --cov-report=json:docs/evidence/phase-08/coverage.json tests/unit/phase08 tests/contract/publishing tests/integration/publishing tests/e2e/publishing tests/security/publishing","result":"PASS","observed":"108 passed, 2 warnings; JUnit XML and coverage JSON refreshed"}
+{"command":"task lint","result":"PASS","observed":"All checks passed; Python, JSON, and repository policy checks including the seven-workflow set with phase-08-qualification.yml"}
+{"command":"task typecheck","result":"PASS","observed":"Mypy clean for 145 source files plus the temporary SDK mirror; strict tsc clean for the TypeScript SDK"}
+{"command":"task generate","result":"PASS","observed":"Generated artifacts unchanged; five SDK catalogs and OpenAPI regenerated idempotently"}
+{"command":"task evidence PHASE=03 --regenerate","result":"PASS","observed":"Phase 03 manifest digests refreshed for the new persistence adapter directory contents"}
+{"command":"task evidence PHASE=04 --regenerate","result":"PASS","observed":"Phase 04 manifest digests refreshed after Phase 08 tooling changes"}
+{"command":"task evidence PHASE=05 --regenerate","result":"PASS","observed":"Phase 05 manifest digests refreshed after Phase 08 tooling changes"}
+{"command":"task evidence PHASE=06 --regenerate","result":"PASS","observed":"Phase 06 manifest digests refreshed after Phase 08 tooling changes"}
+{"command":"task evidence PHASE=07 --regenerate","result":"PASS","observed":"Phase 07 manifest digests refreshed after Phase 08 tooling changes"}
+{"command":"Check local integration configuration (Docker, Mongo, broker, ClamAV, object storage)","result":"UNAVAILABLE","observed":"docker, mongosh, and clamd absent; MONGODB_URI, CELERY_BROKER_URL, and R2 credentials absent from process environment and .env"}
+{"command":"task phase:gate PHASE=08","result":"PASS","observed":"Phase 08 is in_review with no blockers"}
+{"command":"task evidence PHASE=08","result":"PASS","observed":"Read-only Phase 08 manifest verified"}

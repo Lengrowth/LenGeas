@@ -1,0 +1,91 @@
+name: phase-08-qualification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publishing-domain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: astral-sh/setup-uv@v6.7.0
+        with:
+          version: 0.11.29
+      - uses: pnpm/action-setup@v4.1.0
+        with:
+          version: 11.20.0
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version: 22.16.0
+      - run: uv sync --frozen --python 3.13.5
+      - name: Run the Phase 08 publishing domain suites
+        run: |
+          uv run --frozen python -m pytest -q \
+            tests/unit/phase08 \
+            tests/contract/publishing \
+            tests/integration/publishing \
+            tests/e2e/publishing \
+            tests/security/publishing
+      - name: Lint and type-check the phase tree
+        run: |
+          uv run --frozen ruff check apps packages tools tests
+          uv run --frozen python tools/dev/typecheck.py
+
+  full-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: astral-sh/setup-uv@v6.7.0
+        with:
+          version: 0.11.29
+      - uses: pnpm/action-setup@v4.1.0
+        with:
+          version: 11.20.0
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version: 22.16.0
+      - uses: go-task/setup-task@v2.2.0
+        with:
+          version: 3.53.1
+      - run: task bootstrap
+      - run: task generate
+      - name: Start dependency stack
+        run: task local:up
+      - name: Start identity E2E API boundary
+        shell: bash
+        run: |
+          uv run --frozen uvicorn apps.api.app.e2e:app --host 127.0.0.1 --port 8001 > "$RUNNER_TEMP/identity-e2e.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/identity-e2e.pid"
+          E2E_DEVICE_KEY=$(uv run --frozen python -c 'import base64; from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey; print(base64.urlsafe_b64encode(Ed25519PrivateKey.generate().public_key().public_bytes_raw()).rstrip(b"=").decode())')
+          E2E_LIFECYCLE_DEVICE_KEY=$(uv run --frozen python -c 'import base64; from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey; print(base64.urlsafe_b64encode(Ed25519PrivateKey.generate().public_key().public_bytes_raw()).rstrip(b"=").decode())')
+          {
+            echo "LENGEAS_E2E_BASE_URL=http://127.0.0.1:8001"
+            echo "LENGEAS_E2E_GUEST_PROOF=ci-e2e-proof"
+            echo "LENGEAS_E2E_LIFECYCLE_PROOF=ci-e2e-lifecycle-proof"
+            echo "LENGEAS_E2E_DEVICE_PUBLIC_KEY=$E2E_DEVICE_KEY"
+            echo "LENGEAS_E2E_LIFECYCLE_DEVICE_PUBLIC_KEY=$E2E_LIFECYCLE_DEVICE_KEY"
+            echo "LENGEAS_E2E_TOKEN=ci-e2e-token"
+          } >> "$GITHUB_ENV"
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8001/health >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/identity-e2e.log"
+          exit 1
+      - run: task verify
+      - name: Stop dependency stack
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/identity-e2e.pid" ]; then
+            if kill "$(cat "$RUNNER_TEMP/identity-e2e.pid")" 2>/dev/null; then :; fi
+          fi
+          task local:down
+      - name: Verify Phase 08 evidence and gate
+        run: |
+          task evidence PHASE=08
+          task phase:gate PHASE=08
