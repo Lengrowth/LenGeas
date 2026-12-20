@@ -5,3 +5,9 @@
 {"command":"task test:e2e -- phase10","result":"PASS","observed":"1 passed: committed actions publish through the outbox to catalog-routed broker topics with schema-valid envelopes (P10-T01)"}
 {"command":"task test:security -- phase10","result":"PASS","observed":"6 passed: tenant scope, partition-key contents, delivered-record immutability, stale lease tokens, forged envelopes, environment topic separation (P10-T01)"}
 {"command":"terraform -chdir=infrastructure/terraform/modules/msk validate","result":"PASS","observed":"MSK module with the Phase 10 topic/IAM contract validates on Terraform 1.15.8; fmt -check -recursive clean"}
+{"command":"task test:unit -- phase10","result":"PASS","observed":"29 passed across the Phase 10 unit suites after P10-T02 (outbox, catalog, consumers with dedupe/retry/poison/projection coverage)"}
+{"command":"task test:integration -- phase10","result":"PASS","observed":"6 passed after P10-T02: outage replay, partial outage, duplicate redelivery, cross-key interleaving, poison dead-letter, byte-identical rebuild"}
+{"command":"task test:e2e -- phase10","result":"PASS","observed":"2 passed after P10-T02: publication flow and publish-consume-replay rebuild parity"}
+{"command":"task test:security -- phase10","result":"PASS","observed":"6 passed (unchanged) plus consumer-identity isolation in the unit suite (P10-T02)"}
+{"command":"task lint","result":"PASS","observed":"Python, JSON, and repository policy checks clean after P10-T02"}
+{"command":"task typecheck","result":"PASS","observed":"Mypy strict clean for 158 source files plus the SDK mirror; strict tsc clean after P10-T02"}
