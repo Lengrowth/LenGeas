@@ -239,7 +239,16 @@ def _is_phase09_selector(selector: str | None) -> bool:
     return bool(tokens & {"phase09", "p09", "saves", "saves-offline-sync"})
 
 
+def _is_phase10_selector(selector: str | None) -> bool:
+    if not selector:
+        return False
+    tokens = {token.strip().lower() for token in selector.split(",")}
+    return bool(tokens & {"phase10", "p10", "events", "events-jobs-timers-analytics"})
+
+
 def _phase_directory(suite: str, selector: str | None) -> str:
+    if _is_phase10_selector(selector):
+        return "events" if suite in {"contract", "integration", "e2e", "security"} else "phase10"
     if _is_phase09_selector(selector):
         return "saves" if suite in {"contract", "integration", "e2e", "security"} else "phase09"
     if _is_phase08_selector(selector):
@@ -282,6 +291,11 @@ def run_suite(suite: str, selector: str | None = None) -> int:
         suite_names = ", ".join(SUITES)
         print(f"ERROR unknown suite {suite!r}; expected one of: {suite_names}", file=sys.stderr)
         return 2
+    if _is_phase10_selector(selector):
+        directory = (
+            "events" if suite in {"contract", "integration", "e2e", "security"} else "phase10"
+        )
+        return _run_phase_pytest(suite, directory)
     if _is_phase09_selector(selector):
         directory = (
             "saves" if suite in {"contract", "integration", "e2e", "security"} else "phase09"

@@ -1,0 +1,7 @@
+{"command":"task generate","result":"PASS","observed":"Regenerated schemas, models, SDK catalogs, and OpenAPI with a zero second-run diff; no pre-existing tree changes"}
+{"command":"task test:unit -- phase10","result":"PASS","observed":"17 passed across the Phase 10 outbox and event-catalog unit suites (P10-T01)"}
+{"command":"task test:property -- phase10","result":"PASS","observed":"2 property suites passed: backlog replay delivers each event exactly once across generated crash points and per-key partition order is preserved (P10-T01)"}
+{"command":"task test:integration -- phase10","result":"PASS","observed":"2 passed: MSK outage while committing actions buffers the backlog and replays exactly once after restart; partial outage leaves no dead letters or gaps (P10-T01)"}
+{"command":"task test:e2e -- phase10","result":"PASS","observed":"1 passed: committed actions publish through the outbox to catalog-routed broker topics with schema-valid envelopes (P10-T01)"}
+{"command":"task test:security -- phase10","result":"PASS","observed":"6 passed: tenant scope, partition-key contents, delivered-record immutability, stale lease tokens, forged envelopes, environment topic separation (P10-T01)"}
+{"command":"terraform -chdir=infrastructure/terraform/modules/msk validate","result":"PASS","observed":"MSK module with the Phase 10 topic/IAM contract validates on Terraform 1.15.8; fmt -check -recursive clean"}

@@ -51,3 +51,25 @@ variable "security_group_ids" {
     error_message = "Enabled MSK Serverless requires a data security group."
   }
 }
+
+variable "producer_role_arns" {
+  description = "IAM role ARNs attached to the outbox publisher ECS task role."
+  type        = set(string)
+  default     = []
+}
+
+variable "consumer_role_arns" {
+  description = "IAM role ARNs attached to the event-projector ECS task role."
+  type        = set(string)
+  default     = []
+}
+
+variable "catalog_digest" {
+  description = "SHA-256 digest of packages/schemas/events/catalog.yaml; pins topics to the checked-in catalog."
+  type        = string
+  default     = ""
+  validation {
+    condition     = can(regex("^[0-9a-f]{64}$", var.catalog_digest)) || var.catalog_digest == ""
+    error_message = "catalog_digest must be a lowercase SHA-256 hex digest."
+  }
+}

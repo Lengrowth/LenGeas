@@ -1,0 +1,961 @@
+schema_version: "1.0.0"
+record_type: event_catalog
+owner: platform_operations_owner
+topic_template: "lengeas.{environment}.{domain}.v1"
+dead_letter_topic_template: "lengeas.{environment}.{domain}.dlq.v1"
+partition_keys:
+  player: "game_id:player_id"
+  match: "match_id"
+retention_note: >-
+  Retention days are the MSK topic retention contract for each domain; the
+  analytics lake applies its own partition retention independently.
+replay_procedures:
+  outbox-replay: "docs/runbooks/outbox-stall.md"
+  broker-replay: "docs/runbooks/kafka-lag.md"
+domains:
+  - achievement
+  - asset
+  - cross_game
+  - definition
+  - economy
+  - entitlement
+  - identity
+  - integrity
+  - inventory
+  - liveops
+  - localization
+  - match
+  - notification
+  - privacy
+  - progression
+  - publishing
+  - quest
+  - realtime
+  - reconciliation
+  - registry
+  - remote
+  - runtime
+  - session
+  - social
+  - studio
+  - sync
+  - timer
+events:
+  - type: achievement.progressed.v1
+    producer: runtime
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 30
+    pii_class: pseudonymous
+    analytics: achievement
+    owner: game_systems_owner
+    dashboard: progression-quests
+    replay: outbox-replay
+    payload_schema:
+      achievement_id: string
+      progress: integer
+  - type: achievement.unlocked.v1
+    producer: runtime
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 365
+    pii_class: pseudonymous
+    analytics: achievement
+    owner: game_systems_owner
+    dashboard: progression-quests
+    replay: outbox-replay
+    payload_schema:
+      achievement_id: string
+      times_unlocked: integer
+  - type: asset.upload_requested.v1
+    producer: asset-api
+    consumers: [asset-worker, analytics-ingest]
+    partition: player
+    retention_days: 30
+    pii_class: none
+    analytics: null
+    owner: content_owner
+    dashboard: asset-pipeline
+    replay: outbox-replay
+    payload_schema:
+      asset_id: string
+      expected_type: string
+      purpose: string
+  - type: asset.transitioned.v1
+    producer: asset-worker
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 30
+    pii_class: none
+    analytics: null
+    owner: content_owner
+    dashboard: asset-pipeline
+    replay: outbox-replay
+    payload_schema:
+      asset_id: string
+      from_status: string
+      to_status: string
+      reason: string
+  - type: asset.revoked.v1
+    producer: asset-api
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: none
+    analytics: null
+    owner: content_owner
+    dashboard: asset-pipeline
+    replay: outbox-replay
+    payload_schema:
+      asset_id: string
+      reason: string
+  - type: cross_game.reward_delivered.v1
+    producer: cross-game-service
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 365
+    pii_class: pseudonymous
+    analytics: inventory
+    owner: economy_owner
+    dashboard: economy-ledger
+    replay: outbox-replay
+    payload_schema:
+      contract_id: string
+      player_id: string
+      status: string
+  - type: cross_game.contract_revoked.v1
+    producer: registry-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: none
+    analytics: null
+    owner: economy_owner
+    dashboard: economy-ledger
+    replay: outbox-replay
+    payload_schema:
+      contract_id: string
+      reason: string
+  - type: definition.pinned.v1
+    producer: sync-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 30
+    pii_class: pseudonymous
+    analytics: null
+    owner: release_manager
+    dashboard: publishing-pipeline
+    replay: outbox-replay
+    payload_schema:
+      game_id: string
+      player_id: string
+      version: integer
+  - type: economy.action_committed.v1
+    producer: runtime
+    consumers: [event-projector, analytics-ingest, data-quality]
+    partition: player
+    retention_days: 730
+    pii_class: pseudonymous
+    analytics: economy_action
+    owner: economy_owner
+    dashboard: economy-ledger
+    replay: outbox-replay
+    payload_schema:
+      transaction_id: string
+      receipt_id: string
+      studio_id: string
+      game_id: string
+      player_id: string
+      status: string
+  - type: entitlement.granted.v1
+    producer: runtime
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 365
+    pii_class: pseudonymous
+    analytics: purchase
+    owner: economy_owner
+    dashboard: entitlements
+    replay: outbox-replay
+    payload_schema:
+      entitlement_id: string
+      player_id: string
+      sku: string
+  - type: entitlement.revoked.v1
+    producer: liveops-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: pseudonymous
+    analytics: null
+    owner: economy_owner
+    dashboard: entitlements
+    replay: outbox-replay
+    payload_schema:
+      entitlement_id: string
+      reason: string
+  - type: entitlement.expired.v1
+    producer: liveops-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: pseudonymous
+    analytics: null
+    owner: economy_owner
+    dashboard: entitlements
+    replay: outbox-replay
+    payload_schema:
+      entitlement_id: string
+  - type: identity.guest_created.v1
+    producer: platform-api
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 90
+    pii_class: pseudonymous
+    analytics: session
+    owner: identity_owner
+    dashboard: identity-lifecycle
+    replay: outbox-replay
+    payload_schema:
+      player_id: string
+  - type: identity.linked.v1
+    producer: platform-api
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: pseudonymous
+    analytics: session
+    owner: identity_owner
+    dashboard: identity-lifecycle
+    replay: outbox-replay
+    payload_schema:
+      provider: string
+  - type: identity.merged.v1
+    producer: merge-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: pseudonymous
+    analytics: session
+    owner: identity_owner
+    dashboard: identity-lifecycle
+    replay: outbox-replay
+    payload_schema:
+      source_player_id: string
+  - type: integrity.alert.v1
+    producer: reconciliation-service
+    consumers: [event-projector, data-quality]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: platform_operations_owner
+    dashboard: integrity
+    replay: broker-replay
+    payload_schema:
+      code: string
+      entity_type: string
+      entity_id: string
+  - type: integrity.finding.v1
+    producer: reconciliation-service
+    consumers: [event-projector, data-quality]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: platform_operations_owner
+    dashboard: integrity
+    replay: broker-replay
+    payload_schema:
+      finding_id: string
+      code: string
+      severity: string
+  - type: inventory.item_history.v1
+    producer: runtime
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 730
+    pii_class: pseudonymous
+    analytics: inventory
+    owner: economy_owner
+    dashboard: economy-ledger
+    replay: outbox-replay
+    payload_schema:
+      item_id: string
+      player_id: string
+      delta: integer
+  - type: liveops.created.v1
+    producer: liveops-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: none
+    analytics: offer
+    owner: liveops_owner
+    dashboard: liveops
+    replay: outbox-replay
+    payload_schema:
+      object_id: string
+      object_type: string
+  - type: liveops.killed.v1
+    producer: liveops-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: none
+    analytics: null
+    owner: liveops_owner
+    dashboard: liveops
+    replay: outbox-replay
+    payload_schema:
+      object_id: string
+      reason: string
+      actor: string
+  - type: liveops.closed.v1
+    producer: liveops-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: none
+    analytics: offer
+    owner: liveops_owner
+    dashboard: liveops
+    replay: outbox-replay
+    payload_schema:
+      object_id: string
+      end_behavior: string
+  - type: localization.catalog_added.v1
+    producer: registry-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: none
+    analytics: null
+    owner: content_owner
+    dashboard: localization
+    replay: outbox-replay
+    payload_schema:
+      game_id: string
+      locale: string
+      digest: string
+  - type: match.state_changed.v1
+    producer: match-service
+    consumers: [event-projector, analytics-ingest]
+    partition: match
+    retention_days: 30
+    pii_class: pseudonymous
+    analytics: match
+    owner: multiplayer_owner
+    dashboard: matches
+    replay: broker-replay
+    payload_schema:
+      match_id: string
+      status: string
+  - type: notification.requested.v1
+    producer: notification-service
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 90
+    pii_class: pseudonymous
+    analytics: null
+    owner: platform_operations_owner
+    dashboard: notifications
+    replay: outbox-replay
+    payload_schema:
+      send_id: string
+      template: string
+      template_version: integer
+      channel: string
+  - type: notification.delivered.v1
+    producer: notification-service
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 90
+    pii_class: pseudonymous
+    analytics: null
+    owner: platform_operations_owner
+    dashboard: notifications
+    replay: outbox-replay
+    payload_schema:
+      send_id: string
+      channel: string
+      provider: string
+      receipt: string
+  - type: notification.dead_lettered.v1
+    producer: notification-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: pseudonymous
+    analytics: null
+    owner: platform_operations_owner
+    dashboard: notifications
+    replay: outbox-replay
+    payload_schema:
+      send_id: string
+      channel: string
+      reason: string
+  - type: notification.reward_claimed.v1
+    producer: notification-service
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 365
+    pii_class: pseudonymous
+    analytics: economy_action
+    owner: economy_owner
+    dashboard: notifications
+    replay: outbox-replay
+    payload_schema:
+      message_id: string
+      claim_id: string
+      action_id: string
+  - type: notification.token_retired.v1
+    producer: notification-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: pseudonymous
+    analytics: null
+    owner: identity_owner
+    dashboard: notifications
+    replay: outbox-replay
+    payload_schema:
+      token_fingerprint: string
+      reason: string
+  - type: privacy.requested.v1
+    producer: privacy-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: identity_owner
+    dashboard: privacy
+    replay: outbox-replay
+    payload_schema:
+      operation: string
+  - type: privacy.completed.v1
+    producer: privacy-service
+    consumers: [event-projector, data-quality]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: identity_owner
+    dashboard: privacy
+    replay: outbox-replay
+    payload_schema:
+      operation: string
+      status: string
+  - type: privacy.deleted.v1
+    producer: privacy-service
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: identity_owner
+    dashboard: privacy
+    replay: outbox-replay
+    payload_schema:
+      account_id: string
+  - type: progression.node_unlocked.v1
+    producer: runtime
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 365
+    pii_class: pseudonymous
+    analytics: progression
+    owner: game_systems_owner
+    dashboard: progression-quests
+    replay: outbox-replay
+    payload_schema:
+      node_id: string
+  - type: progression.node_completed.v1
+    producer: runtime
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 365
+    pii_class: pseudonymous
+    analytics: progression
+    owner: game_systems_owner
+    dashboard: progression-quests
+    replay: outbox-replay
+    payload_schema:
+      node_id: string
+  - type: publishing.operation_created.v1
+    producer: publishing-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: none
+    analytics: null
+    owner: release_manager
+    dashboard: publishing-pipeline
+    replay: outbox-replay
+    payload_schema:
+      version: integer
+      channel: string
+      emergency: boolean
+  - type: publishing.operation_resumed.v1
+    producer: publishing-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: none
+    analytics: null
+    owner: release_manager
+    dashboard: publishing-pipeline
+    replay: outbox-replay
+    payload_schema: {}
+  - type: publishing.operation_succeeded.v1
+    producer: publishing-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: none
+    analytics: null
+    owner: release_manager
+    dashboard: publishing-pipeline
+    replay: outbox-replay
+    payload_schema: {}
+  - type: publishing.stage_succeeded.v1
+    producer: publishing-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: none
+    analytics: null
+    owner: release_manager
+    dashboard: publishing-pipeline
+    replay: outbox-replay
+    payload_schema:
+      stage: string
+      input_digest: string
+  - type: publishing.stage_failed.v1
+    producer: publishing-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: release_manager
+    dashboard: publishing-pipeline
+    replay: outbox-replay
+    payload_schema:
+      stage: string
+      error_code: string
+  - type: publishing.canary_expanded.v1
+    producer: publishing-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: none
+    analytics: null
+    owner: release_manager
+    dashboard: publishing-pipeline
+    replay: outbox-replay
+    payload_schema:
+      step: integer
+  - type: publishing.canary_rolled_back.v1
+    producer: publishing-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: release_manager
+    dashboard: publishing-pipeline
+    replay: outbox-replay
+    payload_schema:
+      step: integer
+      metric: string
+  - type: publishing.approval_recorded.v1
+    producer: publishing-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 3650
+    pii_class: pseudonymous
+    analytics: null
+    owner: release_manager
+    dashboard: publishing-pipeline
+    replay: outbox-replay
+    payload_schema:
+      approver: string
+      actor_kind: string
+  - type: quest.started.v1
+    producer: runtime
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 90
+    pii_class: pseudonymous
+    analytics: quest
+    owner: game_systems_owner
+    dashboard: progression-quests
+    replay: outbox-replay
+    payload_schema:
+      quest_id: string
+      definition_digest: string
+  - type: quest.objective_completed.v1
+    producer: runtime
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 90
+    pii_class: pseudonymous
+    analytics: quest
+    owner: game_systems_owner
+    dashboard: progression-quests
+    replay: outbox-replay
+    payload_schema:
+      quest_id: string
+      objective_id: string
+      definition_digest: string
+  - type: quest.completed.v1
+    producer: runtime
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 365
+    pii_class: pseudonymous
+    analytics: quest
+    owner: game_systems_owner
+    dashboard: progression-quests
+    replay: outbox-replay
+    payload_schema:
+      quest_id: string
+      definition_digest: string
+  - type: quest.claimed.v1
+    producer: runtime
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 365
+    pii_class: pseudonymous
+    analytics: quest
+    owner: game_systems_owner
+    dashboard: progression-quests
+    replay: outbox-replay
+    payload_schema:
+      quest_id: string
+      definition_digest: string
+  - type: quest.expired.v1
+    producer: runtime
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: pseudonymous
+    analytics: null
+    owner: game_systems_owner
+    dashboard: progression-quests
+    replay: outbox-replay
+    payload_schema:
+      quest_id: string
+      deadline: string
+  - type: realtime.input_accepted.v1
+    producer: realtime-gateway
+    consumers: [event-projector, analytics-ingest]
+    partition: match
+    retention_days: 30
+    pii_class: pseudonymous
+    analytics: performance
+    owner: multiplayer_owner
+    dashboard: realtime
+    replay: broker-replay
+    payload_schema:
+      match_id: string
+      player_id: string
+      sequence: integer
+  - type: reconciliation.repair_proposed.v1
+    producer: reconciliation-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: platform_operations_owner
+    dashboard: integrity
+    replay: broker-replay
+    payload_schema:
+      proposal_id: string
+      finding_id: string
+      operation: string
+  - type: registry.draft_created.v1
+    producer: registry-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: none
+    analytics: null
+    owner: release_manager
+    dashboard: registry
+    replay: outbox-replay
+    payload_schema:
+      game_id: string
+      studio_id: string
+  - type: registry.draft_patched.v1
+    producer: registry-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: none
+    analytics: null
+    owner: release_manager
+    dashboard: registry
+    replay: outbox-replay
+    payload_schema:
+      patch_digest: string
+  - type: registry.draft_frozen.v1
+    producer: registry-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: none
+    analytics: null
+    owner: release_manager
+    dashboard: registry
+    replay: outbox-replay
+    payload_schema:
+      bundle_digest: string
+  - type: registry.version_created.v1
+    producer: registry-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: release_manager
+    dashboard: registry
+    replay: outbox-replay
+    payload_schema:
+      bundle_digest: string
+  - type: registry.version_transitioned.v1
+    producer: registry-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: release_manager
+    dashboard: registry
+    replay: outbox-replay
+    payload_schema:
+      from: string
+      to: string
+  - type: registry.channel_pointed.v1
+    producer: registry-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: release_manager
+    dashboard: registry
+    replay: outbox-replay
+    payload_schema:
+      version: integer
+      previous_version: integer
+  - type: registry.module_published.v1
+    producer: registry-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 3650
+    pii_class: none
+    analytics: null
+    owner: release_manager
+    dashboard: registry
+    replay: outbox-replay
+    payload_schema:
+      digest: string
+  - type: registry.module_revoked.v1
+    producer: registry-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 3650
+    pii_class: none
+    analytics: null
+    owner: release_manager
+    dashboard: registry
+    replay: outbox-replay
+    payload_schema:
+      digest: string
+  - type: remote.override_created.v1
+    producer: liveops-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: none
+    analytics: null
+    owner: liveops_owner
+    dashboard: liveops
+    replay: outbox-replay
+    payload_schema:
+      override_id: string
+  - type: remote.override_expired.v1
+    producer: liveops-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: none
+    analytics: null
+    owner: liveops_owner
+    dashboard: liveops
+    replay: outbox-replay
+    payload_schema:
+      override_id: string
+  - type: remote.override_killed.v1
+    producer: liveops-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: none
+    analytics: null
+    owner: liveops_owner
+    dashboard: liveops
+    replay: outbox-replay
+    payload_schema:
+      override_id: string
+  - type: runtime.changed.v1
+    producer: runtime
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 90
+    pii_class: pseudonymous
+    analytics: action
+    owner: runtime_owner
+    dashboard: runtime
+    replay: outbox-replay
+    payload_schema:
+      value: object
+  - type: session.started.v1
+    producer: platform-api
+    consumers: [analytics-ingest, event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: pseudonymous
+    analytics: session
+    owner: platform_operations_owner
+    dashboard: sessions
+    replay: outbox-replay
+    payload_schema:
+      player_id: string
+      client_version: string
+  - type: social.friend_added.v1
+    producer: social-service
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 90
+    pii_class: pseudonymous
+    analytics: social
+    owner: multiplayer_owner
+    dashboard: social
+    replay: outbox-replay
+    payload_schema:
+      player_id: string
+      friend_id: string
+  - type: studio.membership_created.v1
+    producer: platform-api
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: identity_owner
+    dashboard: identity-lifecycle
+    replay: outbox-replay
+    payload_schema:
+      membership_id: string
+      role: string
+  - type: studio.membership_changed.v1
+    producer: platform-api
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: identity_owner
+    dashboard: identity-lifecycle
+    replay: outbox-replay
+    payload_schema:
+      membership_id: string
+      role: string
+  - type: studio.service_account_created.v1
+    producer: platform-api
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: identity_owner
+    dashboard: identity-lifecycle
+    replay: outbox-replay
+    payload_schema:
+      service_account_id: string
+  - type: studio.service_account_revoked.v1
+    producer: platform-api
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: identity_owner
+    dashboard: identity-lifecycle
+    replay: outbox-replay
+    payload_schema:
+      service_account_id: string
+      action: string
+  - type: sync.committed.v1
+    producer: sync-service
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 90
+    pii_class: pseudonymous
+    analytics: sync
+    owner: data_owner
+    dashboard: sync
+    replay: outbox-replay
+    payload_schema:
+      player_id: string
+      device_id: string
+      accepted_sequence: integer
+      status: string
+  - type: timer.scheduled.v1
+    producer: scheduler
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: pseudonymous
+    analytics: null
+    owner: platform_operations_owner
+    dashboard: timers
+    replay: outbox-replay
+    payload_schema:
+      timer_id: string
+      action_id: string
+      due_at: string
+  - type: timer.fired.v1
+    producer: timer-worker
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 365
+    pii_class: pseudonymous
+    analytics: action
+    owner: platform_operations_owner
+    dashboard: timers
+    replay: outbox-replay
+    payload_schema:
+      timer_id: string
+      firing_key: string
+      action_id: string
+      fired_at: string
+      lateness_ms: integer
+  - type: timer.cancelled.v1
+    producer: scheduler
+    consumers: [event-projector]
+    partition: player
+    retention_days: 90
+    pii_class: pseudonymous
+    analytics: null
+    owner: platform_operations_owner
+    dashboard: timers
+    replay: outbox-replay
+    payload_schema:
+      timer_id: string
+      reason: string
