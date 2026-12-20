@@ -14,3 +14,6 @@
 {"command":"task test:unit -- phase10","result":"PASS","observed":"42 passed after P10-T03 (outbox 17, catalog+consumers 12, Celery 13)"}
 {"command":"task test:integration -- phase10","result":"PASS","observed":"8 passed after P10-T03 including broker failover and worker-kill-after-receipt scenarios"}
 {"command":"task typecheck","result":"PASS","observed":"Mypy strict clean for 165 source files plus the SDK mirror; strict tsc clean after P10-T03"}
+{"command":"task test:unit -- phase10","result":"PASS","observed":"56 passed after P10-T04 (outbox 17, consumers 12, Celery 13, timers 14)"}
+{"command":"task test:integration -- phase10","result":"PASS","observed":"13 passed after P10-T04 including scheduler races, lease loss, duplicate fire, and time-travel catch-up"}
+{"command":"task test:e2e -- phase10","result":"PASS","observed":"3 passed after P10-T04 including the beat-scan/firing-worker timer lifecycle"}
