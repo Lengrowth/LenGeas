@@ -145,7 +145,7 @@ def main() -> int:
         )
         for match in secret_like:
             value = match.group(1).strip()
-            if value.startswith(("\"", "'", "var.", "local.")):
+            if value.startswith(('"', "'", "var.", "local.")):
                 return fail("Terraform contains a secret-like assignment")
             if not value.startswith(("cloudflare_", "aws_", "data.")):
                 return fail("Terraform contains a secret-like assignment")
