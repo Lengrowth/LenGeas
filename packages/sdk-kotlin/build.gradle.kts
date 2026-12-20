@@ -27,5 +27,8 @@ tasks.register<JavaExec>("conformanceRun") {
     description = "Run the SDK conformance scenario against the testing API."
     mainClass.set("dev.lengeas.sdk.conformance.MainKt")
     classpath = sourceSets["main"].runtimeClasspath
-    environment("CONFORMANCE_BASE_URL", providers.environmentVariable("CONFORMANCE_BASE_URL").orElse("http://127.0.0.1:8788"))
+    environment(
+        "CONFORMANCE_BASE_URL",
+        providers.environmentVariable("CONFORMANCE_BASE_URL").getOrElse("http://127.0.0.1:8788"),
+    )
 }

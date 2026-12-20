@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
 
 /// One HTTP round trip; implementations must not retry internally.
 public protocol Transport: Sendable {
