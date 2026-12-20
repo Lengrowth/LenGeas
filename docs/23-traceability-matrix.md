@@ -8,7 +8,7 @@ This matrix maps product requirements to authoritative design documents, deliver
 | RQ-002 Data-driven definitions | 05, 10 | 04, 08 | Phase 04 schema, canonical bundle, and publish reports |
 | RQ-003 Deterministic universal runtime | 01, 06 | 05 | Phase 05 evaluator, 1,000-seed replay report, and runtime budget evidence |
 | RQ-004 Economy transaction integrity | 06, 07 | 06 | Phase 06 ledger conservation, partitioned billion-operation qualification, and reconciliation evidence |
-| RQ-005 Progression, quests, achievements | 05, 06 | 07 | Graph and event conformance |
+| RQ-005 Progression, quests, achievements | 05, 06 | 07 | Phase 07 graph, quest, achievement, and modifier conformance with event-rebuild evidence |
 | RQ-006 Universal identity and guests | 08 | 03 | Identity/merge E2E report |
 | RQ-007 Tenant/game isolation | 01, 07, 08, 17 | 03, 05, 17 | Tenant escape report; Phase 05 namespace and scoped-action checks |
 | RQ-008 Saves, migrations, offline sync | 11 | 09 | Multi-device conflict report |
@@ -25,7 +25,7 @@ This matrix maps product requirements to authoritative design documents, deliver
 | RQ-019 AWS/Cloudflare production infrastructure | 02, 03, 20 | 02, 17 | Terraform reproduction report |
 | RQ-020 Security/privacy/abuse | 17 | 03, 05, 06, 09, 11, 15, 16, 17 | Penetration, runtime dependency-boundary, and privacy reports |
 | RQ-021 Observability/SRE/DR | 18 | 02, 10, 14, 15, 17 | SLO, alert, restore, DR reports |
-| RQ-022 Multi-language SDKs | 04, 09 | 07, 14, 15 | SDK conformance report |
+| RQ-022 Multi-language SDKs | 04, 09 | 07, 14, 15 | Phase 07 five-SDK parity report and clean-install packaging evidence |
 | RQ-023 Human/AI shared interfaces | 13, 16 | 12, 16 | Identical API audit |
 | RQ-024 Platform completion before first game | 00, 22 | 00, 17 | Owner-approved completion record |
 | RQ-025 Assets, localization, notifications | 24 | 08, 10, 12 | Upload-to-delivery, locale, and provider-failover evidence |

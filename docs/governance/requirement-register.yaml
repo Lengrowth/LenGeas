@@ -42,9 +42,9 @@ requirements:
     title: Progression, quests, and achievements
     owner_role: game_systems_owner
     source_anchors: [docs/00-product-charter.md#v1-completion-boundary, docs/05-game-definition-schema-v0.1.md#progressionnode]
-    phase_tasks: [P00-T01, P00-T06, P07-T01]
+    phase_tasks: [P00-T01, P00-T06, P07-T01, P07-T02, P07-T03, P07-T04]
     verification_method: graph and event conformance
-    evidence_path: docs/evidence/phase-00/tasks/P00-T06.md
+    evidence_path: docs/evidence/phase-07/manifest.json
   - id: RQ-006
     title: Universal identity and guests
     owner_role: identity_owner
@@ -161,9 +161,9 @@ requirements:
     title: Multi-language SDKs
     owner_role: sdk_owner
     source_anchors: [docs/00-product-charter.md#v1-completion-boundary, docs/04-repository-and-engineering-standard.md#target-monorepo]
-    phase_tasks: [P00-T01, P00-T06, P07-T08, P14-T08, P15-T05]
+    phase_tasks: [P00-T01, P00-T06, P07-T05, P07-T06, P07-T07, P07-T08, P14-T08, P15-T05]
     verification_method: SDK conformance report
-    evidence_path: docs/evidence/phase-00/tasks/P00-T06.md
+    evidence_path: docs/evidence/phase-07/manifest.json
   - id: RQ-023
     title: Human and AI shared interfaces
     owner_role: architecture_owner
