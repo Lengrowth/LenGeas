@@ -7,7 +7,7 @@
     },
     {
       "path": "Taskfile.yml",
-      "sha256": "2fbf18cc7f9b785234fc9a3552231c2d353dfed3c79f7906ee373e618812cdba"
+      "sha256": "cc03e448fad7bea7430217a01930dc433a967cde340192a858a48e9abee36c3d"
     },
     {
       "path": "package.json",
@@ -23,11 +23,11 @@
     },
     {
       "path": ".gitignore",
-      "sha256": "f6c2a943fcd630c6d7333bebc47b8dd1a7a98b421775ed11d4670350c8eb8f3a"
+      "sha256": "8537b1c3c19d6c2f42eeb360193527386c23d78d780eb94c369c5ea9eebc70dd"
     },
     {
       "path": "uv.lock",
-      "sha256": "765a58674cf4ea1eceb17359d10866c45f39c6b77e6980696901f473173fe66d"
+      "sha256": "26882e8fbdce1ef7a1e2ace9eb4f34aee117b241b87cba7da8ef8ea89982039b"
     },
     {
       "path": "compose.yaml",
@@ -35,7 +35,7 @@
     },
     {
       "path": ".github",
-      "sha256": "bccb6b832711cf4f7c39f8176b5371f308772a7af8dafb5d8de81f26eba13b28"
+      "sha256": "2b300cdd507362685a3571f3d30e7e4bcc18ba0aa2fd0238d57873b0b97a72a1"
     },
     {
       "path": "infrastructure/docker",
@@ -55,11 +55,11 @@
     },
     {
       "path": "tools/dev",
-      "sha256": "ea2dfaed28f5fe331ea57d508367aa5c7763bf661e95d4313f99eaf7a4929aa7"
+      "sha256": "3a86e92ca19108d9079ceea5dc5d9fef7821fa75445b3a2bb17ec80cdc477232"
     },
     {
       "path": "tests",
-      "sha256": "77142e346fd90f35e32bdbc5cdd9d5b967571ea5c9b3978e86d3ce076cecc79a"
+      "sha256": "7062484c8235309e0fa1bf5810b019f6158ca8fb1627fdf2c8fadcb18b302ce8"
     },
     {
       "path": "docs/evidence/phase-01/operations/server-bundle-manifest.json",
@@ -82,7 +82,7 @@
     "P01-T07",
     "P01-T08"
   ],
-  "end_utc": "2026-10-12T11:58:34.786876Z",
+  "end_utc": "2026-12-20T16:14:08.350319Z",
   "final_commit": "31235eaa904c1cd45102e7c35fe702cbb5a10565",
   "next_phase_prerequisites": [],
   "open_risks": [
