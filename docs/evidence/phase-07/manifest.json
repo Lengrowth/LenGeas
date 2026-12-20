@@ -243,7 +243,7 @@
     },
     {
       "path": "docs/evidence/phase-07/commands.ndjson",
-      "sha256": "292e83e53e675a5fc9c159248c0d16a3cc85f8d14e455c6f06f8971512a84e02"
+      "sha256": "f6799ef916ee0eefcde84ee0a29d5bd92e64e4b1f05582cdea1b219ac15609ae"
     },
     {
       "path": "docs/evidence/phase-07/test-report.xml",
@@ -266,8 +266,8 @@
     "P07-T07",
     "P07-T08"
   ],
-  "end_utc": "2026-12-20T14:53:54.487012Z",
-  "final_commit": "0f7d0bc566a71cdbdf5a89348e284562dfb4aed3",
+  "end_utc": "2026-12-20T14:59:22.116403Z",
+  "final_commit": "b81c524f42ea313e29d845fd148e2d594dcf4e7b",
   "next_phase_prerequisites": [
     "Phase 08 consumes the progression/quest/achievement projections, the modifier order contract, generated schema and catalog digests, SDK package coordinates, and the compatibility-test commands documented in the Phase 07 handoff."
   ],
