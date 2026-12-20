@@ -24,3 +24,5 @@
 {"command":"task test:unit -- phase10","result":"PASS","observed":"79 passed after P10-T06 including the governed query suites"}
 {"command":"task test:contract -- phase10","result":"PASS","observed":"4 passed after P10-T06 (governed analytics API contract)"}
 {"command":"task test:performance -- phase10","result":"PASS","observed":"2 passed after P10-T06: pruning reads scale with the window and query latency is bounded"}
+{"command":"task test:unit -- phase10","result":"PASS","observed":"91 passed after P10-T07 including the eight data-quality checks and marker recovery"}
+{"command":"task test:integration -- phase10","result":"PASS","observed":"18 passed after P10-T07 including the injected-failure quality report"}
