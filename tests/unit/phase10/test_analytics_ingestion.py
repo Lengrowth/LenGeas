@@ -283,7 +283,6 @@ def test_security_rows_and_keys_never_carry_identifiers_or_secrets() -> None:
 
 
 def test_determinism_manifest_digests_are_reproducible() -> None:
-
     worker_a = ingestor()
     worker_b = ingestor()
     batch_a = AnalyticsBatch()

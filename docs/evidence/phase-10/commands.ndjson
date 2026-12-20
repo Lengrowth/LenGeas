@@ -21,3 +21,6 @@
 {"command":"task test:integration -- phase10","result":"PASS","observed":"17 passed after P10-T05 including hourly partition reconciliation and replay idempotency"}
 {"command":"task test:e2e -- phase10","result":"PASS","observed":"4 passed after P10-T05 including the broker-to-lake business event flow"}
 {"command":"uv add pyarrow==26.0.1","result":"PASS","observed":"Pinned Parquet writer dependency added to pyproject.toml and uv.lock; prior-phase manifests that hash uv.lock are regenerated at phase end"}
+{"command":"task test:unit -- phase10","result":"PASS","observed":"79 passed after P10-T06 including the governed query suites"}
+{"command":"task test:contract -- phase10","result":"PASS","observed":"4 passed after P10-T06 (governed analytics API contract)"}
+{"command":"task test:performance -- phase10","result":"PASS","observed":"2 passed after P10-T06: pruning reads scale with the window and query latency is bounded"}
