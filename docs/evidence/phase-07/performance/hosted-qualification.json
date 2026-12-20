@@ -1,6 +1,23 @@
 {
-  "run_result": "pending",
-  "run_url": "",
-  "workflow_head_sha": "",
-  "jobs": {}
+  "run_result": "success",
+  "run_url": "https://github.com/Lengrowth/LenGeas/actions/runs/50639782821",
+  "workflow_head_sha": "0f7d0bc566a71cdbdf5a89348e284562dfb4aed3",
+  "jobs": {
+    "progression-domain": "success",
+    "sdk-conformance-python": "success",
+    "sdk-conformance-typescript": "success",
+    "sdk-conformance-csharp": "success",
+    "sdk-conformance-kotlin": "success",
+    "sdk-conformance-swift": "success",
+    "sdk-packages": "success",
+    "aggregate": "success"
+  },
+  "parity_languages": ["python", "typescript", "csharp", "kotlin", "swift"],
+  "packaging": {
+    "python": "lengeas_sdk-0.1.0a1 wheel and sdist built and clean-installed",
+    "typescript": "@lengeas/sdk-typescript-0.1.0-alpha1 tarball built and clean-installed",
+    "csharp": "LenGeas.Sdk.0.1.0-alpha1 nupkg built and clean-installed",
+    "kotlin": "jar built via Gradle",
+    "swift": "package built via swift build"
+  }
 }

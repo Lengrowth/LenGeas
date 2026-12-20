@@ -31,7 +31,7 @@
     },
     {
       "path": "tools/dev/generate.py",
-      "sha256": "d7f3e456a3ebbb7b049bac064477770dad902e95138babced0341c4c74c2805f"
+      "sha256": "8eb56e40f03a25ecfb4bbf779f30711dac9b742ec067439732b872045eda3500"
     },
     {
       "path": "packages/sdk-python/definition_v0_1.py",
@@ -47,7 +47,7 @@
     },
     {
       "path": "packages/sdk-typescript/README.md",
-      "sha256": "b7da2a5da0fb10fce69620af041861fd24abef5d5add12b370ba9f5e17acc62c"
+      "sha256": "86d2f5bc59fbba376ac7b9906bd9e97ca3efd51d5e0edebb4ec0c9b0b9dd3e25"
     },
     {
       "path": "pnpm-lock.yaml",
@@ -79,19 +79,19 @@
     },
     {
       "path": "docs/23-traceability-matrix.md",
-      "sha256": "1c0c67697c99da5ec88f40baa87a1385ac33b56c4085f92b3baebbc8ec4a769b"
+      "sha256": "d7a09fb0c49c79b13d0158c4eea737ed981094ce3eeafb61ce311ca9c5837c29"
     },
     {
       "path": "docs/governance/requirement-register.yaml",
-      "sha256": "0ebc7479f94a3c49a747b8ef488171cf92f507c04e651b5912542922272ee7ef"
+      "sha256": "4633330470c4840326d6a8beca7e915d31f5be84de2b05fc4507ed3ee8bfaba7"
     },
     {
       "path": "docs/governance/requirements.yaml",
-      "sha256": "3f64ae5a9dc32cf3eaf1b8f089f6715751b0e55fa42c89e01a1ed0188b2e5552"
+      "sha256": "1fdc3f76920640a194029f56f494a8d4694bc5a45661e2247eab35f8d3919ea1"
     },
     {
       "path": "docs/governance/traceability-matrix.generated.md",
-      "sha256": "d5cfb7e7c3b0ad45bf0ed2adf9a55f094fc4d7c5b8513e462983ff26e32a6af8"
+      "sha256": "5f5b937b04af3af76aa965c1ef715d5b4212d8bbc6c8e7b98c3d7c1d2abb6d05"
     },
     {
       "path": "docs/reference/definition-schema-v0.1.md",
@@ -103,7 +103,7 @@
     },
     {
       "path": "Taskfile.yml",
-      "sha256": "2fbf18cc7f9b785234fc9a3552231c2d353dfed3c79f7906ee373e618812cdba"
+      "sha256": "cc03e448fad7bea7430217a01930dc433a967cde340192a858a48e9abee36c3d"
     },
     {
       "path": "tools/dev/task_runner.py",
@@ -111,15 +111,15 @@
     },
     {
       "path": "tools/dev/evidence.py",
-      "sha256": "caecfc5142165b8ce224d7951c26aa433d42bee5bfa1d21bf3c09b5ddda35835"
+      "sha256": "127d12a568b620ceed4b2295c84c88f8db2ffcf71081f3dab4f817356e0006d1"
     },
     {
       "path": "tools/dev/phase_gate.py",
-      "sha256": "70536ae4179c9de253535d4d75529f6d6b544885806fffecfc17a8ed2474882f"
+      "sha256": "578dfb76e0b99b659649d3faf04130d38027d57e23ff29e4ed9bbdef49981847"
     },
     {
       "path": "tools/dev/typecheck.py",
-      "sha256": "7f4d02f8fa8a6539ae8e5b585ead823c808878444885ec9e4c7c09e57712f7c6"
+      "sha256": "f153eabb146f285abef0382956c1ffdb6a806d243b8ce8f866f993de1895ff5a"
     },
     {
       "path": "docs/evidence/phase-04/blockers.md",
@@ -174,8 +174,8 @@
     "P04-T07",
     "P04-T08"
   ],
-  "end_utc": "2026-10-12T13:00:11.339110Z",
-  "final_commit": "35996c61094f722c236c2e065a1bbb2c2063e2de",
+  "end_utc": "2026-12-20T14:43:13.334510Z",
+  "final_commit": "92c0c5153ba4ec7cbf01950697fe1aa9e7517e67",
   "next_phase_prerequisites": [
     "Phase 05 must consume the frozen schema digest and generated model imports in handoff.md"
   ],

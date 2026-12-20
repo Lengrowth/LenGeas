@@ -5,13 +5,14 @@
 Phase 07 is `in_review`. No owner acceptance is recorded. The full Phase 07
 test battery (81 tests across unit, property, contract, integration, e2e,
 security, performance, and SDK-conformance suites) passed locally, lint and
-strict type checks passed, both local SDKs passed the byte-level conformance
-scenario, and both packages built and clean-installed. The hosted
-five-SDK qualification matrix is recorded in
-`performance/hosted-qualification.json` when complete. C#, Kotlin, and
-Swift toolchains, Mongo transactions, and registry credentials are not
-available locally; see `blockers.md`. Phase 06 acceptance is also still
-outstanding and must not be assumed.
+strict type checks passed, the local SDKs passed the byte-level conformance
+scenario, and both local packages built and clean-installed. The hosted
+five-SDK qualification matrix passed in
+[GitHub Actions run 50639782821](https://github.com/Lengrowth/LenGeas/actions/runs/50639782821)
+on commit `0f7d0bc566a71cdbdf5a89348e284562dfb4aed3`; per-job conclusions
+are in `performance/hosted-qualification.json`. Mongo transactions and
+registry credentials are not available locally; see `blockers.md`. Phase 06
+acceptance is also still outstanding and must not be assumed.
 
 ## What is operational
 

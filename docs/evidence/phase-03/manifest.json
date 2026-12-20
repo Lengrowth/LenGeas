@@ -39,7 +39,7 @@
     },
     {
       "path": "packages/persistence/mongodb",
-      "sha256": "a0bc23659ac68ee81d1b0d933eb1ca1a8ca184e2540240ded019e7744ce8ed58"
+      "sha256": "2955713efa52e416450f62c54d837aae3fb27bc9c69447ef30760851215db520"
     },
     {
       "path": "apps/api/app/composition.py",
@@ -166,8 +166,8 @@
     "P03-T07",
     "P03-T08"
   ],
-  "end_utc": "2026-10-12T11:58:37.422465Z",
-  "final_commit": "cf1222329bc29904766e24df5d2c7474461b63b4",
+  "end_utc": "2026-12-20T14:43:45.609123Z",
+  "final_commit": "92c0c5153ba4ec7cbf01950697fe1aa9e7517e67",
   "next_phase_prerequisites": [],
   "open_risks": [
     "Docker is unavailable on the Windows workstation; MongoDB Compose execution is delegated to hosted CI.",

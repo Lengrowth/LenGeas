@@ -19,7 +19,7 @@
     },
     {
       "path": "tools/dev/evidence.py",
-      "sha256": "5032e4479d985f2cd7c9b7e858ed70275a6eb1070f38a204e0f481ad225f218a"
+      "sha256": "127d12a568b620ceed4b2295c84c88f8db2ffcf71081f3dab4f817356e0006d1"
     },
     {
       "path": "tools/dev/phase_gate.py",
@@ -250,8 +250,8 @@
     "P06-T07",
     "P06-T08"
   ],
-  "end_utc": "2026-12-20T14:28:12.842126Z",
-  "final_commit": "49aeedd7c9ced8ed6623e88e1a2d0752d32e8901",
+  "end_utc": "2026-12-20T14:43:31.392243Z",
+  "final_commit": "92c0c5153ba4ec7cbf01950697fe1aa9e7517e67",
   "next_phase_prerequisites": [
     "Phase 07 consumes the namespace state repository API, ledger transaction schema, item and entitlement handlers, provider configuration names, reconciliation task, and cross-game delivery contract documented in the Phase 06 handoff."
   ],

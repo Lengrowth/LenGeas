@@ -12,11 +12,13 @@ acceptance remains outstanding there as well.
 ## Unavailable qualification and infrastructure
 
 - **Kotlin and Swift toolchains:** no Gradle or Swift compiler is installed
-  on this workstation. Those two SDKs are compiled and conformance-tested
+  on this workstation. Those two SDKs were compiled and conformance-tested
   by the hosted matrix in
-  `.github/workflows/phase-07-qualification.yml`; local parity covers
-  Python, TypeScript, and C# byte-for-byte (the last through a temporary
-  portable .NET SDK 8.0.428 that is not installed system-wide).
+  `.github/workflows/phase-07-qualification.yml`, which passed in
+  [GitHub Actions run 50639782821](https://github.com/Lengrowth/LenGeas/actions/runs/50639782821)
+  with all five languages passing 16 of 16 fingerprints; local parity
+  covers Python, TypeScript, and C# byte-for-byte (the last through a
+  temporary portable .NET SDK 8.0.428 that is not installed system-wide).
 - **Mongo transaction integration:** Docker and `mongosh` are not installed
   and `MONGODB_URI` is absent, so `MongoProgressionRepository` index and
   transaction behavior was not exercised locally. Quest and achievement

@@ -43,7 +43,7 @@
     },
     {
       "path": "tools/dev/sdk_release.py",
-      "sha256": "f15336ae5bcad2d271b3f6de9d6a3e59bbe6e6cf3d83556491febdd39bfa6998"
+      "sha256": "ec444074959c9176a1d984e773165766baa42f73c97bfbd9ecd502cc7572a557"
     },
     {
       "path": "apps/api/app/progression_api.py",
@@ -103,11 +103,11 @@
     },
     {
       "path": "packages/sdk-kotlin",
-      "sha256": "d149b092022e53b0e8baecf401a1a1ce3c50b3c1ee84d2631643aaae9a157cc7"
+      "sha256": "5faf6c41a6cf2705d7a33b84ff0587f895d322b4965727b7ed3ad007cec79f50"
     },
     {
       "path": "packages/sdk-swift",
-      "sha256": "0d9caf8e1f2ce868b2445e1dd6cbeef0ba6f829c66d8912f14811b30f6ca7fa8"
+      "sha256": "c71260bc8bf2e61868963371d2d3a2a9ab4d3f97ad8f32f0c565751aa7ebc86f"
     },
     {
       "path": "tests/unit/phase07",
@@ -143,7 +143,7 @@
     },
     {
       "path": ".github/workflows/phase-07-qualification.yml",
-      "sha256": "9226bd70dbecd4451c06ad0f79079442332ff9fe8eff1d54301d39e49f01595d"
+      "sha256": "acd9f776a7cf61cc5f2c3654e4c8ffe8579d423a04fcc4bdecc2537e97004a3c"
     },
     {
       "path": "docs/phases/07-progression-and-sdks.md",
@@ -199,11 +199,11 @@
     },
     {
       "path": "docs/evidence/phase-07/tasks/P07-T06.md",
-      "sha256": "b53ff60c3be287e65d118760f1ef692d20aa8ad584f6dc8fc624c0b5ec4fdf9c"
+      "sha256": "cb2a4989f5dd2ec74a8925c7c202b33b164cd32de9309c345a9f04e9f790adad"
     },
     {
       "path": "docs/evidence/phase-07/tasks/P07-T07.md",
-      "sha256": "9e1433ea9b1762874d534217fb1bfd5bcf9f626f7367a53a86c592562db3fd9c"
+      "sha256": "6015a48a4fe1b816c9a935656b121c815e791aa95f103219f291419e007cf022"
     },
     {
       "path": "docs/evidence/phase-07/tasks/P07-T08.md",
@@ -215,7 +215,7 @@
     },
     {
       "path": "docs/evidence/phase-07/performance/README.md",
-      "sha256": "dbd54aa592b07d42aec6c92858ba88068d1be8868e28ca10ed6437498c058e43"
+      "sha256": "1169e24bd7afd19f3cee34d5c34698f4736c4d4b18a26dc7c0824994980d680c"
     },
     {
       "path": "docs/evidence/phase-07/performance/local-parity.json",
@@ -223,7 +223,7 @@
     },
     {
       "path": "docs/evidence/phase-07/performance/hosted-qualification.json",
-      "sha256": "cd3b327265fe6edbcb8fa1c3fbdacc00dd40fd824d9bf293c185cf1b43150c67"
+      "sha256": "edaad7157bf92492d4eac1b0f1b579a6904a90eaaf93a92bd57ee7f497db7c37"
     },
     {
       "path": "docs/evidence/phase-07/operations/README.md",
@@ -231,7 +231,7 @@
     },
     {
       "path": "docs/evidence/phase-07/blockers.md",
-      "sha256": "aa23d9d5b4f275aa366c91a6a4d6aeb1a2aca046a256f69c6092bf94a28dd1d5"
+      "sha256": "aced407433c176a67902745b4ec51b92747392ea4fa149bb2328899197db27ea"
     },
     {
       "path": "docs/evidence/phase-07/decisions.md",
@@ -239,11 +239,11 @@
     },
     {
       "path": "docs/evidence/phase-07/handoff.md",
-      "sha256": "26f8b1a4e4effe9db5a2687d5386509e810d0114c78e109af8d142af07b8d90a"
+      "sha256": "9bfb3a82e9ec3558b12ee21f807bb88f0c5c28dd561326a8141ca20fce280e9c"
     },
     {
       "path": "docs/evidence/phase-07/commands.ndjson",
-      "sha256": "da83f509cf83480cfd58731659e95bc95045dd02304779f129526693e822bdb8"
+      "sha256": "292e83e53e675a5fc9c159248c0d16a3cc85f8d14e455c6f06f8971512a84e02"
     },
     {
       "path": "docs/evidence/phase-07/test-report.xml",
@@ -266,8 +266,8 @@
     "P07-T07",
     "P07-T08"
   ],
-  "end_utc": "2026-12-20T14:39:15.515512Z",
-  "final_commit": "f8eea4697db5ed799f1b5efb6c97ca58ffed304e",
+  "end_utc": "2026-12-20T14:53:54.487012Z",
+  "final_commit": "0f7d0bc566a71cdbdf5a89348e284562dfb4aed3",
   "next_phase_prerequisites": [
     "Phase 08 consumes the progression/quest/achievement projections, the modifier order contract, generated schema and catalog digests, SDK package coordinates, and the compatibility-test commands documented in the Phase 07 handoff."
   ],
@@ -303,12 +303,12 @@
     "task generate",
     "task phase:gate PHASE=07",
     "task evidence PHASE=07",
-    "GitHub Actions hosted SDK qualification pending dispatch"
+    "GitHub Actions hosted SDK qualification https://github.com/Lengrowth/LenGeas/actions/runs/50639782821: success on 0f7d0bc566a71cdbdf5a89348e284562dfb4aed3"
   ],
   "toolchain": {
     "dotnet": "8.0.428 via temporary portable SDK (not installed system-wide)",
     "gradle": "unavailable on workstation",
-    "hosted_qualification": "pending",
+    "hosted_qualification": "success; https://github.com/Lengrowth/LenGeas/actions/runs/50639782821",
     "mypy": "1.18.2",
     "node": "22.16.0",
     "pnpm": "11.20.0",
