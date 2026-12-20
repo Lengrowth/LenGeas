@@ -28,3 +28,8 @@
 {"command":"task test:integration -- phase10","result":"PASS","observed":"18 passed after P10-T07 including the injected-failure quality report"}
 {"command":"task test:integration -- phase10","result":"PASS","observed":"22 passed after P10-T08 including the end-to-end trace across API, outbox, broker, consumer, Celery, timer, analytics, and R2 boundaries"}
 {"command":"task lint","result":"PASS","observed":"Python, JSON, and repository policy checks clean after P10-T08 including the observability JSON definitions"}
+{"command":"task test:unit -- phase10","result":"PASS","observed":"104 passed after P10-T09 including the notification suites"}
+{"command":"task test:contract -- phase10","result":"PASS","observed":"8 passed after P10-T09 (notification API contract included)"}
+{"command":"task test:integration -- phase10","result":"PASS","observed":"31 passed after P10-T09 including the channel/provider failure matrix"}
+{"command":"task test:e2e -- phase10","result":"PASS","observed":"5 passed after P10-T09 (notification send/read/claim flow included)"}
+{"command":"task test:security -- phase10","result":"PASS","observed":"14 passed after P10-T09 (notification consent, isolation, and injection controls)"}
