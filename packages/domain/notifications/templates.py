@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
-PLACEHOLDER = re.compile(r"\{([a-zA-Z_][a-zA-Z0-9_]*)\}")
+VARIABLE_PATTERN = re.compile(r"\{([a-zA-Z_][a-zA-Z0-9_]*)\}")
 VARIABLE_TYPES = ("string", "integer", "number", "boolean")
 
 
@@ -36,7 +36,7 @@ class TemplateVersion:
             if declared not in VARIABLE_TYPES:
                 raise TemplateError("template_variable_type_invalid")
         for text in (self.title, self.body):
-            for name in PLACEHOLDER.findall(text):
+            for name in VARIABLE_PATTERN.findall(text):
                 if name not in self.variables:
                     raise TemplateError("template_variable_unregistered")
         if self.reward_action_id is not None and not self.reward_action_id:
@@ -75,7 +75,7 @@ def render(template: TemplateVersion, variables: dict[str, Any]) -> RenderedMess
             text_value = str(value).replace("<", "&lt;").replace(">", "&gt;")
             return text_value
 
-        return PLACEHOLDER.sub(replace, text)
+        return VARIABLE_PATTERN.sub(replace, text)
 
     return RenderedMessage(
         substitute(template.title), substitute(template.body), template.reward_action_id
