@@ -1,12 +1,11 @@
 import Foundation
 import LenGeasSdk
 
-final class ScriptedTokenProvider: TokenProvider {
+actor ScriptedTokenProvider: TokenProvider {
     private let primary: String
     private let refreshed: String
     private let switchAfter: Int
     private var calls = 0
-    private let lock = NSLock()
 
     init(primary: String, refreshed: String, switchAfter: Int) {
         self.primary = primary
@@ -15,11 +14,8 @@ final class ScriptedTokenProvider: TokenProvider {
     }
 
     func token() async throws -> String {
-        lock.lock()
         calls += 1
-        let current = calls <= switchAfter ? primary : refreshed
-        lock.unlock()
-        return current
+        return calls <= switchAfter ? primary : refreshed
     }
 }
 
@@ -83,14 +79,14 @@ enum ConformanceMain {
                         failures.append("step \(stepNumber): unexpected etag \(etag)")
                     }
                 case "read_state_stale_if_match":
-                    try await expectError("state_conflict", failures, stepNumber) {
+                    try await expectError("state_conflict", &failures, stepNumber) {
                         _ = try await client.readState(gameId: gameId, playerId: playerId, ifMatch: "\"stale-v1\"")
                     }
                 case "execute_action", "replay_action", "execute_conflict_action", "execute_retryable_action":
                     let actionId = step["action_id"] as! String
                     let payload = (step["payload"] as? [String: Any]) ?? [:]
                     if let expectedError = step["expected_error_code"] as? String {
-                        try await expectError(expectedError, failures, stepNumber) {
+                        try await expectError(expectedError, &failures, stepNumber) {
                             _ = try await client.executeAction(
                                 gameId: gameId,
                                 playerId: playerId,
@@ -137,7 +133,7 @@ enum ConformanceMain {
                         failures.append("step \(stepNumber): state version mismatch")
                     }
                 case "read_missing_receipt":
-                    try await expectError("resource_not_found", failures, stepNumber) {
+                    try await expectError("resource_not_found", &failures, stepNumber) {
                         _ = try await client.readReceipt(
                             gameId: gameId,
                             playerId: playerId,

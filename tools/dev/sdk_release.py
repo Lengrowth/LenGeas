@@ -130,7 +130,9 @@ def build_csharp(output: Path) -> dict[str, Any]:
         return {"language": "csharp", "status": "fail", "detail": log[-2000:]}
     for package in (PACKAGES / "sdk-csharp" / "src" / "LenGeas.Sdk" / "bin").rglob("*.nupkg"):
         shutil.copy2(package, output / package.name)
-    packages = sorted(output.glob("lengeas.sdk.*.nupkg"))
+    packages = sorted(
+        path for path in output.glob("*.nupkg") if path.name.lower().startswith("lengeas.sdk.")
+    )
     return {"language": "csharp", "status": "pass" if packages else "fail", "detail": log[-2000:]}
 
 
@@ -229,7 +231,16 @@ def verify_install_csharp(packages_dir: Path) -> dict[str, Any]:
     _, probe_log = run([dotnet, "--list-sdks"], timeout=60)
     if not probe_log.strip():
         return {"language": "csharp", "status": "unavailable", "detail": "no dotnet SDK installed"}
-    package = next(iter(sorted(packages_dir.glob("lengeas.sdk.*.nupkg"))), None)
+    package = next(
+        iter(
+            sorted(
+                path
+                for path in packages_dir.glob("*.nupkg")
+                if path.name.lower().startswith("lengeas.sdk.")
+            )
+        ),
+        None,
+    )
     if package is None:
         return {"language": "csharp", "status": "fail", "detail": "nupkg missing"}
     with tempfile.TemporaryDirectory(prefix="lengeas-cs-install-") as temp:
@@ -308,7 +319,7 @@ def main() -> int:
         args.output.mkdir(parents=True, exist_ok=True)
         report = build(args.output)
         print(json.dumps(report, indent=2, sort_keys=True))
-        return 0
+        return 0 if report["all_built"] else 1
     report = verify_install(args.packages, args.output)
     print(json.dumps(report, indent=2, sort_keys=True))
     return 0 if report["all_installed"] else 1
