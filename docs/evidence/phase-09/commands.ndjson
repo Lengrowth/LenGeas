@@ -1,0 +1,13 @@
+{"command":"task test:unit -- phase09","result":"PASS","observed":"55 passed across the Phase 09 unit suites (checkpoints, migrations, journal, sync, offline progress, sync security)"}
+{"command":"task test:contract -- phase09","result":"PASS","observed":"8 passed (checkpoint, sync preview/commit, offline progress, and quarantine API contracts)"}
+{"command":"task test:integration -- phase09","result":"PASS","observed":"4 passed; concurrent divergent syncs converge on one digest, retry-after-loss returns identical responses, rejection escalation, stale sequence fails closed"}
+{"command":"task test:e2e -- phase09","result":"PASS","observed":"3 passed; two-device deterministic resolution, migration requirement reporting, idempotent commit"}
+{"command":"task test:security -- phase09","result":"PASS","observed":"5 passed; stolen device key, tampered digest quarantine, resolution reason, clock rollback zero credit, cap abuse, cross-player scoping"}
+{"command":"uv run --frozen python -m pytest -q --junitxml=docs/evidence/phase-09/test-report.xml --cov=packages.domain.saves --cov=packages.domain.save_migrations --cov=packages.domain.journal --cov=packages.domain.sync --cov=packages.domain.offline_progress --cov=packages.domain.sync_security --cov=apps.api.app.sync_api --cov-report=json:docs/evidence/phase-09/coverage.json tests/unit/phase09 tests/contract/saves tests/integration/saves tests/e2e/saves tests/security/saves","result":"PASS","observed":"76 passed, 2 warnings; JUnit XML and coverage JSON refreshed"}
+{"command":"uv run --frozen python tools/dev/save_migration_cli.py validate","result":"PASS","observed":"Golden before/after/digest fixtures validate for versions 1, 2, and 3 with deterministic reruns"}
+{"command":"uv run --frozen python tools/dev/save_migration_cli.py matrix","result":"PASS","observed":"Every-version matrix printed; v1 and v2 chains converge on identical final digests"}
+{"command":"task lint","result":"PASS","observed":"All checks passed; Python, JSON, and repository policy checks including the eight-workflow set with phase-09-qualification.yml"}
+{"command":"task typecheck","result":"PASS","observed":"Mypy clean for 154 source files plus the temporary SDK mirror; strict tsc clean"}
+{"command":"Check local integration configuration (Docker, Mongo, broker)","result":"UNAVAILABLE","observed":"docker and mongosh absent; MONGODB_URI and CELERY_BROKER_URL absent from process environment and .env"}
+{"command":"task phase:gate PHASE=09","result":"PASS","observed":"Phase 09 is in_review with no blockers"}
+{"command":"task evidence PHASE=09","result":"PASS","observed":"Read-only Phase 09 manifest verified"}

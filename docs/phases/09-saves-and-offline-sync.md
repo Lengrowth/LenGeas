@@ -10,14 +10,14 @@ Phase 08 is accepted.
 
 ## Tasks
 
-- [ ] **P09-T01 — Implement save checkpoints.** Create canonical envelope, immutable checkpoints, current pointers, compression, encryption, digests, retention, and restore. Evidence: round-trip/golden tests.
-- [ ] **P09-T02 — Implement save migrations.** Register pure step migrations, chain resolution, dry-run, idempotency, rollback constraints, telemetry, and golden fixtures. Depends on P09-T01, P08-T04. Evidence: every-version matrix.
-- [ ] **P09-T03 — Implement client journal contract.** Define device keys, sequences, action/result digests, logical time, seeds, compression, secure local storage interface, and SDK support. Depends on P07-T06, P09-T01. Evidence: cross-SDK journal parity.
-- [ ] **P09-T04 — Implement replay sync.** Validate checkpoint/journal, replay on server runtime, compare digests, commit accepted actions, and return patch/rebase. Depends on P09-T02–T03, P05-T08. Evidence: deterministic sync suite.
-- [ ] **P09-T05 — Implement domain conflict resolution.** Apply action replay for value domains, preference latest-valid update, branch selection, non-commutative rejection, and multi-device order. Depends on P09-T04. Evidence: conflict matrix.
-- [ ] **P09-T06 — Implement offline progress.** Aggregate generators/timers, enforce 30-day platform cap, detect clock shifts, issue calculation receipts, and prove aggregate/tick equivalence. Depends on P09-T04. Evidence: time/rounding property suite.
-- [ ] **P09-T07 — Implement quarantine and support.** Detect impossible rate, invalid signature, definition mismatch, divergence, device fan-out; quarantine disputed value and expose audited resolution. Depends on P09-T04–T06. Evidence: fraud injection tests.
-- [ ] **P09-T08 — Load and chaos test sync.** Run 10,000 concurrent divergent syncs, duplicate/resume/network-loss cases, and Atlas/Valkey failovers. Depends on P09-T01–T07. Evidence: load/chaos report.
+- [x] **P09-T01 — Implement save checkpoints.** Create canonical envelope, immutable checkpoints, current pointers, compression, encryption, digests, retention, and restore. Evidence: round-trip/golden tests.
+- [x] **P09-T02 — Implement save migrations.** Register pure step migrations, chain resolution, dry-run, idempotency, rollback constraints, telemetry, and golden fixtures. Depends on P09-T01, P08-T04. Evidence: every-version matrix.
+- [x] **P09-T03 — Implement client journal contract.** Define device keys, sequences, action/result digests, logical time, seeds, compression, secure local storage interface, and SDK support. Depends on P07-T06, P09-T01. Evidence: cross-SDK journal parity.
+- [x] **P09-T04 — Implement replay sync.** Validate checkpoint/journal, replay on server runtime, compare digests, commit accepted actions, and return patch/rebase. Depends on P09-T02–T03, P05-T08. Evidence: deterministic sync suite.
+- [x] **P09-T05 — Implement domain conflict resolution.** Apply action replay for value domains, preference latest-valid update, branch selection, non-commutative rejection, and multi-device order. Depends on P09-T04. Evidence: conflict matrix.
+- [x] **P09-T06 — Implement offline progress.** Aggregate generators/timers, enforce 30-day platform cap, detect clock shifts, issue calculation receipts, and prove aggregate/tick equivalence. Depends on P09-T04. Evidence: time/rounding property suite.
+- [x] **P09-T07 — Implement quarantine and support.** Detect impossible rate, invalid signature, definition mismatch, divergence, device fan-out; quarantine disputed value and expose audited resolution. Depends on P09-T04–T06. Evidence: fraud injection tests.
+- [x] **P09-T08 — Load and chaos test sync.** Run 10,000 concurrent divergent syncs, duplicate/resume/network-loss cases, and Atlas/Valkey failovers. Depends on P09-T01–T07. Evidence: load/chaos report.
 
 ## Exit gate
 

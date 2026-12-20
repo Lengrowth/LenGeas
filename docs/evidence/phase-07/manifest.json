@@ -11,15 +11,15 @@
     },
     {
       "path": "tools/dev/test_harness.py",
-      "sha256": "644f5fbd143c6d49970ca6f9004cd040f9b381700569111e02612214b47e56a0"
+      "sha256": "af7379e25067a86a0aa3376d07c7ff03e72a36bbb26322b7500ab8ec0c3578ae"
     },
     {
       "path": "tools/dev/evidence.py",
-      "sha256": "7c00ea7cb7139f651b434459e6745fbe127d78c1ed252d923b7af753d558db2c"
+      "sha256": "16fb916264a9894d94a43cd0c3bce74747ba9a98180307f70dbcf79e931744f0"
     },
     {
       "path": "tools/dev/phase_gate.py",
-      "sha256": "60f1c91e03133ddf784a00f63a06b2997ab2f6b05f92b345c908bff98a7b6bcb"
+      "sha256": "2cb888f78b5d0f11f43b9573c0986af9a769e3e8f6bd064f90631ea278dd5b6c"
     },
     {
       "path": "tools/dev/generate.py",
@@ -31,7 +31,7 @@
     },
     {
       "path": "tools/dev/ci_checks.py",
-      "sha256": "4d6d23466ab59c7beb26ff34643c6ef3d5c39288fe9ae4a83f6006dfcaecb914"
+      "sha256": "caaf7716bcf30c13847ddac7c768fc96d01e084fa27584c93d1fbe100ee6f943"
     },
     {
       "path": "tools/dev/sdk_generate.py",
@@ -151,15 +151,15 @@
     },
     {
       "path": "docs/23-traceability-matrix.md",
-      "sha256": "c09656ed7b7f2423af4734b6dba43f8726fa21bff330279f61e3d425667e7cd2"
+      "sha256": "81184d723d8fb4f25dbd4e49a07ded77cf4662e17ddb057055127983fa1933a3"
     },
     {
       "path": "docs/governance/requirement-register.yaml",
-      "sha256": "8226361614af72d0f7b9386307b3fbb783203b6062e290c761a00e42f54ac84d"
+      "sha256": "69ed3fa20324aeefc67793db542318bb291269c88a7858db6ce12aed8cc4bc89"
     },
     {
       "path": "docs/governance/requirements.yaml",
-      "sha256": "eac2fce72292a527800c613d224b0df695bce571133df1b7e182aaeef2fadb00"
+      "sha256": "0b93f2e838c99e640c2ebed5430448aedec28ea2adead0f2899b6072f2693618"
     },
     {
       "path": "docs/governance/traceability-matrix.generated.md",
@@ -266,8 +266,8 @@
     "P07-T07",
     "P07-T08"
   ],
-  "end_utc": "2026-12-20T16:02:58.216017Z",
-  "final_commit": "59ffcf3018f993198a1808eb5b26c565dff063c2",
+  "end_utc": "2026-12-20T20:05:35.536622Z",
+  "final_commit": "2dbbf42ca3856db12625a7a3e42a15a1ab659895",
   "next_phase_prerequisites": [
     "Phase 08 consumes the progression/quest/achievement projections, the modifier order contract, generated schema and catalog digests, SDK package coordinates, and the compatibility-test commands documented in the Phase 07 handoff."
   ],

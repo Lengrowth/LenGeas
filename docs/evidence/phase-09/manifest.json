@@ -1,0 +1,233 @@
+{
+  "agent_identity": "Codex root phase agent",
+  "artifacts": [
+    {
+      "path": "Taskfile.yml",
+      "sha256": "cc03e448fad7bea7430217a01930dc433a967cde340192a858a48e9abee36c3d"
+    },
+    {
+      "path": "tools/dev/test_harness.py",
+      "sha256": "af7379e25067a86a0aa3376d07c7ff03e72a36bbb26322b7500ab8ec0c3578ae"
+    },
+    {
+      "path": "tools/dev/evidence.py",
+      "sha256": "16fb916264a9894d94a43cd0c3bce74747ba9a98180307f70dbcf79e931744f0"
+    },
+    {
+      "path": "tools/dev/phase_gate.py",
+      "sha256": "2cb888f78b5d0f11f43b9573c0986af9a769e3e8f6bd064f90631ea278dd5b6c"
+    },
+    {
+      "path": "tools/dev/save_migration_cli.py",
+      "sha256": "0d4fd534e2d2b3764c34a8b97c568d7d00a65501b6d378c315ff63311f3afa44"
+    },
+    {
+      "path": "apps/api/app/sync_api.py",
+      "sha256": "809428fcabd92bd6673c50129362ed38445fa96a5671efe73b6ba1ddec90c411"
+    },
+    {
+      "path": "packages/domain/saves.py",
+      "sha256": "3e6aa91fb184e73f542bd82d3d0dd50fc55de3d394692b8e03307c52d9b50e70"
+    },
+    {
+      "path": "packages/domain/save_migrations.py",
+      "sha256": "4cf9ccb6090163d1ce09c1f74c08659987b129866107c144e9e032e27ce88f8c"
+    },
+    {
+      "path": "packages/domain/journal.py",
+      "sha256": "71af77cb0d04765b0687573f6ed6c618807610202f547c535be97e9e831fa933"
+    },
+    {
+      "path": "packages/domain/sync.py",
+      "sha256": "6474e0ff2ed56bcbd52b4e9666f1405eda5231a384e622e5aa009c83a5bb0f37"
+    },
+    {
+      "path": "packages/domain/offline_progress.py",
+      "sha256": "5f5add5651652a94a6984a9b83ee41622fac8c1294dfb379f5ad59c725e85f90"
+    },
+    {
+      "path": "packages/domain/sync_security.py",
+      "sha256": "c98a28f13688ee84572c0b0574301b73d998515e9c65d526c4e83bfba9e5fe46"
+    },
+    {
+      "path": "packages/persistence/mongodb/saves.py",
+      "sha256": "f1917951f621bb3192d9f81e47fffe032c351aae980b35c6c9f1e54f9adb21c9"
+    },
+    {
+      "path": "tests/conformance/fixtures/saves",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/unit/phase09",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/contract/saves",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/integration/saves",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/e2e/saves",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/security/saves",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".github/workflows/phase-09-qualification.yml",
+      "sha256": "41c54aa5d9220628df529ed73153b82a68232f0984cbe783c69c4c19243af034"
+    },
+    {
+      "path": "docs/phases/09-saves-and-offline-sync.md",
+      "sha256": "034c51e2399d202b9b7f48de05ba5e1360ed1864d5e402902590add88accfa1a"
+    },
+    {
+      "path": "docs/23-traceability-matrix.md",
+      "sha256": "81184d723d8fb4f25dbd4e49a07ded77cf4662e17ddb057055127983fa1933a3"
+    },
+    {
+      "path": "docs/governance/requirement-register.yaml",
+      "sha256": "69ed3fa20324aeefc67793db542318bb291269c88a7858db6ce12aed8cc4bc89"
+    },
+    {
+      "path": "docs/governance/requirements.yaml",
+      "sha256": "0b93f2e838c99e640c2ebed5430448aedec28ea2adead0f2899b6072f2693618"
+    },
+    {
+      "path": "docs/reference/saves-offline-sync-v1.md",
+      "sha256": "6d424ba2b44e562128eacf7d629edad5ee7a1f6ab285f725c13735adb2bd8d32"
+    },
+    {
+      "path": "docs/runbooks/save-sync-support.md",
+      "sha256": "ea4bd58a9115aaf7e7016f8e2b5996c622a5f074421d5108f6b28e6cef24b49d"
+    },
+    {
+      "path": "docs/evidence/phase-09/tasks/P09-T01.md",
+      "sha256": "cb83731b987ef6b0a820f8da3cf67edc89ba8d0e00b097c6b152c1d3864d05c2"
+    },
+    {
+      "path": "docs/evidence/phase-09/tasks/P09-T02.md",
+      "sha256": "058d0186a06fe50a12ecb257e3a29992de00c028c82163f2dd47f983509b73da"
+    },
+    {
+      "path": "docs/evidence/phase-09/tasks/P09-T03.md",
+      "sha256": "ad7383b6745ee0815c6a0da69cd3e7ff84018fa05e0e67d84b389df1816aab48"
+    },
+    {
+      "path": "docs/evidence/phase-09/tasks/P09-T04.md",
+      "sha256": "c4b391644bf9c9a7ff05909fcbb3f1713e26b925d03e1692817b7ee84c54aa2d"
+    },
+    {
+      "path": "docs/evidence/phase-09/tasks/P09-T05.md",
+      "sha256": "4306e0356f4d9cbce12d4cdd834e622273bc2a6ae473149c2280aa3c9b930da3"
+    },
+    {
+      "path": "docs/evidence/phase-09/tasks/P09-T06.md",
+      "sha256": "17fec0c329a06ecaf43acde19bb35c15b2dafb8ea90081ee8ac2e081a8d9beb0"
+    },
+    {
+      "path": "docs/evidence/phase-09/tasks/P09-T07.md",
+      "sha256": "8020b16f80c99e9fe713ad8caa669bf83d8416a85aa98744bf2f2ca2f7fb898a"
+    },
+    {
+      "path": "docs/evidence/phase-09/tasks/P09-T08.md",
+      "sha256": "5e0e3f100e19b387088d9c929dd7e7ff7f2ede9b59a803ed318b4d591deea1f5"
+    },
+    {
+      "path": "docs/evidence/phase-09/security/README.md",
+      "sha256": "8935a35dc3d177eab5abe7f7bfec5a36addbce3d8a49c9c0e39442d73e2985fb"
+    },
+    {
+      "path": "docs/evidence/phase-09/performance/README.md",
+      "sha256": "94a9a4658b784e1940a6732bac999102f08a0eeffe9fb1d39d28cf8bbf8bc84e"
+    },
+    {
+      "path": "docs/evidence/phase-09/performance/hosted-qualification.json",
+      "sha256": "cd3b327265fe6edbcb8fa1c3fbdacc00dd40fd824d9bf293c185cf1b43150c67"
+    },
+    {
+      "path": "docs/evidence/phase-09/operations/README.md",
+      "sha256": "65f75ec5864767b8d76fcb4ba0eb07841bd4ebd532335aa134ea9787cd242062"
+    },
+    {
+      "path": "docs/evidence/phase-09/blockers.md",
+      "sha256": "33dbea2300cd51542ed13c501dfc3be89f67a0889939700fda29b2e670d0b6a0"
+    },
+    {
+      "path": "docs/evidence/phase-09/decisions.md",
+      "sha256": "9fdd796aeda2b08acac4cddfa7705b0bb7add15f3f20c5e30c60cb79d159c0cf"
+    },
+    {
+      "path": "docs/evidence/phase-09/handoff.md",
+      "sha256": "717ebcefb5885f484f959be302caa8670eacacdd19e67e30b0e724d7c16c7170"
+    },
+    {
+      "path": "docs/evidence/phase-09/commands.ndjson",
+      "sha256": "b9948f597ef43ab457956cdde1ef9b4ec534626a507b9e30824b1f9ee4834fde"
+    },
+    {
+      "path": "docs/evidence/phase-09/test-report.xml",
+      "sha256": "9b1aa59bef3896866f72bc8c5100349ee66c2b9577c5ceb92f2c364949169cea"
+    },
+    {
+      "path": "docs/evidence/phase-09/coverage.json",
+      "sha256": "08a157b089b453a32a321158223b0816efdbf12c4c56e9737c6b28e37a3eafa9"
+    }
+  ],
+  "base_commit": "2dbbf42ca3856db12625a7a3e42a15a1ab659895",
+  "blockers": [],
+  "completed_task_ids": [
+    "P09-T01",
+    "P09-T02",
+    "P09-T03",
+    "P09-T04",
+    "P09-T05",
+    "P09-T06",
+    "P09-T07",
+    "P09-T08"
+  ],
+  "end_utc": "2026-12-20T20:05:20.551236Z",
+  "final_commit": "2dbbf42ca3856db12625a7a3e42a15a1ab659895",
+  "next_phase_prerequisites": [
+    "Phase 10 consumes the checkpoint/journal/sync schemas, migration registry, device verification interface, timer offline-catch-up interface, fraud signals, quarantine workflow, SDK journal status, and sync performance baseline documented in the Phase 09 handoff."
+  ],
+  "open_risks": [
+    "Mongo checkpoint/index transaction behavior was not exercised locally: Docker and MONGODB_URI are not configured.",
+    "Atlas and Valkey failover drills require hosted infrastructure; the local chaos suite covers concurrency, retry-after-loss, and rejection escalation on in-memory adapters.",
+    "Production composition must wire the sync router to durable repositories, the runtime action applier, and the timer catch-up interface."
+  ],
+  "phase": "09",
+  "requirement_ids": [
+    "RQ-008"
+  ],
+  "schema_version": "1.0.0",
+  "start_utc": "2026-12-20T20:05:20.551220Z",
+  "status": "in_review",
+  "tests": [
+    "task test:unit -- phase09",
+    "task test:contract -- phase09 (checkpoint, sync preview/commit, offline, quarantine routes)",
+    "task test:integration -- phase09 (concurrent divergent syncs, retry-after-loss, rejection escalation)",
+    "task test:e2e -- phase09 (two-device deterministic resolution, migration reporting, idempotent commit)",
+    "task test:security -- phase09 (stolen key, tampered digests, clock rollback, cap abuse, scoping)",
+    "uv run --frozen python tools/dev/save_migration_cli.py validate",
+    "uv run --frozen python tools/dev/save_migration_cli.py matrix",
+    "task lint",
+    "task typecheck",
+    "task phase:gate PHASE=09",
+    "task evidence PHASE=09",
+    "GitHub Actions hosted qualification pending dispatch"
+  ],
+  "toolchain": {
+    "hosted_qualification": "pending",
+    "mongodb": "unavailable on workstation",
+    "mypy": "1.18.2",
+    "pytest": "8.4.2",
+    "python": "3.13.5 via uv 0.11.29",
+    "ruff": "0.13.1",
+    "task": "3.53.1"
+  }
+}

@@ -63,9 +63,9 @@ requirements:
     title: Saves, migrations, and offline synchronization
     owner_role: data_owner
     source_anchors: [docs/00-product-charter.md#v1-completion-boundary, docs/11-saves-offline-sync.md#sync-protocol]
-    phase_tasks: [P00-T01, P00-T06, P09-T01]
+    phase_tasks: [P00-T01, P00-T06, P09-T01, P09-T02, P09-T03, P09-T04, P09-T05, P09-T06, P09-T07, P09-T08]
     verification_method: multi-device conflict and migration report
-    evidence_path: docs/evidence/phase-00/tasks/P00-T06.md
+    evidence_path: docs/evidence/phase-09/manifest.json
   - id: RQ-009
     title: Immutable versioning and publishing
     owner_role: release_manager

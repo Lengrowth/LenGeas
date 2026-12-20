@@ -11,7 +11,7 @@ This matrix maps product requirements to authoritative design documents, deliver
 | RQ-005 Progression, quests, achievements | 05, 06 | 07 | Phase 07 graph, quest, achievement, and modifier conformance with event-rebuild evidence |
 | RQ-006 Universal identity and guests | 08 | 03 | Identity/merge E2E report |
 | RQ-007 Tenant/game isolation | 01, 07, 08, 17 | 03, 05, 17 | Tenant escape report; Phase 05 namespace and scoped-action checks |
-| RQ-008 Saves, migrations, offline sync | 11 | 09 | Multi-device conflict report |
+| RQ-008 Saves, migrations, offline sync | 11 | 09 | Phase 09 checkpoint, migration matrix, deterministic two-device replay, and quarantine evidence |
 | RQ-009 Immutable versioning/publishing | 10 | 08 | Phase 08 registry immutability, promotion pipeline, canary rollback, and migration evidence |
 | RQ-010 Events/jobs/timers | 09 | 05, 10 | Phase 05 outbox/inbox duplicate-delivery contract and backlog report |
 | RQ-011 Simulation and balance | 12 | 10 | Deterministic simulation report |

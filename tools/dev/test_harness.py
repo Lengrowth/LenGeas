@@ -232,6 +232,23 @@ def _is_phase08_selector(selector: str | None) -> bool:
     return bool(tokens & {"phase08", "p08", "publishing", "registry-liveops"})
 
 
+def _is_phase09_selector(selector: str | None) -> bool:
+    if not selector:
+        return False
+    tokens = {token.strip().lower() for token in selector.split(",")}
+    return bool(tokens & {"phase09", "p09", "saves", "saves-offline-sync"})
+
+
+def _phase_directory(suite: str, selector: str | None) -> str:
+    if _is_phase09_selector(selector):
+        return "saves" if suite in {"contract", "integration", "e2e", "security"} else "phase09"
+    if _is_phase08_selector(selector):
+        return (
+            "publishing" if suite in {"contract", "integration", "e2e", "security"} else "phase08"
+        )
+    return "phase07"
+
+
 def _run_phase_pytest(suite: str, *directories: str) -> int:
     test_files: list[Path] = []
     for directory in directories:
@@ -265,6 +282,11 @@ def run_suite(suite: str, selector: str | None = None) -> int:
         suite_names = ", ".join(SUITES)
         print(f"ERROR unknown suite {suite!r}; expected one of: {suite_names}", file=sys.stderr)
         return 2
+    if _is_phase09_selector(selector):
+        directory = (
+            "saves" if suite in {"contract", "integration", "e2e", "security"} else "phase09"
+        )
+        return _run_phase_pytest(suite, directory)
     if _is_phase08_selector(selector):
         directory = (
             "publishing" if suite in {"contract", "integration", "e2e", "security"} else "phase08"
