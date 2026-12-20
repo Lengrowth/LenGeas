@@ -10,15 +10,15 @@ Phase 09 is accepted.
 
 ## Tasks
 
-- [ ] **P10-T01 — Deploy outbox publisher and MSK.** Configure schemas, topics, partition keys, retention, IAM, idempotent producers, lag metrics, replay, and dead-letter streams. Depends on P05-T07, P02-T05. Evidence: outage/backlog replay.
-- [ ] **P10-T02 — Build event consumers.** Implement inbox dedupe, projections, quest/achievement consumers, causation, retries, poison handling, and replay-safe side effects. Depends on P10-T01, P07-T02–T03. Evidence: duplicate/reorder suite.
-- [ ] **P10-T03 — Deploy Celery.** Configure RabbitMQ quorum queues, routing, publisher confirms, result expiry, retries, time limits, Flower-equivalent monitoring, dead letters, and task idempotency. Depends on P02-T05. Evidence: broker failover test.
-- [ ] **P10-T04 — Implement scheduler and timers.** Build partition scan, Valkey leases, stable firing keys, recurring schedules, catch-up, cancellation, and due-time SLO. Depends on P10-T03, P09-T06. Evidence: duplicate/failover/time-travel tests.
-- [ ] **P10-T05 — Build analytics catalog/ingestion.** Validate standard/custom events, pseudonymize, classify, dedupe, batch, and write hourly Parquet partitions to R2. Depends on P10-T01, P02-T06. Evidence: catalog and partition tests.
-- [ ] **P10-T06 — Build governed query layer.** Enforce studio/game scope, privacy threshold, partition pruning, saved metrics, and audited exports. Depends on P10-T05. Evidence: access/performance tests.
-- [ ] **P10-T07 — Implement data quality.** Check schema, duplicates, lag, gaps, sequences, sample ratio, and ledger reconciliation; mark invalid dashboards/results. Depends on P10-T05–T06, P06-T07. Evidence: injected-failure report.
-- [ ] **P10-T08 — Complete telemetry.** Propagate trace context through API, outbox, MSK, Celery, timers, analytics, and R2; add dashboards and alerts. Depends on P10-T01–T07. Evidence: end-to-end trace.
-- [ ] **P10-T09 — Build notification service.** Implement versioned templates, in-game inbox, Resend, Amazon SNS APNs/FCM, VAPID web push, preferences, consent, quiet hours, frequency caps, schedules, dedupe, provider receipts, retry/dead-letter, invalid-token cleanup, reward-claim action, and audit. Depends on P10-T03–T05, P08-T09. Evidence: channel/provider failure matrix.
+- [x] **P10-T01 — Deploy outbox publisher and MSK.** Configure schemas, topics, partition keys, retention, IAM, idempotent producers, lag metrics, replay, and dead-letter streams. Depends on P05-T07, P02-T05. Evidence: outage/backlog replay.
+- [x] **P10-T02 — Build event consumers.** Implement inbox dedupe, projections, quest/achievement consumers, causation, retries, poison handling, and replay-safe side effects. Depends on P10-T01, P07-T02–T03. Evidence: duplicate/reorder suite.
+- [x] **P10-T03 — Deploy Celery.** Configure RabbitMQ quorum queues, routing, publisher confirms, result expiry, retries, time limits, Flower-equivalent monitoring, dead letters, and task idempotency. Depends on P02-T05. Evidence: broker failover test.
+- [x] **P10-T04 — Implement scheduler and timers.** Build partition scan, Valkey leases, stable firing keys, recurring schedules, catch-up, cancellation, and due-time SLO. Depends on P10-T03, P09-T06. Evidence: duplicate/failover/time-travel tests.
+- [x] **P10-T05 — Build analytics catalog/ingestion.** Validate standard/custom events, pseudonymize, classify, dedupe, batch, and write hourly Parquet partitions to R2. Depends on P10-T01, P02-T06. Evidence: catalog and partition tests.
+- [x] **P10-T06 — Build governed query layer.** Enforce studio/game scope, privacy threshold, partition pruning, saved metrics, and audited exports. Depends on P10-T05. Evidence: access/performance tests.
+- [x] **P10-T07 — Implement data quality.** Check schema, duplicates, lag, gaps, sequences, sample ratio, and ledger reconciliation; mark invalid dashboards/results. Depends on P10-T05–T06, P06-T07. Evidence: injected-failure report.
+- [x] **P10-T08 — Complete telemetry.** Propagate trace context through API, outbox, MSK, Celery, timers, analytics, and R2; add dashboards and alerts. Depends on P10-T01–T07. Evidence: end-to-end trace.
+- [x] **P10-T09 — Build notification service.** Implement versioned templates, in-game inbox, Resend, Amazon SNS APNs/FCM, VAPID web push, preferences, consent, quiet hours, frequency caps, schedules, dedupe, provider receipts, retry/dead-letter, invalid-token cleanup, reward-claim action, and audit. Depends on P10-T03–T05, P08-T09. Evidence: channel/provider failure matrix.
 
 ## Exit gate
 

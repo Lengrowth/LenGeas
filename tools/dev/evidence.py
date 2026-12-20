@@ -398,6 +398,85 @@ PHASE09_ARTIFACT_PATHS = (
     "docs/evidence/phase-09/coverage.json",
 )
 PHASE09_TASKS = tuple(f"P09-T0{number}" for number in range(1, 9))
+PHASE10_ARTIFACT_PATHS = (
+    "Taskfile.yml",
+    "pyproject.toml",
+    "uv.lock",
+    "tools/dev/test_harness.py",
+    "tools/dev/evidence.py",
+    "tools/dev/phase_gate.py",
+    "tools/dev/ci_checks.py",
+    "apps/workers/celery_app.py",
+    "apps/workers/monitoring.py",
+    "apps/workers/outbox_publisher.py",
+    "apps/workers/timer_scheduler.py",
+    "apps/workers/analytics_ingest.py",
+    "apps/workers/data_quality.py",
+    "apps/workers/notifications_worker.py",
+    "apps/api/app/analytics_api.py",
+    "apps/api/app/notifications_api.py",
+    "packages/domain/outbox.py",
+    "packages/domain/event_catalog.py",
+    "packages/domain/event_consumers.py",
+    "packages/domain/task_catalog.py",
+    "packages/domain/tasks.py",
+    "packages/domain/timers.py",
+    "packages/domain/telemetry.py",
+    "packages/domain/analytics",
+    "packages/domain/notifications",
+    "packages/persistence/mongodb/outbox.py",
+    "packages/persistence/mongodb/consumer_offsets.py",
+    "packages/persistence/mongodb/task_idempotency.py",
+    "packages/persistence/mongodb/timers.py",
+    "packages/persistence/mongodb/analytics.py",
+    "packages/persistence/mongodb/notifications.py",
+    "packages/persistence/r2/analytics.py",
+    "packages/schemas/events",
+    "packages/schemas/tasks",
+    "packages/schemas/analytics",
+    "tests/unit/phase10",
+    "tests/property/phase10",
+    "tests/contract/events",
+    "tests/integration/events",
+    "tests/e2e/events",
+    "tests/security/events",
+    "tests/performance/phase10",
+    "infrastructure/observability",
+    "infrastructure/terraform/modules/msk/topics.tf",
+    "infrastructure/terraform/modules/r2/analytics.tf",
+    ".github/workflows/phase-10-qualification.yml",
+    "docs/phases/10-events-jobs-timers-analytics.md",
+    "docs/23-traceability-matrix.md",
+    "docs/governance/requirement-register.yaml",
+    "docs/governance/requirements.yaml",
+    "docs/reference/events-jobs-timers-analytics-v1.md",
+    "docs/runbooks/outbox-stall.md",
+    "docs/runbooks/kafka-lag.md",
+    "docs/runbooks/queue-backlog.md",
+    "docs/runbooks/timer-backlog.md",
+    "docs/runbooks/analytics-partitions.md",
+    "docs/runbooks/notifications-delivery.md",
+    "docs/evidence/phase-10/tasks/P10-T01.md",
+    "docs/evidence/phase-10/tasks/P10-T02.md",
+    "docs/evidence/phase-10/tasks/P10-T03.md",
+    "docs/evidence/phase-10/tasks/P10-T04.md",
+    "docs/evidence/phase-10/tasks/P10-T05.md",
+    "docs/evidence/phase-10/tasks/P10-T06.md",
+    "docs/evidence/phase-10/tasks/P10-T07.md",
+    "docs/evidence/phase-10/tasks/P10-T08.md",
+    "docs/evidence/phase-10/tasks/P10-T09.md",
+    "docs/evidence/phase-10/security/README.md",
+    "docs/evidence/phase-10/performance/README.md",
+    "docs/evidence/phase-10/performance/hosted-qualification.json",
+    "docs/evidence/phase-10/operations/README.md",
+    "docs/evidence/phase-10/blockers.md",
+    "docs/evidence/phase-10/decisions.md",
+    "docs/evidence/phase-10/handoff.md",
+    "docs/evidence/phase-10/commands.ndjson",
+    "docs/evidence/phase-10/test-report.xml",
+    "docs/evidence/phase-10/coverage.json",
+)
+PHASE10_TASKS = tuple(f"P10-T0{number}" for number in range(1, 10))
 TEXT_SUFFIXES = {
     ".env",
     ".hcl",
@@ -1321,6 +1400,174 @@ def build_phase09_manifest(existing: dict[str, object] | None) -> dict[str, obje
     }
 
 
+def verify_phase10_completeness(manifest: dict[str, object]) -> None:
+    evidence = ROOT / "docs" / "evidence" / "phase-10"
+    required = {
+        "blockers.md",
+        "decisions.md",
+        "handoff.md",
+        "commands.ndjson",
+        "test-report.xml",
+        "coverage.json",
+        "security/README.md",
+        "performance/README.md",
+        "performance/hosted-qualification.json",
+        "operations/README.md",
+        *{f"tasks/P10-T0{number}.md" for number in range(1, 10)},
+    }
+    present = {
+        path.relative_to(evidence).as_posix() for path in evidence.rglob("*") if path.is_file()
+    }
+    missing = sorted(required - present)
+    if missing:
+        raise SystemExit("Phase 10 evidence is incomplete: " + ", ".join(missing))
+    if manifest.get("status") != "in_review" or manifest.get("blockers") != []:
+        raise SystemExit("Phase 10 evidence must remain in_review with no implementation blockers")
+    if manifest.get("completed_task_ids") != list(PHASE10_TASKS):
+        raise SystemExit("Phase 10 manifest must list P10-T01 through P10-T09")
+    for task_id in PHASE10_TASKS:
+        task_text = (evidence / "tasks" / f"{task_id}.md").read_text(encoding="utf-8")
+        if "**Status:** `in_review`" not in task_text:
+            raise SystemExit(f"{task_id} evidence must remain in_review")
+    import xml.etree.ElementTree as ET
+
+    report = ET.parse(evidence / "test-report.xml").getroot()
+    suites = [report] if report.tag == "testsuite" else list(report)
+    failures = sum(int(suite.attrib.get("failures", "0")) for suite in suites)
+    errors = sum(int(suite.attrib.get("errors", "0")) for suite in suites)
+    tests = sum(int(suite.attrib.get("tests", "0")) for suite in suites)
+    if failures or errors or tests < 100:
+        raise SystemExit(
+            "Phase 10 test report is failing or lacks required local behavior coverage"
+        )
+    coverage = json.loads((evidence / "coverage.json").read_text(encoding="utf-8"))
+    totals = coverage.get("totals", {})
+    if not isinstance(totals, dict) or not isinstance(totals.get("percent_covered"), (int, float)):
+        raise SystemExit("Phase 10 coverage report has no numeric totals.percent_covered")
+    commands = (evidence / "commands.ndjson").read_text(encoding="utf-8")
+    for command in (
+        "task test:unit -- phase10",
+        "task test:contract -- phase10",
+        "task test:integration -- phase10",
+        "task test:e2e -- phase10",
+        "task test:security -- phase10",
+        "task test:performance -- phase10",
+        "task lint",
+        "task typecheck",
+        "task phase:gate PHASE=10",
+        "task evidence PHASE=10",
+    ):
+        if command not in commands:
+            raise SystemExit(f"Phase 10 evidence does not record: {command}")
+
+
+def build_phase10_manifest(existing: dict[str, object] | None) -> dict[str, object]:
+    existing = existing or {}
+    qualification = json.loads(
+        (
+            ROOT / "docs" / "evidence" / "phase-10" / "performance" / "hosted-qualification.json"
+        ).read_text(encoding="utf-8")
+    )
+    artifacts: list[dict[str, str]] = []
+    for value in PHASE10_ARTIFACT_PATHS:
+        path = ROOT / value
+        if not path.exists():
+            raise SystemExit(f"Phase 10 evidence artifact is missing: {value}")
+        artifacts.append({"path": value, "sha256": digest(path)})
+    return {
+        "schema_version": "1.0.0",
+        "phase": "10",
+        "status": "in_review",
+        "start_utc": existing.get(
+            "start_utc", datetime.now(UTC).isoformat().replace("+00:00", "Z")
+        ),
+        "end_utc": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
+        "base_commit": existing.get("base_commit", git_head()),
+        "final_commit": git_head(),
+        "agent_identity": "Codex root phase agent",
+        "toolchain": {
+            "python": "3.13.5 via uv 0.11.29",
+            "task": "3.53.1",
+            "pytest": "8.4.2",
+            "ruff": "0.13.1",
+            "mypy": "1.18.2",
+            "celery": "5.6.0",
+            "pyarrow": "26.0.1",
+            "mongodb": "unavailable on workstation",
+            "terraform": "1.15.8",
+            "hosted_qualification": (
+                f"{qualification['run_result']}; {qualification['run_url']}"
+                if qualification.get("run_url")
+                else str(qualification.get("run_result", "pending"))
+            ),
+        },
+        "completed_task_ids": list(PHASE10_TASKS),
+        "requirement_ids": ["RQ-010", "RQ-012", "RQ-021", "RQ-025"],
+        "artifacts": artifacts,
+        "tests": [
+            "task test:unit -- phase10 (104 tests: outbox, catalog, consumers, "
+            "Celery, timers, analytics, quality, notifications)",
+            "task test:property -- phase10 (outbox replay and partition-order invariants)",
+            "task test:contract -- phase10 (analytics and notifications API contracts)",
+            (
+                "task test:integration -- phase10 (outage replay, consumer chaos, "
+                "broker failover, timer chaos, analytics partitions, data-quality "
+                "injections, trace propagation, notification failure matrix)"
+            ),
+            (
+                "task test:e2e -- phase10 (publication flow, projection rebuild, "
+                "timer lifecycle, analytics pipeline, notification claim flow)"
+            ),
+            "task test:security -- phase10 (outbox, analytics, and notification controls)",
+            "task test:performance -- phase10 (pruning and bounded query latency)",
+            "task lint",
+            "task typecheck",
+            "task phase:gate PHASE=10",
+            "task evidence PHASE=10",
+            (
+                f"GitHub Actions hosted qualification {qualification['run_url']}: "
+                f"{qualification['run_result']} on {qualification['workflow_head_sha']}"
+                if qualification.get("run_url")
+                else "GitHub Actions hosted qualification pending dispatch"
+            ),
+        ],
+        "open_risks": [
+            (
+                "Live MSK, RabbitMQ, and Valkey operation was unavailable locally; "
+                "outage replay, broker failover, and lease drills ran on deterministic "
+                "adapters and the hosted qualification runs the Compose stack."
+            ),
+            (
+                "Cloudflare Pipelines, Basin Catalog/R2 SQL, and R2 buckets need "
+                "owner-configured provider access; the export/recovery acceptance "
+                "test runs at that point."
+            ),
+            (
+                "Live Resend, Amazon SNS, and VAPID endpoints need owner-configured "
+                "credentials; provider-faithful in-memory adapters carried the "
+                "failure matrix."
+            ),
+            (
+                "The Phase 06/08 service Celery apps remain separate from the "
+                "canonical app; consolidation is a production-composition step."
+            ),
+            (
+                "Dashboard and alert definitions are checked in but apply only with "
+                "the production observability stack (ADR-0011 gate)."
+            ),
+        ],
+        "next_phase_prerequisites": [
+            (
+                "Phase 11 consumes the event/task/timer catalogs and APIs, the "
+                "simulation queue SLA, the R2 Iceberg/R2 SQL analytics contract, "
+                "the data-quality status API, metrics/alerts, replay commands, and "
+                "the failure-tested runbooks documented in the Phase 10 handoff."
+            )
+        ],
+        "blockers": [],
+    }
+
+
 def build_manifest(existing: dict[str, object] | None) -> dict[str, object]:
     artifacts = []
     for value in ARTIFACT_PATHS:
@@ -1925,8 +2172,29 @@ def main() -> int:
             f"{manifest_path.relative_to(ROOT)}"
         )
         return 0
+    if args.phase == "10":
+        evidence = ROOT / "docs" / "evidence" / "phase-10"
+        manifest_path = evidence / "manifest.json"
+        phase10_existing = load_manifest(manifest_path) if manifest_path.exists() else None
+        if not args.regenerate:
+            if phase10_existing is None:
+                raise SystemExit(f"Phase 10 evidence manifest is missing: {manifest_path}")
+            verify_manifest(phase10_existing)
+            verify_phase10_completeness(phase10_existing)
+            print(f"PASS evidence manifest verified (read-only): {manifest_path.relative_to(ROOT)}")
+            return 0
+        manifest = build_phase10_manifest(phase10_existing)
+        manifest_path.write_text(
+            json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        verify_manifest(load_manifest(manifest_path))
+        print(
+            "PASS Phase 10 evidence manifest regenerated and verified: "
+            f"{manifest_path.relative_to(ROOT)}"
+        )
+        return 0
     if args.phase != "01":
-        raise SystemExit("supported evidence phases are 01 through 09")
+        raise SystemExit("supported evidence phases are 01 through 10")
     evidence = ROOT / "docs" / "evidence" / "phase-01"
     manifest_path = evidence / "manifest.json"
     if not args.regenerate:

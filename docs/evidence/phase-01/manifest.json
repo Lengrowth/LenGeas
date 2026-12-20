@@ -19,7 +19,7 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "2aa1334ff0c715f455586cc63e9e3aa50d496fa646999639f16a5d951ea611a6"
+      "sha256": "3f9ac99fb008110fb9d91c951b56efe4dbeeb97286933d4b1dfb527a12a2a841"
     },
     {
       "path": ".gitignore",
@@ -27,7 +27,7 @@
     },
     {
       "path": "uv.lock",
-      "sha256": "26882e8fbdce1ef7a1e2ace9eb4f34aee117b241b87cba7da8ef8ea89982039b"
+      "sha256": "3b3af999366312dc41831a20168f3d7469657ac27008ea761b7e78a21b43802a"
     },
     {
       "path": "compose.yaml",
@@ -55,11 +55,11 @@
     },
     {
       "path": "tools/dev",
-      "sha256": "4b9b3d87901bce6e50c30db79a8bba80349656c560368a1d99584bb02f750e1a"
+      "sha256": "3a668cbdd3c087dce6538f98ee41112fc2b31ec0bcad665628900b924e0ceca5"
     },
     {
       "path": "tests",
-      "sha256": "c870a4449f4b2e3c2ecebe36debb56bc27e343eaffd688ba5ff99464f0c9fb50"
+      "sha256": "16c57f420507b211dbd348cfb76a36b7e91763d4dacdfe751fed63083a19a128"
     },
     {
       "path": "docs/evidence/phase-01/operations/server-bundle-manifest.json",
@@ -82,7 +82,7 @@
     "P01-T07",
     "P01-T08"
   ],
-  "end_utc": "2026-12-20T20:12:59.812188Z",
+  "end_utc": "2026-12-20T22:12:29.060894Z",
   "final_commit": "31235eaa904c1cd45102e7c35fe702cbb5a10565",
   "next_phase_prerequisites": [],
   "open_risks": [

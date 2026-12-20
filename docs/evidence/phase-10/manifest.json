@@ -1,0 +1,370 @@
+{
+  "agent_identity": "Codex root phase agent",
+  "artifacts": [
+    {
+      "path": "Taskfile.yml",
+      "sha256": "cc03e448fad7bea7430217a01930dc433a967cde340192a858a48e9abee36c3d"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "3f9ac99fb008110fb9d91c951b56efe4dbeeb97286933d4b1dfb527a12a2a841"
+    },
+    {
+      "path": "uv.lock",
+      "sha256": "3b3af999366312dc41831a20168f3d7469657ac27008ea761b7e78a21b43802a"
+    },
+    {
+      "path": "tools/dev/test_harness.py",
+      "sha256": "f32d7b3d0f2c8d3bdadd5464543acd6ebbb186d48e9a8f1bdbd47a91804da0ba"
+    },
+    {
+      "path": "tools/dev/evidence.py",
+      "sha256": "0eb881898e57f2027fed0cba1fcad520d791582034ea5641c524cbb0e3f82d02"
+    },
+    {
+      "path": "tools/dev/phase_gate.py",
+      "sha256": "b1e6b57bb0ba24c6b8a0666b1e34a5164c4edad60da2bcd1f7030c8749bfe933"
+    },
+    {
+      "path": "tools/dev/ci_checks.py",
+      "sha256": "fbc1481c0742ea43424cb9562dbf8260d2a8f7c25b848948a9ce1dc86c7b4fb2"
+    },
+    {
+      "path": "apps/workers/celery_app.py",
+      "sha256": "349eb2b9237a181dc02eb125ac69a4003487889057aed1389dffd83f0ef78cb0"
+    },
+    {
+      "path": "apps/workers/monitoring.py",
+      "sha256": "35c27ef31f9d1b3b427c9720e664846bda8426352958333a626a1ee6e7ec4af2"
+    },
+    {
+      "path": "apps/workers/outbox_publisher.py",
+      "sha256": "f94de1d75a39020d40cfd54db9fbfa071c5d50e9cd67ee66e58412a3e51f86f9"
+    },
+    {
+      "path": "apps/workers/timer_scheduler.py",
+      "sha256": "4f301f54262feec29d0dd1f4b557a909f1141a8990eb6aae9afea904f81bdcc9"
+    },
+    {
+      "path": "apps/workers/analytics_ingest.py",
+      "sha256": "722597ea48268b836747d5e33d41fc47458b649b5a89505edd7e2017c7c29c2c"
+    },
+    {
+      "path": "apps/workers/data_quality.py",
+      "sha256": "7f655d1d6a28d9266b6b1506c2895377deb9fa4e95efd941881cd86aef3d9306"
+    },
+    {
+      "path": "apps/workers/notifications_worker.py",
+      "sha256": "a7db388873dbbb6621ce758c9097645ed72c6bd2d30a7d5db78e42db291c8317"
+    },
+    {
+      "path": "apps/api/app/analytics_api.py",
+      "sha256": "33de386a3059a102abddce4756119d529da2af9b35cef934ac17063bbb2b2a4b"
+    },
+    {
+      "path": "apps/api/app/notifications_api.py",
+      "sha256": "7a498763923cb0084e8f66a7c61391de968452c3447359a5ceae6a8c030d9d71"
+    },
+    {
+      "path": "packages/domain/outbox.py",
+      "sha256": "f706a214dfd7964ec3755b3f06d7dd9d49bc87541c6fe2df3985d3f506387bfb"
+    },
+    {
+      "path": "packages/domain/event_catalog.py",
+      "sha256": "6f0803409e5a4bde835115348ab1f4a86dd55f826f099c5ee55710059a360bcf"
+    },
+    {
+      "path": "packages/domain/event_consumers.py",
+      "sha256": "6c4d07cf3ee6b28e2d03bf0d6890782a096a99d11cbf038dd4c57065fd8219e0"
+    },
+    {
+      "path": "packages/domain/task_catalog.py",
+      "sha256": "164afd87f0d95ff7127313b0dfb51ca30cfa44bd821defa8b103b176287d8d3d"
+    },
+    {
+      "path": "packages/domain/tasks.py",
+      "sha256": "ca764049f42927d27e3877d2a5b2fc6cdbb50f7cf8d71bc3960238a477a91cd4"
+    },
+    {
+      "path": "packages/domain/timers.py",
+      "sha256": "22cd76633b893f104fee37dd450bd791f34de56e45b269c08fc32853bad66cf1"
+    },
+    {
+      "path": "packages/domain/telemetry.py",
+      "sha256": "337dfba221e6e9df49083834f4b605c37447f1cf2123756b23425c88932536d0"
+    },
+    {
+      "path": "packages/domain/analytics",
+      "sha256": "ce0904d53a960c9eb170e417622eb289c43a9bb33aee70e83ea4f220609e7679"
+    },
+    {
+      "path": "packages/domain/notifications",
+      "sha256": "064c2b96654268c597fb6942658b7cbf042a1fbded52ad3fabb1d7d88472657d"
+    },
+    {
+      "path": "packages/persistence/mongodb/outbox.py",
+      "sha256": "b0f18da3c162d4069d9830462a6cd6b88f937dee2a09b688f5ebdae25e3300e3"
+    },
+    {
+      "path": "packages/persistence/mongodb/consumer_offsets.py",
+      "sha256": "55fea102c76e5302944a5f3a4a40cdffa1e3a7c1061aa68c96929afd55566fbc"
+    },
+    {
+      "path": "packages/persistence/mongodb/task_idempotency.py",
+      "sha256": "772001091d047eaa12f46f205cf68fabf08753bdf01052691f33a4847bc5a5fb"
+    },
+    {
+      "path": "packages/persistence/mongodb/timers.py",
+      "sha256": "d0babaa599f0960c65b08d26dc9d3526a9e06a6ccc779949d4ba7234e5d545f8"
+    },
+    {
+      "path": "packages/persistence/mongodb/analytics.py",
+      "sha256": "eb63b45e742fd74f8432da6a951ef685d72843db477b773f485f75f7a5844cae"
+    },
+    {
+      "path": "packages/persistence/mongodb/notifications.py",
+      "sha256": "60056f8fb9e3b400b8ea292ddc798cdb89c4d88405f3b4979637c30469e0c87f"
+    },
+    {
+      "path": "packages/persistence/r2/analytics.py",
+      "sha256": "549412ebd5adbf1281b831f3c32490296698419748118b74aa05947e6aae2101"
+    },
+    {
+      "path": "packages/schemas/events",
+      "sha256": "3ea70a75352cac2b369254ed1efaf20227e7db5902d396d88d5c9991bf317e7c"
+    },
+    {
+      "path": "packages/schemas/tasks",
+      "sha256": "ae1b82493e5b7415c15f852c2291c7172a5bf2213061a19ce52cdebc6c1e2576"
+    },
+    {
+      "path": "packages/schemas/analytics",
+      "sha256": "94253ef16109c41cef1d600a907c7a82e1bbe422c00ce70358e25ca0190f7712"
+    },
+    {
+      "path": "tests/unit/phase10",
+      "sha256": "f4c60e6feb93cdff85e4adb12a1830b8358f5b8fc651de6f0e152a3214e4909f"
+    },
+    {
+      "path": "tests/property/phase10",
+      "sha256": "72acf4f5d57015a3fb2822a09365dccde035f4c77fee37f3de3d078f33281286"
+    },
+    {
+      "path": "tests/contract/events",
+      "sha256": "11bd3426ae75b28190a2c35df9e6b8c9dc5b430f61968faadb4d3337b6e2d6c1"
+    },
+    {
+      "path": "tests/integration/events",
+      "sha256": "02cb8456165305017189f61cf6499cf133f10f98144fabcded104b6db6a35e1c"
+    },
+    {
+      "path": "tests/e2e/events",
+      "sha256": "ab849868e86ffdc0029bebd70da2ef7377e5c66c67f3509f2d1fd06a0cc00eab"
+    },
+    {
+      "path": "tests/security/events",
+      "sha256": "b3dd45d88252eb29aa7379e172d5101b96f18358f8493937c6a39e20cec2863e"
+    },
+    {
+      "path": "tests/performance/phase10",
+      "sha256": "d4d9a224eff31d25b3da8a6cd5c2b08ad85dc52ff87fac80622e182132d00718"
+    },
+    {
+      "path": "infrastructure/observability",
+      "sha256": "b125674b9ac04398b0070fab22a83a8fb237805f6a4b476f1d0ef41d5a1454cf"
+    },
+    {
+      "path": "infrastructure/terraform/modules/msk/topics.tf",
+      "sha256": "8cbc2ebba08ed7252569e69b3340e721f8cb92b2b5cc8c098c1f1527f3deb9b4"
+    },
+    {
+      "path": "infrastructure/terraform/modules/r2/analytics.tf",
+      "sha256": "02dc04606bbaa7a3cd7d088b4836a2840e7bd33d6d2b13961b4e1c6a37a8f3b4"
+    },
+    {
+      "path": ".github/workflows/phase-10-qualification.yml",
+      "sha256": "845cdf8dfd7546acbb43c56392cdec2d4337c983300d443b59b901a4f1d66c09"
+    },
+    {
+      "path": "docs/phases/10-events-jobs-timers-analytics.md",
+      "sha256": "0062e053242e26fba5f09597c6af2722f2a63ad3e3f418942c51170c1618ab06"
+    },
+    {
+      "path": "docs/23-traceability-matrix.md",
+      "sha256": "080a51164f0a444067d0b1ccc92ccd7422fadb2ddc06420793bb3f29757ab5ef"
+    },
+    {
+      "path": "docs/governance/requirement-register.yaml",
+      "sha256": "86259499f88e7cc7cc4c626fba936c74673ea24e6f5a38aa283699f1c0474006"
+    },
+    {
+      "path": "docs/governance/requirements.yaml",
+      "sha256": "37ae1678b813d7fd4c74d5780c3955bba44b6d002a60a2411f1875d8d35d1776"
+    },
+    {
+      "path": "docs/reference/events-jobs-timers-analytics-v1.md",
+      "sha256": "53cb786f8fd1ad9ec9e6b185c13ce338e0060608d418bf16fc253cb611cd9f6a"
+    },
+    {
+      "path": "docs/runbooks/outbox-stall.md",
+      "sha256": "e25fc444e06623b79ee8e7773e15c0f82df464d68185895024ad20bf9b9e5311"
+    },
+    {
+      "path": "docs/runbooks/kafka-lag.md",
+      "sha256": "27aab5a2f168a2988c693905bd694180f7891bc06d26a2a2c8eb9f73616fca07"
+    },
+    {
+      "path": "docs/runbooks/queue-backlog.md",
+      "sha256": "f1e155b790e40c50f1cdcd1f729dbdbb7e92b710e207be716f04f2325269d3a7"
+    },
+    {
+      "path": "docs/runbooks/timer-backlog.md",
+      "sha256": "bd6ecc6fb19f80e8a1905c05a8eb8fab927eaedb1ed66661c90629cde5f8b657"
+    },
+    {
+      "path": "docs/runbooks/analytics-partitions.md",
+      "sha256": "1664466a0daf3fb32ebed950f73be1ca42d5ad83751e86a6588ee59858ee94ac"
+    },
+    {
+      "path": "docs/runbooks/notifications-delivery.md",
+      "sha256": "1a6cb262ef902e9a5ca5bde4b492432b56000c56c0aa1847fad27140fae4c70a"
+    },
+    {
+      "path": "docs/evidence/phase-10/tasks/P10-T01.md",
+      "sha256": "f43a306b8a55822a62522fcddd0719ecc4ae7d30ac3fea10ebbdcab0047cb6c3"
+    },
+    {
+      "path": "docs/evidence/phase-10/tasks/P10-T02.md",
+      "sha256": "747d3892466490ae35ceb59277a1ed282c61c66fa1d4492acd8dcc74ec3f51f8"
+    },
+    {
+      "path": "docs/evidence/phase-10/tasks/P10-T03.md",
+      "sha256": "de8375a28acfa2950c704a8d33a064bf25b426aef2aaed0e2fee7a38fdcc9b38"
+    },
+    {
+      "path": "docs/evidence/phase-10/tasks/P10-T04.md",
+      "sha256": "7f82b9a5c9dee17f9e2195c7b0974b3c1fb665e0fdd6bc2153fefb73da090db3"
+    },
+    {
+      "path": "docs/evidence/phase-10/tasks/P10-T05.md",
+      "sha256": "4c66a4a60266a9f3b20ade7be00f4fa73073157a3e5ef026b8fadd2b107eab6a"
+    },
+    {
+      "path": "docs/evidence/phase-10/tasks/P10-T06.md",
+      "sha256": "0cdf5e4a32676d690724a41c777b7a613ae13ec9e3f18aa9f0ae7e7ac59bff1a"
+    },
+    {
+      "path": "docs/evidence/phase-10/tasks/P10-T07.md",
+      "sha256": "58d77e12872c99e3fca99d407c5126fc934a7c29373e4e3525ebf0ed0828a3bc"
+    },
+    {
+      "path": "docs/evidence/phase-10/tasks/P10-T08.md",
+      "sha256": "401e27ffab9b1946256b4d2e9c6bd1b1978262c2dd72f17f9b9925259cc2c707"
+    },
+    {
+      "path": "docs/evidence/phase-10/tasks/P10-T09.md",
+      "sha256": "d58584b6e01d8c1a9082fd7fb05487c96857f9a907114ff7403e6305160cce85"
+    },
+    {
+      "path": "docs/evidence/phase-10/security/README.md",
+      "sha256": "48eae5272779d86f8b7fa90647f957fea0aa84de76008c395eee87bd61bd253a"
+    },
+    {
+      "path": "docs/evidence/phase-10/performance/README.md",
+      "sha256": "3c13d2a0e943b68c77baf582da2070bd3363af0b4f34ff1cb33de8bd487259fb"
+    },
+    {
+      "path": "docs/evidence/phase-10/performance/hosted-qualification.json",
+      "sha256": "055948a056c4cd6ca6be28930f3a174c34ac4eaf2d6222876259e75962dd3c60"
+    },
+    {
+      "path": "docs/evidence/phase-10/operations/README.md",
+      "sha256": "b08d165fc5a776422aa431b6e5296f1134635561c47b91367b5438f6152ecec5"
+    },
+    {
+      "path": "docs/evidence/phase-10/blockers.md",
+      "sha256": "e851d53028c0c45fbf007a6a4075713dbc69dfd10038112402b7e93bc4a320df"
+    },
+    {
+      "path": "docs/evidence/phase-10/decisions.md",
+      "sha256": "d14a9c51801d58336f2d6392ba78242790561fde128fea747aebe591a304ad75"
+    },
+    {
+      "path": "docs/evidence/phase-10/handoff.md",
+      "sha256": "1978d1c5e6f59f1bfa84b44a40c61700304e827a2568993216cc4fe71f5fdd18"
+    },
+    {
+      "path": "docs/evidence/phase-10/commands.ndjson",
+      "sha256": "a0b952809f6af4cf6831567ee85289fff3b5afc38503461b59140d0f959602f6"
+    },
+    {
+      "path": "docs/evidence/phase-10/test-report.xml",
+      "sha256": "91985aef2c428f6143a7764b2026faa4fc9b53b3bd2bb2b41363cace630fc2bb"
+    },
+    {
+      "path": "docs/evidence/phase-10/coverage.json",
+      "sha256": "b6be85a2ded8f37e97c0b6469552dce743afd653497e577cdbbfca42c9752361"
+    }
+  ],
+  "base_commit": "16a1c5f12b9690e97e3f9de1aa6062ac6e1137ca",
+  "blockers": [],
+  "completed_task_ids": [
+    "P10-T01",
+    "P10-T02",
+    "P10-T03",
+    "P10-T04",
+    "P10-T05",
+    "P10-T06",
+    "P10-T07",
+    "P10-T08",
+    "P10-T09"
+  ],
+  "end_utc": "2026-12-20T22:12:40.132259Z",
+  "final_commit": "16a1c5f12b9690e97e3f9de1aa6062ac6e1137ca",
+  "next_phase_prerequisites": [
+    "Phase 11 consumes the event/task/timer catalogs and APIs, the simulation queue SLA, the R2 Iceberg/R2 SQL analytics contract, the data-quality status API, metrics/alerts, replay commands, and the failure-tested runbooks documented in the Phase 10 handoff."
+  ],
+  "open_risks": [
+    "Live MSK, RabbitMQ, and Valkey operation was unavailable locally; outage replay, broker failover, and lease drills ran on deterministic adapters and the hosted qualification runs the Compose stack.",
+    "Cloudflare Pipelines, Basin Catalog/R2 SQL, and R2 buckets need owner-configured provider access; the export/recovery acceptance test runs at that point.",
+    "Live Resend, Amazon SNS, and VAPID endpoints need owner-configured credentials; provider-faithful in-memory adapters carried the failure matrix.",
+    "The Phase 06/08 service Celery apps remain separate from the canonical app; consolidation is a production-composition step.",
+    "Dashboard and alert definitions are checked in but apply only with the production observability stack (ADR-0011 gate)."
+  ],
+  "phase": "10",
+  "requirement_ids": [
+    "RQ-010",
+    "RQ-012",
+    "RQ-021",
+    "RQ-025"
+  ],
+  "schema_version": "1.0.0",
+  "start_utc": "2026-12-20T22:09:44.431674Z",
+  "status": "in_review",
+  "tests": [
+    "task test:unit -- phase10 (104 tests: outbox, catalog, consumers, Celery, timers, analytics, quality, notifications)",
+    "task test:property -- phase10 (outbox replay and partition-order invariants)",
+    "task test:contract -- phase10 (analytics and notifications API contracts)",
+    "task test:integration -- phase10 (outage replay, consumer chaos, broker failover, timer chaos, analytics partitions, data-quality injections, trace propagation, notification failure matrix)",
+    "task test:e2e -- phase10 (publication flow, projection rebuild, timer lifecycle, analytics pipeline, notification claim flow)",
+    "task test:security -- phase10 (outbox, analytics, and notification controls)",
+    "task test:performance -- phase10 (pruning and bounded query latency)",
+    "task lint",
+    "task typecheck",
+    "task phase:gate PHASE=10",
+    "task evidence PHASE=10",
+    "GitHub Actions hosted qualification pending dispatch"
+  ],
+  "toolchain": {
+    "celery": "5.6.0",
+    "hosted_qualification": "pending",
+    "mongodb": "unavailable on workstation",
+    "mypy": "1.18.2",
+    "pyarrow": "26.0.1",
+    "pytest": "8.4.2",
+    "python": "3.13.5 via uv 0.11.29",
+    "ruff": "0.13.1",
+    "task": "3.53.1",
+    "terraform": "1.15.8"
+  }
+}

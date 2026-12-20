@@ -33,3 +33,8 @@
 {"command":"task test:integration -- phase10","result":"PASS","observed":"31 passed after P10-T09 including the channel/provider failure matrix"}
 {"command":"task test:e2e -- phase10","result":"PASS","observed":"5 passed after P10-T09 (notification send/read/claim flow included)"}
 {"command":"task test:security -- phase10","result":"PASS","observed":"14 passed after P10-T09 (notification consent, isolation, and injection controls)"}
+{"command":"task test:property -- phase10","result":"PASS","observed":"2 property suites passed: backlog replay exactly-once across generated crash points and per-key partition order"}
+{"command":"uv run --frozen python -m pytest -q --junitxml=docs/evidence/phase-10/test-report.xml --cov=... tests/unit/phase10 tests/property/phase10 tests/contract/events tests/integration/events tests/e2e/events tests/security/events tests/performance/phase10","result":"PASS","observed":"166 passed; JUnit XML and coverage JSON refreshed over the phase 10 domain modules and API routers"}
+{"command":"task test:performance -- phase10","result":"PASS","observed":"2 passed: pruning reads scale with the query window and interactive query latency is bounded"}
+{"command":"task evidence PHASE=10","result":"PASS","observed":"Phase 10 manifest regenerated over committed artifacts and verified read-only"}
+{"command":"task phase:gate PHASE=10","result":"PASS","observed":"Phase 10 is in_review with no blockers"}

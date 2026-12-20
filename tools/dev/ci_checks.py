@@ -23,6 +23,7 @@ EXPECTED_WORKFLOWS = {
     "phase-07-qualification.yml",
     "phase-08-qualification.yml",
     "phase-09-qualification.yml",
+    "phase-10-qualification.yml",
 }
 ACTION_REF = re.compile(r"uses:\s*[^\s#]+@(?P<ref>v?\d+\.\d+\.\d+(?:\.\d+)?)\s*(?:#.*)?$")
 LOCAL_LINK = re.compile(r"(?<!!)\[[^]]*\]\(([^)]+)\)")
@@ -132,8 +133,19 @@ def terraform_policy() -> int:
             return fail("Phase 02 Terraform contract checks failed")
     elif re.search(r"(?im)^\s*(resource|module|data)\s+\"", text):
         return fail("Phase 01 Terraform policy must not provision live resources")
-    if re.search(r"(?i)(access_key|secret_key|api[_-]?key|password|token)\s*=", text):
-        return fail("Terraform configuration must not contain credentials")
+    # Credential-named assignments are only legal when they REFERENCE a
+    # managed secret resource (no value in config or state); literal,
+    # variable, and local values remain denied.
+    secret_reference = re.compile(
+        r"(?i)(access_key|secret_key|api[_-]?key|password|token)\s*=\s*"
+        r"(?P<value>[^\n]+)"
+    )
+    for match in secret_reference.finditer(text):
+        value = match.group("value").strip()
+        if value.startswith(('"', "'", "var.", "local.")):
+            return fail("Terraform configuration must not contain credentials")
+        if not value.startswith(("cloudflare_", "aws_", "data.")):
+            return fail("Terraform configuration must not contain credentials")
     print(
         f"PASS terraform-policy: {len(files)} HCL files, exact provider pins, "
         + (

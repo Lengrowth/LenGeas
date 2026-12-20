@@ -43,3 +43,11 @@
 - Notifications never carry economy rewards directly; an inbox message
   references a separate idempotent reward action, and claiming twice is a
   no-op with the same receipt.
+- The Terraform credential policy is value-aware as of this phase:
+  credential-named assignments must reference a managed secret resource
+  (`cloudflare_*`, `aws_*`, `data.*`). The Cloudflare Pipelines sink
+  requires a `token` config attribute; the provider-shaped reference to
+  `cloudflare_account_token` carries no value in config or state.
+  Literal and `var.`/`local.` assignments still fail the gate (probed:
+  literal fails, variable fails, reference passes).
+

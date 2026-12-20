@@ -7,11 +7,11 @@
     },
     {
       "path": "pyproject.toml",
-      "sha256": "2aa1334ff0c715f455586cc63e9e3aa50d496fa646999639f16a5d951ea611a6"
+      "sha256": "3f9ac99fb008110fb9d91c951b56efe4dbeeb97286933d4b1dfb527a12a2a841"
     },
     {
       "path": "uv.lock",
-      "sha256": "26882e8fbdce1ef7a1e2ace9eb4f34aee117b241b87cba7da8ef8ea89982039b"
+      "sha256": "3b3af999366312dc41831a20168f3d7469657ac27008ea761b7e78a21b43802a"
     },
     {
       "path": "packages/domain/identity",
@@ -39,7 +39,7 @@
     },
     {
       "path": "packages/persistence/mongodb",
-      "sha256": "900868e3ee09ec2f77a4818d09c348de0d579c9f324c4260b8ef9432162fd965"
+      "sha256": "b529e091ac4c1269e1d1ce8dd8c5ffa5dfc451ad03abd4fd7f529596806b8d45"
     },
     {
       "path": "apps/api/app/composition.py",
@@ -166,8 +166,8 @@
     "P03-T07",
     "P03-T08"
   ],
-  "end_utc": "2026-12-20T20:12:44.868107Z",
-  "final_commit": "bb2e46edd3e7bcf38862eb7f70f266acd2de56ce",
+  "end_utc": "2026-12-20T22:12:31.503855Z",
+  "final_commit": "16a1c5f12b9690e97e3f9de1aa6062ac6e1137ca",
   "next_phase_prerequisites": [],
   "open_risks": [
     "Docker is unavailable on the Windows workstation; MongoDB Compose execution is delegated to hosted CI.",
