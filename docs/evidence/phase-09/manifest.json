@@ -143,11 +143,11 @@
     },
     {
       "path": "docs/evidence/phase-09/performance/README.md",
-      "sha256": "94a9a4658b784e1940a6732bac999102f08a0eeffe9fb1d39d28cf8bbf8bc84e"
+      "sha256": "6dfa641a6036ba4bf9fb11fec03a6b43b304406f160c0f62d5a6beb6d7575084"
     },
     {
       "path": "docs/evidence/phase-09/performance/hosted-qualification.json",
-      "sha256": "cd3b327265fe6edbcb8fa1c3fbdacc00dd40fd824d9bf293c185cf1b43150c67"
+      "sha256": "965c37e6c6ad548c16bd40380900f1f66b374ace0c177a4baa860be6187f39d3"
     },
     {
       "path": "docs/evidence/phase-09/operations/README.md",
@@ -163,11 +163,11 @@
     },
     {
       "path": "docs/evidence/phase-09/handoff.md",
-      "sha256": "717ebcefb5885f484f959be302caa8670eacacdd19e67e30b0e724d7c16c7170"
+      "sha256": "d7b918fc6bfd625d5a5a4b10366fbbdce8c3ed32d951e338242aa3354ed5add5"
     },
     {
       "path": "docs/evidence/phase-09/commands.ndjson",
-      "sha256": "b9948f597ef43ab457956cdde1ef9b4ec534626a507b9e30824b1f9ee4834fde"
+      "sha256": "244c1bf282110addc5141d128600cc8977dad08559c783cae24b74730a96a737"
     },
     {
       "path": "docs/evidence/phase-09/test-report.xml",
@@ -190,8 +190,8 @@
     "P09-T07",
     "P09-T08"
   ],
-  "end_utc": "2026-12-20T20:09:37.045499Z",
-  "final_commit": "ead26aac7c586149eef5e911aec015cb3a359069",
+  "end_utc": "2026-12-20T20:12:33.621630Z",
+  "final_commit": "bb2e46edd3e7bcf38862eb7f70f266acd2de56ce",
   "next_phase_prerequisites": [
     "Phase 10 consumes the checkpoint/journal/sync schemas, migration registry, device verification interface, timer offline-catch-up interface, fraud signals, quarantine workflow, SDK journal status, and sync performance baseline documented in the Phase 09 handoff."
   ],
@@ -219,10 +219,10 @@
     "task typecheck",
     "task phase:gate PHASE=09",
     "task evidence PHASE=09",
-    "GitHub Actions hosted qualification pending dispatch"
+    "GitHub Actions hosted qualification https://github.com/Lengrowth/LenGeas/actions/runs/50673980369: success on bb2e46edd3e7bcf38862eb7f70f266acd2de56ce"
   ],
   "toolchain": {
-    "hosted_qualification": "pending",
+    "hosted_qualification": "success; https://github.com/Lengrowth/LenGeas/actions/runs/50673980369",
     "mongodb": "unavailable on workstation",
     "mypy": "1.18.2",
     "pytest": "8.4.2",

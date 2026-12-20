@@ -9,5 +9,7 @@
 {"command":"task lint","result":"PASS","observed":"All checks passed; Python, JSON, and repository policy checks including the eight-workflow set with phase-09-qualification.yml"}
 {"command":"task typecheck","result":"PASS","observed":"Mypy clean for 154 source files plus the temporary SDK mirror; strict tsc clean"}
 {"command":"Check local integration configuration (Docker, Mongo, broker)","result":"UNAVAILABLE","observed":"docker and mongosh absent; MONGODB_URI and CELERY_BROKER_URL absent from process environment and .env"}
+{"command":"gh workflow run phase-09-qualification.yml --ref main","result":"PASS","observed":"Dispatched GitHub Actions run 50673643095 on commit ead26aa after the initial run exposed the manifest digest regeneration order; the manifest was regenerated over committed artifacts and re-dispatched as run 50673980369"}
+{"command":"gh run watch 50673980369 --exit-status","result":"PASS","observed":"Both jobs succeeded on commit bb2e46e: saves-domain (Phase 09 suites, migration fixtures and matrix, lint, typecheck) and full-regression (complete task verify battery with the dependency stack, all CI policy checks, Phase 09 evidence and gate); https://github.com/Lengrowth/LenGeas/actions/runs/50673980369"}
 {"command":"task phase:gate PHASE=09","result":"PASS","observed":"Phase 09 is in_review with no blockers"}
 {"command":"task evidence PHASE=09","result":"PASS","observed":"Read-only Phase 09 manifest verified"}

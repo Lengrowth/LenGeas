@@ -35,7 +35,7 @@
     },
     {
       "path": ".github",
-      "sha256": "2b300cdd507362685a3571f3d30e7e4bcc18ba0aa2fd0238d57873b0b97a72a1"
+      "sha256": "c23339683e3ffbde010c4ba73f10ccb81aba7b389a33490d0752baa17cb37e70"
     },
     {
       "path": "infrastructure/docker",
@@ -55,11 +55,11 @@
     },
     {
       "path": "tools/dev",
-      "sha256": "89e5eca436b53e4f447bd6c04ac937a8cdabf5c46493091b29bc5fc116a188f2"
+      "sha256": "4b9b3d87901bce6e50c30db79a8bba80349656c560368a1d99584bb02f750e1a"
     },
     {
       "path": "tests",
-      "sha256": "7062484c8235309e0fa1bf5810b019f6158ca8fb1627fdf2c8fadcb18b302ce8"
+      "sha256": "c870a4449f4b2e3c2ecebe36debb56bc27e343eaffd688ba5ff99464f0c9fb50"
     },
     {
       "path": "docs/evidence/phase-01/operations/server-bundle-manifest.json",
@@ -82,7 +82,7 @@
     "P01-T07",
     "P01-T08"
   ],
-  "end_utc": "2026-12-20T20:05:31.323230Z",
+  "end_utc": "2026-12-20T20:12:59.812188Z",
   "final_commit": "31235eaa904c1cd45102e7c35fe702cbb5a10565",
   "next_phase_prerequisites": [],
   "open_risks": [

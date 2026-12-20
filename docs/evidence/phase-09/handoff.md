@@ -7,11 +7,13 @@ Phase 09 battery (76 tests across unit, contract, integration, e2e,
 and security saves suites) passed locally, lint and strict type checks
 passed, migration golden fixtures and the every-version matrix validate,
 and the prior-phase evidence manifests were refreshed for the
-shared-tooling digests. The hosted qualification records its result in
-`performance/hosted-qualification.json` when dispatched. Mongo, broker,
-and failover infrastructure are not available locally; see
-`blockers.md`. Phases 06, 07, and 08 acceptance also remain
-outstanding and must not be assumed.
+shared-tooling digests. The hosted qualification passed in
+[GitHub Actions run 50673980369](https://github.com/Lengrowth/LenGeas/actions/runs/50673980369)
+on commit `bb2e46edd3e7bcf38862eb7f70f266acd2de56ce`, covering the
+Phase 09 suites with migration validation and the full regression
+battery with the dependency stack. Mongo, broker, and failover
+infrastructure are not available locally; see `blockers.md`. Phases 06,
+07, and 08 acceptance also remain outstanding and must not be assumed.
 
 ## What is operational
 
