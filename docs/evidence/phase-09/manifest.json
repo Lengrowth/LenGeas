@@ -55,27 +55,27 @@
     },
     {
       "path": "tests/conformance/fixtures/saves",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "7983032e6edd303af3c7f664e243e9a94a36de11a0942d26282d40eee04d452a"
     },
     {
       "path": "tests/unit/phase09",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "7c75f710ed54deeb48abf8b2c96bfd95f823e6ac26ccd6431b7d75d4a4a3e7d4"
     },
     {
       "path": "tests/contract/saves",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "07746c332fb5e383ed14844d23b706e9e97be732d03541931d8a73d7978824e4"
     },
     {
       "path": "tests/integration/saves",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "f8f24a8a4b6a279444db86a19983f0a2f7e0d1158150e1df7ffd844dc8f92a9f"
     },
     {
       "path": "tests/e2e/saves",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "45f2bcbb40cc516a63ab9e7bc9a5562ad740ab83e705fb9b7e98832f359611f4"
     },
     {
       "path": "tests/security/saves",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "c6f2cb8f8a903a5448055dc57ca5f52a6a16b8dbb344c0b3f33078db45f9b5eb"
     },
     {
       "path": ".github/workflows/phase-09-qualification.yml",
@@ -190,8 +190,8 @@
     "P09-T07",
     "P09-T08"
   ],
-  "end_utc": "2026-12-20T20:05:20.551236Z",
-  "final_commit": "2dbbf42ca3856db12625a7a3e42a15a1ab659895",
+  "end_utc": "2026-12-20T20:09:37.045499Z",
+  "final_commit": "ead26aac7c586149eef5e911aec015cb3a359069",
   "next_phase_prerequisites": [
     "Phase 10 consumes the checkpoint/journal/sync schemas, migration registry, device verification interface, timer offline-catch-up interface, fraud signals, quarantine workflow, SDK journal status, and sync performance baseline documented in the Phase 09 handoff."
   ],
