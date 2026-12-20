@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.lengeas.com/domain/definition-version.schema.json",
+  "title": "LenGeas definition version",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version_id", "game_id", "version", "status", "bundle_digest", "schema_digest", "engine_range", "module_locks", "author", "created_at"],
+  "properties": {
+    "version_id": {"type": "string", "pattern": "^[0-9a-f-]{36}$"},
+    "game_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$"},
+    "version": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["draft", "testing", "staging", "published", "deprecated", "archived", "rejected"]},
+    "bundle_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "schema_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "engine_range": {"type": "string", "minLength": 1, "maxLength": 32},
+    "module_locks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["module_id", "version", "digest"],
+        "properties": {
+          "module_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$"},
+          "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+          "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "parent_version": {"type": ["integer", "null"], "minimum": 1},
+    "author": {"$ref": "#/$defs/actor"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "published_at": {"type": ["string", "null"], "format": "date-time"}
+  },
+  "$defs": {
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actor_id", "actor_kind"],
+      "properties": {
+        "actor_id": {"type": "string", "minLength": 1},
+        "actor_kind": {"enum": ["account", "service_account", "ai_agent"]}
+      }
+    }
+  }
+}

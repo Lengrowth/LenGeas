@@ -1,0 +1,1 @@
+"""Asset scan worker package."""

@@ -225,6 +225,13 @@ def _is_phase07_selector(selector: str | None) -> bool:
     return bool(tokens & {"phase07", "p07", "progression-sdks", "sdk-conformance"})
 
 
+def _is_phase08_selector(selector: str | None) -> bool:
+    if not selector:
+        return False
+    tokens = {token.strip().lower() for token in selector.split(",")}
+    return bool(tokens & {"phase08", "p08", "publishing", "registry-liveops"})
+
+
 def _run_phase_pytest(suite: str, *directories: str) -> int:
     test_files: list[Path] = []
     for directory in directories:
@@ -258,6 +265,11 @@ def run_suite(suite: str, selector: str | None = None) -> int:
         suite_names = ", ".join(SUITES)
         print(f"ERROR unknown suite {suite!r}; expected one of: {suite_names}", file=sys.stderr)
         return 2
+    if _is_phase08_selector(selector):
+        directory = (
+            "publishing" if suite in {"contract", "integration", "e2e", "security"} else "phase08"
+        )
+        return _run_phase_pytest(suite, directory)
     if _is_phase07_selector(selector):
         if suite == "contract":
             return _run_phase_pytest(suite, "phase07", "sdk-conformance")
