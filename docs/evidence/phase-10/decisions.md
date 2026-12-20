@@ -49,5 +49,10 @@
   requires a `token` config attribute; the provider-shaped reference to
   `cloudflare_account_token` carries no value in config or state.
   Literal and `var.`/`local.` assignments still fail the gate (probed:
-  literal fails, variable fails, reference passes).
+  literal fails, variable fails, reference passes). The same
+  value-aware rule was applied to the Phase 02 negative-control
+  secret-like check after the first hosted verify run flagged the
+  provider-required sink wiring; literals, `var.`, and `local.`
+  assignments were probed to still fail both gates.
+
 

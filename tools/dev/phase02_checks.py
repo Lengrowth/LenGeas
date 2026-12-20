@@ -136,8 +136,19 @@ def main() -> int:
                 return fail(
                     f"negative control failed closed: {control_id} ({item.get('name', 'unnamed')})"
                 )
-        if re.search(r"(?im)^\s*(?:password|secret|token|api_key)\s*=", text):
-            return fail("Terraform contains a secret-like assignment")
+        # Secret-named assignments must REFERENCE a managed secret resource;
+        # literal, variable, and local values remain denied. Cloudflare
+        # Pipelines sinks require a token/credentials attribute, and the
+        # sanctioned Phase 02 pattern is reference-by-name only.
+        secret_like = re.finditer(
+            r"(?im)^\s*(?:password|secret|token|api_key)[a-z_]*\s*=\s*([^\n]+)", text
+        )
+        for match in secret_like:
+            value = match.group(1).strip()
+            if value.startswith(("\"", "'", "var.", "local.")):
+                return fail("Terraform contains a secret-like assignment")
+            if not value.startswith(("cloudflare_", "aws_", "data.")):
+                return fail("Terraform contains a secret-like assignment")
         print(f"PASS phase02-policy: {len(results)} inventory controls and secret policy present")
         return 0
     print(

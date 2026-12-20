@@ -287,7 +287,7 @@
     },
     {
       "path": "docs/evidence/phase-10/decisions.md",
-      "sha256": "d14a9c51801d58336f2d6392ba78242790561fde128fea747aebe591a304ad75"
+      "sha256": "7c41a4f778e2b525c454f231bdc660c0e76a2ede397208436672b9f723bf1ae6"
     },
     {
       "path": "docs/evidence/phase-10/handoff.md",
@@ -319,8 +319,8 @@
     "P10-T08",
     "P10-T09"
   ],
-  "end_utc": "2026-12-20T22:24:55.761008Z",
-  "final_commit": "310eaf9540efeb0da20ee149bf9f2459456811ed",
+  "end_utc": "2026-12-20T22:26:33.213119Z",
+  "final_commit": "c65dc83b076c247bdf2048b36ac381ad94940784",
   "next_phase_prerequisites": [
     "Phase 11 consumes the event/task/timer catalogs and APIs, the simulation queue SLA, the R2 Iceberg/R2 SQL analytics contract, the data-quality status API, metrics/alerts, replay commands, and the failure-tested runbooks documented in the Phase 10 handoff."
   ],
