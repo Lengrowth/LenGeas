@@ -218,11 +218,48 @@ def _is_phase06_selector(selector: str | None) -> bool:
     return bool(tokens & {"phase06", "p06", "state-economy-inventory"})
 
 
+def _is_phase07_selector(selector: str | None) -> bool:
+    if not selector:
+        return False
+    tokens = {token.strip().lower() for token in selector.split(",")}
+    return bool(tokens & {"phase07", "p07", "progression-sdks", "sdk-conformance"})
+
+
+def _run_phase_pytest(suite: str, *directories: str) -> int:
+    test_files: list[Path] = []
+    for directory in directories:
+        phase_dir = TESTS / SUITES[suite][0] / directory
+        if not phase_dir.is_dir():
+            print(f"ERROR {suite}: no suite at {phase_dir}", file=sys.stderr)
+            return 2
+        found = sorted(phase_dir.glob("test_*.py"))
+        if not found:
+            print(f"ERROR {suite}: {directory} suite is empty", file=sys.stderr)
+            return 2
+        test_files.extend(found)
+    return subprocess.run(
+        [
+            "uv",
+            "run",
+            "--frozen",
+            "python",
+            "-m",
+            "pytest",
+            "-q",
+            *(str(path.relative_to(ROOT)) for path in test_files),
+        ],
+        cwd=ROOT,
+        check=False,
+    ).returncode
+
+
 def run_suite(suite: str, selector: str | None = None) -> int:
     if suite not in SUITES:
         suite_names = ", ".join(SUITES)
         print(f"ERROR unknown suite {suite!r}; expected one of: {suite_names}", file=sys.stderr)
         return 2
+    if _is_phase07_selector(selector):
+        return _run_phase_pytest(suite, "phase07")
     if _is_phase06_selector(selector):
         phase06_dir = TESTS / SUITES[suite][0] / "phase06"
         if not phase06_dir.is_dir():
