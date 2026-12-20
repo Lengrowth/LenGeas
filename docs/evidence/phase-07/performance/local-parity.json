@@ -2,8 +2,13 @@
   "all_required_passed": true,
   "results": {
     "csharp": {
-      "detail": "toolchain not installed",
-      "status": "unavailable"
+      "expected_requests": 16,
+      "failures": [],
+      "language": "csharp",
+      "mismatches": [],
+      "observed_requests": 16,
+      "scenario_id": "sdk-conformance-v1",
+      "status": "pass"
     },
     "kotlin": {
       "detail": "toolchain not installed",

@@ -8,9 +8,10 @@ and a 1,000-modifier deterministic evaluation. All completed under the
 declared local bounds (5 s per operation class, 2 s projection).
 
 The SDK conformance harness fingerprints every request byte; the local
-parity report `local-parity.json` records Python and TypeScript passing
-the identical 16-request scenario with zero mismatches, and the three
-remaining languages as toolchain-unavailable locally. The hosted workflow
+parity report `local-parity.json` records Python, TypeScript, and C#
+passing the identical 16-request scenario with zero mismatches (C# through
+a temporary portable .NET SDK), and Kotlin and Swift as
+toolchain-unavailable locally. The hosted workflow
 `.github/workflows/phase-07-qualification.yml` runs the domain suites, the
 five-language conformance matrix, packaging, and clean-install checks on
 GitHub-hosted toolchains; its result is recorded in

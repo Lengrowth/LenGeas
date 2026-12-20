@@ -37,7 +37,7 @@ object WebSocketProtocol {
         val record = payload as? JsonObject ?: throw WebSocketProtocolError("frame_invalid")
         val frame = (record["frame"] as? JsonPrimitive)?.takeIf { it.isString }?.content
             ?: throw WebSocketProtocolError("frame_invalid")
-        val body = JsonObject(record.entries.filter { it.key != "frame" }.toMap())
+        val body = JsonObject(record.entries.filter { it.key != "frame" }.associate { it.key to it.value })
         return WebSocketFrame(frame, body)
     }
 }

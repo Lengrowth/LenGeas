@@ -128,9 +128,7 @@ def build_csharp(output: Path) -> dict[str, Any]:
     code, log = run([dotnet, "pack", str(PACKAGES / "sdk-csharp" / "src" / "LenGeas.Sdk")])
     if code != 0:
         return {"language": "csharp", "status": "fail", "detail": log[-2000:]}
-    for package in (PACKAGES / "sdk-csharp" / "src" / "LenGeas.Sdk" / "bin" / "Debug").rglob(
-        "*.nupkg"
-    ):
+    for package in (PACKAGES / "sdk-csharp" / "src" / "LenGeas.Sdk" / "bin").rglob("*.nupkg"):
         shutil.copy2(package, output / package.name)
     packages = sorted(output.glob("lengeas.sdk.*.nupkg"))
     return {"language": "csharp", "status": "pass" if packages else "fail", "detail": log[-2000:]}

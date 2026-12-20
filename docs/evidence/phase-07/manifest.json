@@ -15,7 +15,7 @@
     },
     {
       "path": "tools/dev/evidence.py",
-      "sha256": "5032e4479d985f2cd7c9b7e858ed70275a6eb1070f38a204e0f481ad225f218a"
+      "sha256": "127d12a568b620ceed4b2295c84c88f8db2ffcf71081f3dab4f817356e0006d1"
     },
     {
       "path": "tools/dev/phase_gate.py",
@@ -35,15 +35,15 @@
     },
     {
       "path": "tools/dev/sdk_generate.py",
-      "sha256": "e4b8f0edb5cf0e803ff598d3b701b767495bf6cd9206f57ef09c7da46b7a3935"
+      "sha256": "0ea4da419264000972cb548ce86a3c78822abfc10bd563930e66368d5a4296f4"
     },
     {
       "path": "tools/dev/sdk_conformance.py",
-      "sha256": "5bdfcca6dc080aeb5ebe9cf77a9ff1427cd037c507a5f3424ab7f055de368106"
+      "sha256": "d114562543de0fb0673bdcb9acdfa43cc1fffe3dcea77d3d64330b582b4c0dc7"
     },
     {
       "path": "tools/dev/sdk_release.py",
-      "sha256": "94894e2fa04859e1356a7691023fcfdb72877fc40869d6065ef4c69dda8d8c41"
+      "sha256": "f15336ae5bcad2d271b3f6de9d6a3e59bbe6e6cf3d83556491febdd39bfa6998"
     },
     {
       "path": "apps/api/app/progression_api.py",
@@ -99,15 +99,15 @@
     },
     {
       "path": "packages/sdk-csharp",
-      "sha256": "968d25cdd71d71ce792545aac86e497dbe4826db4da09d80ef4718087d790261"
+      "sha256": "34cd3a1f53802700ca0f95c9f3d3d5402d872f6297089be584317773d73ca06a"
     },
     {
       "path": "packages/sdk-kotlin",
-      "sha256": "b5cc2df98765429958a1db8d82f5c1cd1bf6fef325ba50a954946e7e44376dc2"
+      "sha256": "d149b092022e53b0e8baecf401a1a1ce3c50b3c1ee84d2631643aaae9a157cc7"
     },
     {
       "path": "packages/sdk-swift",
-      "sha256": "a096ed6c38fa5489a680f705e9f0e7768f5a891e184727c31facdb9d77367884"
+      "sha256": "0d9caf8e1f2ce868b2445e1dd6cbeef0ba6f829c66d8912f14811b30f6ca7fa8"
     },
     {
       "path": "tests/unit/phase07",
@@ -143,7 +143,7 @@
     },
     {
       "path": ".github/workflows/phase-07-qualification.yml",
-      "sha256": "f2216f88b9f576bd9a438c05891b90ca4ecd2ddaa6adba3da9e481997a29fc85"
+      "sha256": "9226bd70dbecd4451c06ad0f79079442332ff9fe8eff1d54301d39e49f01595d"
     },
     {
       "path": "docs/phases/07-progression-and-sdks.md",
@@ -199,11 +199,11 @@
     },
     {
       "path": "docs/evidence/phase-07/tasks/P07-T06.md",
-      "sha256": "a1305d51e0b69915353d22ca4bf6a3d07ad063fc42bb322ac5ab7c15c7d09e13"
+      "sha256": "b53ff60c3be287e65d118760f1ef692d20aa8ad584f6dc8fc624c0b5ec4fdf9c"
     },
     {
       "path": "docs/evidence/phase-07/tasks/P07-T07.md",
-      "sha256": "42e581c422e17e6fa9a0487c28388f75befb51ae2e6e41b52ff9a06bc7109dae"
+      "sha256": "9e1433ea9b1762874d534217fb1bfd5bcf9f626f7367a53a86c592562db3fd9c"
     },
     {
       "path": "docs/evidence/phase-07/tasks/P07-T08.md",
@@ -215,11 +215,11 @@
     },
     {
       "path": "docs/evidence/phase-07/performance/README.md",
-      "sha256": "f96a57b3828b6981899b22d4b28bc270be3fbd0e78c922795e9496cadbbe9f30"
+      "sha256": "dbd54aa592b07d42aec6c92858ba88068d1be8868e28ca10ed6437498c058e43"
     },
     {
       "path": "docs/evidence/phase-07/performance/local-parity.json",
-      "sha256": "e01b6ce1f4ab460de7474570b39cd13fee365c7cf4d675aae8c3d2360c551827"
+      "sha256": "c380a24916804d88df34db642f1e06d6208748d74b2ab1ea4adf1aaab4bc3cc8"
     },
     {
       "path": "docs/evidence/phase-07/performance/hosted-qualification.json",
@@ -227,15 +227,15 @@
     },
     {
       "path": "docs/evidence/phase-07/operations/README.md",
-      "sha256": "0fb09c8a8ac3f3a1801cbbdca00b6f5837211110331152b275d823b1c17e7b41"
+      "sha256": "0a47da176b0c0fabe36ca61f0cb1d4809d20b9f9f227d32e3d4a80adc146b3a8"
     },
     {
       "path": "docs/evidence/phase-07/blockers.md",
-      "sha256": "8c49481bd9aa44c7b3c04d8168a986dd6c9b7b4050df9012c34042b686467698"
+      "sha256": "aa23d9d5b4f275aa366c91a6a4d6aeb1a2aca046a256f69c6092bf94a28dd1d5"
     },
     {
       "path": "docs/evidence/phase-07/decisions.md",
-      "sha256": "6a670860014345af82897aec03c7423f0c7c7a4a6cf07abde525b2a4988a53d7"
+      "sha256": "5280de76593774007d9d9aa2198c2b304d8b606b06faebdfdbfd92c02341a79b"
     },
     {
       "path": "docs/evidence/phase-07/handoff.md",
@@ -243,7 +243,7 @@
     },
     {
       "path": "docs/evidence/phase-07/commands.ndjson",
-      "sha256": "7c5cf6eb1f4656db60fcb22df282261c7b4df27b48a8bc5261ac8d80775f7309"
+      "sha256": "da83f509cf83480cfd58731659e95bc95045dd02304779f129526693e822bdb8"
     },
     {
       "path": "docs/evidence/phase-07/test-report.xml",
@@ -266,13 +266,13 @@
     "P07-T07",
     "P07-T08"
   ],
-  "end_utc": "2026-12-20T14:29:46.804300Z",
-  "final_commit": "815bb7b60ae516877a68e7af207010ccaf33f4c0",
+  "end_utc": "2026-12-20T14:38:43.787787Z",
+  "final_commit": "af08bce79c6c01ac3f32fff4532b7dac484d72d1",
   "next_phase_prerequisites": [
     "Phase 08 consumes the progression/quest/achievement projections, the modifier order contract, generated schema and catalog digests, SDK package coordinates, and the compatibility-test commands documented in the Phase 07 handoff."
   ],
   "open_risks": [
-    "C#, Kotlin, and Swift toolchains are not installed on this workstation; their SDKs were compiled and conformance-tested only in the hosted CI matrix.",
+    "Kotlin and Swift toolchains are not installed on this workstation; those SDKs were compiled and conformance-tested only in the hosted CI matrix. The C# SDK was verified locally with a temporary portable .NET SDK.",
     "MongoDB replica-set index and transaction behavior for the progression, quest, and achievement repositories was not exercised locally: Docker and MONGODB_URI are not configured.",
     "Live private-registry publish credentials are not configured; packages were built and clean-install verified, and the registry publish remains an owner-configured deployment step.",
     "Production API composition (trusted principal, published-definition providers, and requirement evaluator) must be wired by the deployment composition before progression routes serve traffic."
@@ -296,6 +296,7 @@
     "task test:performance -- phase07",
     "uv run --frozen python tools/dev/sdk_conformance.py run --language python",
     "uv run --frozen python tools/dev/sdk_conformance.py run --language typescript",
+    "uv run --frozen python tools/dev/sdk_conformance.py run --language csharp (portable .NET SDK 8.0.428)",
     "uv run --frozen python tools/dev/sdk_release.py build and verify-install",
     "task lint",
     "task typecheck",
@@ -305,7 +306,7 @@
     "GitHub Actions hosted SDK qualification pending dispatch"
   ],
   "toolchain": {
-    "dotnet": "unavailable on workstation (no SDK installed)",
+    "dotnet": "8.0.428 via temporary portable SDK (not installed system-wide)",
     "gradle": "unavailable on workstation",
     "hosted_qualification": "pending",
     "mypy": "1.18.2",

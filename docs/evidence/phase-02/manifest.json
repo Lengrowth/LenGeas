@@ -15,7 +15,7 @@
     },
     {
       "path": "docs/runbooks",
-      "sha256": "b65309f6f4cb9b63c64bde2b21be462004bb2eb2f2a743465daf0732ae293b55"
+      "sha256": "73f4acc73f822198a5bf01f163d04de9f7c2a0b1d122370b1f53c16e3a651e27"
     },
     {
       "path": "docs/evidence/phase-02/tasks",
@@ -51,8 +51,8 @@
     "P02-T08",
     "P02-T09"
   ],
-  "end_utc": "2026-10-12T11:58:35.813228Z",
-  "final_commit": "3bdac2a8e6c7b6d76391c73a3fe941121f7bc615",
+  "end_utc": "2026-12-20T14:33:01.902051Z",
+  "final_commit": "af08bce79c6c01ac3f32fff4532b7dac484d72d1",
   "next_phase_prerequisites": [],
   "open_risks": [
     "Development runs on one t3.medium in one availability zone with no production availability or DR guarantee.",

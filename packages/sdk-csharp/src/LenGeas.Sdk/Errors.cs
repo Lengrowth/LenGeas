@@ -37,7 +37,12 @@ public static class ErrorParser
         var requestId = envelope.TryGetProperty("request_id", out var requestNode) && requestNode.ValueKind == JsonValueKind.String
             ? requestNode.GetString() ?? ""
             : "";
-        var known = Catalog.ErrorCodes.TryGetValue(code, out var entry);
-        return new ApiError(code, message, known ? entry.HttpStatus : fallbackStatus, known && entry.Retryable, requestId);
+        var known = Catalog.ErrorCodes.TryGetValue(code, out var found) ? found : null;
+        return new ApiError(
+            code,
+            message,
+            known?.HttpStatus ?? fallbackStatus,
+            known?.Retryable ?? false,
+            requestId);
     }
 }

@@ -165,9 +165,11 @@ def _run_subprocess(command: list[str], env: dict[str, str] | None = None) -> di
         return {"status": "unavailable", "detail": f"toolchain not found: {command[0]}"}
     lines = [line for line in completed.stdout.strip().splitlines() if line.strip().startswith("{")]
     if completed.returncode != 0 or not lines:
+        combined = (completed.stderr.strip()[-6000:], completed.stdout.strip()[-6000:])
+        detail = "\n".join(part for part in combined if part)
         return {
             "status": "fail" if completed.returncode != 0 else "unavailable",
-            "detail": completed.stderr.strip()[-4000:] or completed.stdout.strip()[-4000:],
+            "detail": detail,
         }
     payload: dict[str, Any] = json.loads(lines[-1])
     return payload

@@ -51,7 +51,7 @@ public enum WebSocketProtocol {
     }
 }
 
-func canonicalJson(_ value: Any) -> String {
+public func canonicalJson(_ value: Any) -> String {
     guard let data = try? JSONSerialization.data(
         withJSONObject: value, options: [.sortedKeys]
     ) else {

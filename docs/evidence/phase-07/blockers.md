@@ -11,11 +11,12 @@ acceptance remains outstanding there as well.
 
 ## Unavailable qualification and infrastructure
 
-- **C#, Kotlin, and Swift toolchains:** no .NET SDK, Gradle, or Swift
-  compiler is installed on this workstation. Those three SDKs were compiled
-  and conformance-tested only by the hosted matrix in
+- **Kotlin and Swift toolchains:** no Gradle or Swift compiler is installed
+  on this workstation. Those two SDKs are compiled and conformance-tested
+  by the hosted matrix in
   `.github/workflows/phase-07-qualification.yml`; local parity covers
-  Python and TypeScript byte-for-byte.
+  Python, TypeScript, and C# byte-for-byte (the last through a temporary
+  portable .NET SDK 8.0.428 that is not installed system-wide).
 - **Mongo transaction integration:** Docker and `mongosh` are not installed
   and `MONGODB_URI` is absent, so `MongoProgressionRepository` index and
   transaction behavior was not exercised locally. Quest and achievement

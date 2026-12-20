@@ -15,11 +15,13 @@ public struct EventEnvelope {
     public var knownType: Bool { LenGeasCatalog.eventTypes.contains(type) }
 }
 
+public struct EventEnvelopeError: Error {}
+
 public enum Events {
     public static func parse(_ body: [String: Any]) throws -> EventEnvelope {
         guard let eventId = body["event_id"] as? String, !eventId.isEmpty,
               let type = body["type"] as? String, !type.isEmpty else {
-                throw CocoaError(.userActivityInvalid)
+                throw EventEnvelopeError()
         }
         func text(_ name: String) -> String { body[name] as? String ?? "" }
         return EventEnvelope(

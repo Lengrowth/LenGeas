@@ -192,7 +192,7 @@ public sealed class LenGeasClient
         var major = serverVersion.Contains('.') && int.TryParse(serverVersion.Split('.')[0], out var parsed)
             ? parsed
             : -1;
-        if (status != 200 || major != Catalog.Compatibility.Major)
+        if (status != 200 || major != Catalog.Supported.Major)
         {
             throw new ApiError("version_not_supported", "Server major version is not supported.", status, false);
         }
@@ -280,7 +280,8 @@ public sealed class LenGeasClient
                 && response.Body.ValueKind == JsonValueKind.Object
                 && response.Body.TryGetProperty("status", out var statusNode)
                 && statusNode.ValueKind == JsonValueKind.String
-                && terminal.Contains(statusNode.GetString()))
+                && statusNode.GetString() is string statusText
+                && terminal.Contains(statusText))
             {
                 return response.Body;
             }

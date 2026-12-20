@@ -1,7 +1,7 @@
 import Foundation
 import LenGeasSdk
 
-struct ScriptedTokenProvider: TokenProvider {
+final class ScriptedTokenProvider: TokenProvider {
     private let primary: String
     private let refreshed: String
     private let switchAfter: Int

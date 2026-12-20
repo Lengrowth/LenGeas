@@ -91,8 +91,8 @@ public static class Program
                     case "execute_conflict_action":
                     case "execute_retryable_action":
                         var actionId = step.GetProperty("action_id").GetString() ?? "";
-                        var payloadJson = step.TryGetProperty("payload", out var payload)
-                            ? Canonicalize(payload)
+                        var payloadJson = step.TryGetProperty("payload", out var stepPayload)
+                            ? Canonicalize(stepPayload)
                             : "{}";
                         if (step.TryGetProperty("expected_error_code", out var errorCode))
                         {
@@ -107,10 +107,11 @@ public static class Program
                         {
                             var receipt = await client.ExecuteActionAsync(
                                 gameId, playerId, actionId, payloadJson, key, profileId);
-                            var expected = step.TryGetProperty("expected_receipt_status", out var status)
-                                ? status.GetString()
+                            var expectedReceipt = step.TryGetProperty(
+                                "expected_receipt_status", out var receiptStatus)
+                                ? receiptStatus.GetString()
                                 : "committed";
-                            if (receipt.GetProperty("status").GetString() != expected)
+                            if (receipt.GetProperty("status").GetString() != expectedReceipt)
                             {
                                 failures.Add($"step {stepNumber}: receipt status mismatch");
                             }

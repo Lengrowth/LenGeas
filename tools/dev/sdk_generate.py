@@ -418,10 +418,11 @@ def _kotlin(catalog: dict[str, Any]) -> str:
     lines.append("    )")
     lines.append("")
     statuses_retry = ", ".join(str(item) for item in retry["retry_on_statuses"])
+    respect = "true" if retry["respect_retry_after"] else "false"
     lines.append(
         f"    val RETRY_POLICY = RetryPolicy({retry['max_attempts']},"
         f" {retry['initial_delay_ms']}, {retry['max_delay_ms']}, {retry['backoff_multiplier']},"
-        f" listOf({statuses_retry}), {(str(retry['respect_retry_after']))})"
+        f" listOf({statuses_retry}), {respect})"
     )
     compatibility = catalog["compatibility"]
     lines.append("")

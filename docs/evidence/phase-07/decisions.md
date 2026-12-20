@@ -37,7 +37,9 @@
 - The Python SDK lives under `packages/sdk-python/lengeas_sdk` (the parent
   directory name cannot be a Python package identifier), so strict mypy runs
   against a temporary mirror inside `task typecheck`.
-- Local evidence uses deterministic in-memory adapters and the two local
-  SDK toolchains; the hosted matrix is the authoritative evidence for the
-  other three languages, and external tooling is disclosed in blockers
-  rather than represented as completed.
+- Local evidence uses deterministic in-memory adapters and the local SDK
+  toolchains; the C# SDK was compiled and verified with a temporary
+  portable .NET SDK kept outside the repository and not installed
+  system-wide. The hosted matrix is the authoritative evidence for Kotlin
+  and Swift, and external tooling is disclosed in blockers rather than
+  represented as completed.

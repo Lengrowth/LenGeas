@@ -52,7 +52,7 @@ class OfflineJournal {
 
     fun list(): List<JournalEntry> = entries.values.toList()
 
-    fun serialize(): String = JsonArray(list.map { entry ->
+    fun serialize(): String = JsonArray(list().map { entry ->
         JsonObject(
             linkedMapOf(
                 "journalId" to JsonPrimitive(entry.journalId),

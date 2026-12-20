@@ -1,0 +1,12 @@
+C:\Users\smikl\Desktop\Work\LenGeas\packages\sdk-csharp\src\LenGeas.Sdk\obj\Debug\net8.0\LenGeas.Sdk.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\smikl\Desktop\Work\LenGeas\packages\sdk-csharp\src\LenGeas.Sdk\obj\Debug\net8.0\LenGeas.Sdk.AssemblyInfoInputs.cache
+C:\Users\smikl\Desktop\Work\LenGeas\packages\sdk-csharp\src\LenGeas.Sdk\obj\Debug\net8.0\LenGeas.Sdk.AssemblyInfo.cs
+C:\Users\smikl\Desktop\Work\LenGeas\packages\sdk-csharp\src\LenGeas.Sdk\obj\Debug\net8.0\LenGeas.Sdk.csproj.CoreCompileInputs.cache
+C:\Users\smikl\Desktop\Work\LenGeas\packages\sdk-csharp\src\LenGeas.Sdk\obj\Debug\net8.0\LenGeas.Sdk.sourcelink.json
+C:\Users\smikl\Desktop\Work\LenGeas\packages\sdk-csharp\src\LenGeas.Sdk\bin\Debug\net8.0\LenGeas.Sdk.deps.json
+C:\Users\smikl\Desktop\Work\LenGeas\packages\sdk-csharp\src\LenGeas.Sdk\bin\Debug\net8.0\LenGeas.Sdk.dll
+C:\Users\smikl\Desktop\Work\LenGeas\packages\sdk-csharp\src\LenGeas.Sdk\bin\Debug\net8.0\LenGeas.Sdk.pdb
+C:\Users\smikl\Desktop\Work\LenGeas\packages\sdk-csharp\src\LenGeas.Sdk\obj\Debug\net8.0\LenGeas.Sdk.dll
+C:\Users\smikl\Desktop\Work\LenGeas\packages\sdk-csharp\src\LenGeas.Sdk\obj\Debug\net8.0\refint\LenGeas.Sdk.dll
+C:\Users\smikl\Desktop\Work\LenGeas\packages\sdk-csharp\src\LenGeas.Sdk\obj\Debug\net8.0\LenGeas.Sdk.pdb
+C:\Users\smikl\Desktop\Work\LenGeas\packages\sdk-csharp\src\LenGeas.Sdk\obj\Debug\net8.0\ref\LenGeas.Sdk.dll

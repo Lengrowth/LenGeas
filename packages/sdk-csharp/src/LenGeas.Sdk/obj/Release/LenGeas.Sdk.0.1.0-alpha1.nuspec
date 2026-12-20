@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>LenGeas.Sdk</id>
+    <version>0.1.0-alpha1</version>
+    <authors>LenGeas</authors>
+    <readme>README.md</readme>
+    <description>LenGeas C# client SDK for platform REST contracts</description>
+    <repository type="git" commit="af08bce79c6c01ac3f32fff4532b7dac484d72d1" />
+    <dependencies>
+      <group targetFramework="net8.0" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="C:\Users\smikl\Desktop\Work\LenGeas\packages\sdk-csharp\src\LenGeas.Sdk\bin\Release\net8.0\LenGeas.Sdk.dll" target="lib\net8.0\LenGeas.Sdk.dll" />
+    <file src="C:\Users\smikl\Desktop\Work\LenGeas\packages\sdk-csharp\README.md" target="\README.md" />
+  </files>
+</package>

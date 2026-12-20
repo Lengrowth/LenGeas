@@ -72,7 +72,7 @@ object Catalog {
         val respectRetryAfter: Boolean,
     )
 
-    val RETRY_POLICY = RetryPolicy(5, 250, 8000, 2, listOf(429, 503, 504), True)
+    val RETRY_POLICY = RetryPolicy(5, 250, 8000, 2, listOf(429, 503, 504), true)
 
     data class Compatibility(
         val major: Int,

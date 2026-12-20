@@ -10,7 +10,8 @@ before traffic is enabled. Operational response steps for stuck quests,
 pinned-digest conflicts, hidden achievements, cross-game grants, and
 modifier disputes are in `docs/runbooks/progression-support.md`.
 
-The local workstation has no Docker, `MONGODB_URI`, .NET SDK, Gradle, or
-Swift toolchain. Consequently the Mongo index/transaction drill and the
-C#/Kotlin/Swift builds could not run locally; the hosted matrix is the
-operative evidence for those lanes and remains recorded separately.
+The local workstation has no Docker, `MONGODB_URI`, Gradle, or Swift
+toolchain. Consequently the Mongo index/transaction drill and the
+Kotlin/Swift builds could not run locally; the C# SDK was verified with a
+temporary portable .NET SDK and the hosted matrix is the operative
+evidence for the Kotlin and Swift lanes.

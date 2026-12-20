@@ -218,7 +218,7 @@ class LenGeasClient(
             if (response.status == 200 && status?.content in terminal) {
                 return response.body as JsonObject
             }
-            delayer(1)
+            delayer(1L)
         }
         throw ApiError("operation_polling_timeout", "The operation did not finish.", 504, false)
     }

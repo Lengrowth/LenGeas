@@ -850,7 +850,7 @@ def build_phase07_manifest(existing: dict[str, object] | None) -> dict[str, obje
             "node": "22.16.0",
             "pnpm": "11.20.0",
             "typescript": "5.9.2",
-            "dotnet": "unavailable on workstation (no SDK installed)",
+            "dotnet": "8.0.428 via temporary portable SDK (not installed system-wide)",
             "gradle": "unavailable on workstation",
             "swift": "unavailable on workstation",
             "hosted_qualification": (
@@ -873,6 +873,10 @@ def build_phase07_manifest(existing: dict[str, object] | None) -> dict[str, obje
             "task test:performance -- phase07",
             "uv run --frozen python tools/dev/sdk_conformance.py run --language python",
             "uv run --frozen python tools/dev/sdk_conformance.py run --language typescript",
+            (
+                "uv run --frozen python tools/dev/sdk_conformance.py run --language csharp "
+                "(portable .NET SDK 8.0.428)"
+            ),
             "uv run --frozen python tools/dev/sdk_release.py build and verify-install",
             "task lint",
             "task typecheck",
@@ -888,8 +892,9 @@ def build_phase07_manifest(existing: dict[str, object] | None) -> dict[str, obje
         ],
         "open_risks": [
             (
-                "C#, Kotlin, and Swift toolchains are not installed on this workstation; "
-                "their SDKs were compiled and conformance-tested only in the hosted CI matrix."
+                "Kotlin and Swift toolchains are not installed on this workstation; those "
+                "SDKs were compiled and conformance-tested only in the hosted CI matrix. "
+                "The C# SDK was verified locally with a temporary portable .NET SDK."
             ),
             (
                 "MongoDB replica-set index and transaction behavior for the progression, "
