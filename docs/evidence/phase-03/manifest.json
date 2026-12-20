@@ -11,7 +11,7 @@
     },
     {
       "path": "uv.lock",
-      "sha256": "765a58674cf4ea1eceb17359d10866c45f39c6b77e6980696901f473173fe66d"
+      "sha256": "26882e8fbdce1ef7a1e2ace9eb4f34aee117b241b87cba7da8ef8ea89982039b"
     },
     {
       "path": "packages/domain/identity",
@@ -166,8 +166,8 @@
     "P03-T07",
     "P03-T08"
   ],
-  "end_utc": "2026-12-20T14:43:45.609123Z",
-  "final_commit": "92c0c5153ba4ec7cbf01950697fe1aa9e7517e67",
+  "end_utc": "2026-12-20T14:59:45.082754Z",
+  "final_commit": "1007af0a7476e13ab62893ef12d5d1806122851b",
   "next_phase_prerequisites": [],
   "open_risks": [
     "Docker is unavailable on the Windows workstation; MongoDB Compose execution is delegated to hosted CI.",
