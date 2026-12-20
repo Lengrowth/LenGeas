@@ -15,7 +15,7 @@
     },
     {
       "path": "tools/dev/test_harness.py",
-      "sha256": "f32d7b3d0f2c8d3bdadd5464543acd6ebbb186d48e9a8f1bdbd47a91804da0ba"
+      "sha256": "bc821b9d63c619149339287155716fa6e8479280690669f450eb4677ced9933e"
     },
     {
       "path": "tools/dev/evidence.py",
@@ -191,15 +191,15 @@
     },
     {
       "path": "docs/23-traceability-matrix.md",
-      "sha256": "080a51164f0a444067d0b1ccc92ccd7422fadb2ddc06420793bb3f29757ab5ef"
+      "sha256": "18b5381986f227f5d280b707e851cf2eddaa043d9c8e56edf07183b064fdb29d"
     },
     {
       "path": "docs/governance/requirement-register.yaml",
-      "sha256": "86259499f88e7cc7cc4c626fba936c74673ea24e6f5a38aa283699f1c0474006"
+      "sha256": "f63a5025cdcce898dd12b96592bf492bcd2ebbc573436b980dc7e8c3be1cbb5c"
     },
     {
       "path": "docs/governance/requirements.yaml",
-      "sha256": "37ae1678b813d7fd4c74d5780c3955bba44b6d002a60a2411f1875d8d35d1776"
+      "sha256": "dde2aa7b1e42f79a55c32a606fcf6c96dc6e01616840053c474140fcca04166e"
     },
     {
       "path": "docs/reference/events-jobs-timers-analytics-v1.md",
@@ -319,8 +319,8 @@
     "P10-T08",
     "P10-T09"
   ],
-  "end_utc": "2026-12-20T22:33:10.233926Z",
-  "final_commit": "478859004f90244c796b626580079ebd08768ffb",
+  "end_utc": "2026-12-20T22:43:50.115969Z",
+  "final_commit": "bc863dfb5e45672586e6c5f31d3880df9389d60d",
   "next_phase_prerequisites": [
     "Phase 11 consumes the event/task/timer catalogs and APIs, the simulation queue SLA, the R2 Iceberg/R2 SQL analytics contract, the data-quality status API, metrics/alerts, replay commands, and the failure-tested runbooks documented in the Phase 10 handoff."
   ],

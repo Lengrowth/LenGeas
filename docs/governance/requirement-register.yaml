@@ -84,9 +84,9 @@ requirements:
     title: Simulation and balance
     owner_role: simulation_owner
     source_anchors: [docs/00-product-charter.md#v1-completion-boundary, docs/12-simulation-balance-experiments-analytics.md#headless-simulation]
-    phase_tasks: [P00-T01, P00-T06]
+    phase_tasks: [P00-T01, P00-T06, P11-T01]
     verification_method: deterministic simulation report
-    evidence_path: docs/evidence/phase-00/tasks/P00-T06.md
+    evidence_path: docs/evidence/phase-11/manifest.json
   - id: RQ-012
     title: Experiments and analytics
     owner_role: analytics_owner

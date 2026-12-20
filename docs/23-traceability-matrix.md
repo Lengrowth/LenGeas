@@ -14,7 +14,7 @@ This matrix maps product requirements to authoritative design documents, deliver
 | RQ-008 Saves, migrations, offline sync | 11 | 09 | Phase 09 checkpoint, migration matrix, deterministic two-device replay, and quarantine evidence |
 | RQ-009 Immutable versioning/publishing | 10 | 08 | Phase 08 registry immutability, promotion pipeline, canary rollback, and migration evidence |
 | RQ-010 Events/jobs/timers | 09 | 05, 10 | Phase 10 event/task/timer catalogs, outbox outage replay, timer firing keys, broker failover, and task-idempotency evidence |
-| RQ-011 Simulation and balance | 12 | 10 | Deterministic simulation report |
+| RQ-011 Simulation and balance | 12 | 10, 11 | Phase 11 pinned content-addressed simulation specifications and seed reproducibility; deterministic run reports follow |
 | RQ-012 Experiments and analytics | 12 | 10, 11 | Phase 10 catalog/partition, governed-query, privacy-suppression, and injected-failure data-quality evidence; experiment decision reports follow in Phase 11 |
 | RQ-013 LiveOps/monetization/entitlements | 10, 17 | 08, 11 | Phase 08 LiveOps schedules, remote-config allowlists, and kill-switch evidence |
 | RQ-014 Game Studio | 13 | 12 | Author-to-publish E2E report |
