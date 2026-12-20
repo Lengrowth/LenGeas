@@ -11,6 +11,10 @@ node_modules/
 .turbo/
 dist/
 build/
+bin/
+obj/
+packages/sdk-kotlin/build/
+packages/sdk-swift/.build/
 .next/
 .wrangler/
 .terraform/
