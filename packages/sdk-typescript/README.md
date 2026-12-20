@@ -1,9 +1,19 @@
-# TypeScript SDK shell
+# LenGeas TypeScript SDK
 
-Generated contract-facing SDK boundary.
+`@lengeas/sdk-typescript` is the TypeScript client SDK for the Phase 07
+platform REST contracts. It provides the typed REST client, Supabase
+token-provider interface, idempotency helpers, retry classifier, opaque
+cursors, operation polling, offline journal primitives, typed event
+envelopes, WebSocket protocol base, telemetry hooks, and version negotiation.
+It never embeds game definitions or authoritative rules.
 
-# TypeScript SDK
+`src/catalog.ts` is generated from `packages/schemas/sdk/v1/sdk-catalog.json`
+by `task generate`; do not edit it by hand. `src/definition-v0_1.ts` contains
+the generated v0.1 definition shapes and schema validators.
 
-`src/definition-v0_1.ts` contains generated v0.1 definition shapes and schema validators backed by the canonical Draft 2020-12 bundle schema. Use `validateDefinitionSchema(name, value)` for a named generated definition or `validateDefinitionBundle(value)` for the complete bundle. Regenerate with `task generate`.
-
-Validators return `{ valid, value, errors }` for valid definitions and `{ valid, errors }` for invalid definitions. Schema failures use JSON Pointers and the stable `schema_validation` code. They validate structural schema only. Use the Python CLI for YAML parsing, package-size limits, references, graph checks, semantic constraints, and safety policy.
+Sources use explicit `.ts` import extensions so the conformance runners can
+execute them directly with `node --experimental-strip-types`. Release builds
+rewrite the extensions and emit JavaScript with declarations through
+`tools/dev/sdk_release.py`; the conformance harness in
+`tests/contract/sdk-conformance/` runs the same neutral scenario through all
+five SDKs.

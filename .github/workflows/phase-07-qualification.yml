@@ -1,0 +1,156 @@
+name: phase-07-sdk-qualification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  progression-domain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: astral-sh/setup-uv@v6.7.0
+        with:
+          version: 0.11.29
+      - run: uv sync --frozen --python 3.13.5
+      - name: Run the Phase 07 progression domain suites
+        run: |
+          uv run --frozen python -m pytest -q \
+            tests/unit/phase07 \
+            tests/property/phase07 \
+            tests/contract/phase07 \
+            tests/integration/phase07 \
+            tests/e2e/phase07 \
+            tests/security/phase07 \
+            tests/performance/phase07
+      - name: Lint and type-check the phase tree
+        run: |
+          uv run --frozen ruff check apps packages tools tests
+          uv run --frozen python tools/dev/typecheck.py
+
+  sdk-conformance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, typescript, csharp, kotlin]
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: astral-sh/setup-uv@v6.7.0
+        with:
+          version: 0.11.29
+      - run: uv sync --frozen --python 3.13.5
+      - uses: actions/setup-node@v4.4.0
+        if: matrix.language == 'typescript'
+        with:
+          node-version: 22.16.0
+      - uses: actions/setup-java@v4.7.1
+        if: matrix.language == 'kotlin'
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4.4.2
+        if: matrix.language == 'kotlin'
+        with:
+          gradle-version: '8.14'
+      - name: Generate SDK catalogs
+        run: uv run --frozen python tools/dev/sdk_generate.py
+      - name: Run the SDK conformance scenario
+        run: |
+          uv run --frozen python tools/dev/sdk_conformance.py run \
+            --language ${{ matrix.language }} \
+            --output "$RUNNER_TEMP/parity-${{ matrix.language }}.json"
+          cat "$RUNNER_TEMP/parity-${{ matrix.language }}.json"
+      - uses: actions/upload-artifact@v4.6.2
+        with:
+          name: phase-07-parity-${{ matrix.language }}
+          path: ${{ runner.temp }}/parity-${{ matrix.language }}.json
+          if-no-files-found: error
+
+  sdk-conformance-swift:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    container: swift:6.1-jammy
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: astral-sh/setup-uv@v6.7.0
+        with:
+          version: 0.11.29
+      - run: uv sync --frozen --python 3.13.5
+      - name: Run the Swift SDK conformance scenario
+        run: |
+          uv run --frozen python tools/dev/sdk_conformance.py run \
+            --language swift \
+            --output "$RUNNER_TEMP/parity-swift.json"
+          cat "$RUNNER_TEMP/parity-swift.json"
+      - uses: actions/upload-artifact@v4.6.2
+        with:
+          name: phase-07-parity-swift
+          path: ${{ runner.temp }}/parity-swift.json
+          if-no-files-found: error
+
+  sdk-packages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    needs: [sdk-conformance]
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: astral-sh/setup-uv@v6.7.0
+        with:
+          version: 0.11.29
+      - run: uv sync --frozen --python 3.13.5
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version: 22.16.0
+      - uses: pnpm/action-setup@v4.1.0
+        with:
+          version: 11.20.0
+      - name: Build immutable prerelease packages
+        run: |
+          uv run --frozen python tools/dev/sdk_release.py build --output "$RUNNER_TEMP/packages"
+      - name: Install each package into a clean sample project
+        run: |
+          uv run --frozen python tools/dev/sdk_release.py verify-install \
+            --packages "$RUNNER_TEMP/packages" --output "$RUNNER_TEMP/install-report.json"
+          cat "$RUNNER_TEMP/install-report.json"
+      - uses: actions/upload-artifact@v4.6.2
+        with:
+          name: phase-07-package-build
+          path: |
+            ${{ runner.temp }}/packages
+            ${{ runner.temp }}/install-report.json
+          if-no-files-found: error
+
+  aggregate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    needs: [progression-domain, sdk-conformance, sdk-conformance-swift, sdk-packages]
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/download-artifact@v4.3.0
+        with:
+          pattern: phase-07-parity-*
+          path: parity
+          merge-multiple: true
+      - uses: actions/download-artifact@v4.3.0
+        with:
+          pattern: phase-07-package-build
+          path: packages
+          merge-multiple: true
+      - uses: astral-sh/setup-uv@v6.7.0
+        with:
+          version: 0.11.29
+      - run: uv sync --frozen --python 3.13.5
+      - name: Verify the five-SDK parity report
+        run: |
+          uv run --frozen python tools/dev/sdk_conformance.py aggregate \
+            --reports parity --expected-languages python,typescript,csharp,kotlin,swift
+      - uses: actions/upload-artifact@v4.6.2
+        with:
+          name: phase-07-qualification-summary
+          path: parity
+          if-no-files-found: error

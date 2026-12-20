@@ -110,8 +110,8 @@ def run_runner(language: str, base_url: str) -> dict[str, Any]:
                 "--no-daemon",
                 "-q",
                 "conformanceRun",
-                f"--args={base_url}",
-            ]
+            ],
+            env={"CONFORMANCE_BASE_URL": base_url},
         )
     if language == "swift":
         return _run_subprocess(
@@ -147,10 +147,19 @@ def _run_python(base_url: str) -> dict[str, Any]:
     return payload
 
 
-def _run_subprocess(command: list[str]) -> dict[str, Any]:
+def _run_subprocess(command: list[str], env: dict[str, str] | None = None) -> dict[str, Any]:
+    import os
+
+    environment = {**os.environ, **(env or {})}
     try:
         completed = subprocess.run(
-            command, cwd=ROOT, check=False, capture_output=True, text=True, timeout=900
+            command,
+            cwd=ROOT,
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=900,
+            env=environment,
         )
     except FileNotFoundError:
         return {"status": "unavailable", "detail": f"toolchain not found: {command[0]}"}
@@ -206,6 +215,23 @@ def run_languages(languages: list[str], *, required: list[str]) -> dict[str, Any
     return report
 
 
+def aggregate(reports_dir: Path, expected_languages: list[str]) -> dict[str, Any]:
+    """Verify one parity report per expected language and each status is pass."""
+    reports: dict[str, Any] = {}
+    for path in sorted(reports_dir.glob("parity-*.json")):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        for language, result in payload.get("results", {}).items():
+            reports[language] = result.get("status")
+    missing = [language for language in expected_languages if language not in reports]
+    failed = [language for language in expected_languages if reports.get(language) != "pass"]
+    return {
+        "languages": reports,
+        "missing": missing,
+        "failed": failed,
+        "all_passed": not missing and not failed,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -218,10 +244,20 @@ def main() -> int:
         required=True,
     )
     run_parser.add_argument("--output", type=Path, default=None)
+    aggregate_parser = subparsers.add_parser("aggregate")
+    aggregate_parser.add_argument("--reports", type=Path, required=True)
+    aggregate_parser.add_argument(
+        "--expected-languages", default="python,typescript,csharp,kotlin,swift"
+    )
     args = parser.parse_args()
     if args.command == "serve":
         serve(args.port)
         return 0
+    if args.command == "aggregate":
+        expected = [item.strip() for item in args.expected_languages.split(",") if item.strip()]
+        report = aggregate(args.reports, expected)
+        print(json.dumps(report, indent=2, sort_keys=True))
+        return 0 if report["all_passed"] else 1
     languages = (
         ["python", "typescript", "csharp", "kotlin", "swift"]
         if args.language == "all"

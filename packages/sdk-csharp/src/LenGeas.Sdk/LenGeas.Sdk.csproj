@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>LenGeas.Sdk</AssemblyName>
+    <RootNamespace>LenGeas.Sdk</RootNamespace>
+    <PackageId>LenGeas.Sdk</PackageId>
+    <Version>0.1.0-alpha1</Version>
+    <Authors>LenGeas</Authors>
+    <Description>LenGeas C# client SDK for platform REST contracts</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>
