@@ -1,6 +1,18 @@
 {
-  "run_result": "pending",
-  "run_url": "",
-  "workflow_head_sha": "",
-  "observed": "The hosted phase-10 qualification has not been dispatched yet; this placeholder is replaced with the recorded run before the manifest is finalized."
+  "run_result": "success",
+  "run_url": "https://github.com/Lengrowth/LenGeas/actions/runs/50687669885",
+  "workflow_head_sha": "310eaf9540efeb0da20ee149bf9f2459456811ed",
+  "jobs": [
+    {
+      "name": "events-domain",
+      "conclusion": "success",
+      "coverage": "Phase 10 unit, property, contract, integration, e2e, security, and performance suites plus the catalog validations and lint/typecheck"
+    },
+    {
+      "name": "full-regression",
+      "conclusion": "success",
+      "coverage": "task verify with the Compose dependency stack, Phase 10 Terraform module validation (msk, r2), and the Phase 10 evidence + phase gate"
+    }
+  ],
+  "observed": "Both jobs passed on commit 310eaf9. The initial dispatch 50687003606 had already proven the events-domain suites and the full task verify battery green and failed only on the commands.ndjson raw-byte digest (mixed CRLF/LF), which was normalized and the manifest regenerated before this re-dispatch; see commands.ndjson."
 }

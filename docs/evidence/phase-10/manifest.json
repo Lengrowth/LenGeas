@@ -275,7 +275,7 @@
     },
     {
       "path": "docs/evidence/phase-10/performance/hosted-qualification.json",
-      "sha256": "055948a056c4cd6ca6be28930f3a174c34ac4eaf2d6222876259e75962dd3c60"
+      "sha256": "4328be42b6280bde15015710d91280506912fb5a5e21881087c1a5cf62fa5ae9"
     },
     {
       "path": "docs/evidence/phase-10/operations/README.md",
@@ -295,7 +295,7 @@
     },
     {
       "path": "docs/evidence/phase-10/commands.ndjson",
-      "sha256": "476243d410de02c938d15309289f9eb4e393d7ef7cc635d0ff013bd9b432e98a"
+      "sha256": "e9bb9575f041a6b654c103c4a36f394cecd031bd11691c92e6fa9f1d4f620e6b"
     },
     {
       "path": "docs/evidence/phase-10/test-report.xml",
@@ -319,8 +319,8 @@
     "P10-T08",
     "P10-T09"
   ],
-  "end_utc": "2026-12-20T22:18:34.916186Z",
-  "final_commit": "93fe5e476e7bb164e4dcc3a7111b7829eb39054b",
+  "end_utc": "2026-12-20T22:24:55.761008Z",
+  "final_commit": "310eaf9540efeb0da20ee149bf9f2459456811ed",
   "next_phase_prerequisites": [
     "Phase 11 consumes the event/task/timer catalogs and APIs, the simulation queue SLA, the R2 Iceberg/R2 SQL analytics contract, the data-quality status API, metrics/alerts, replay commands, and the failure-tested runbooks documented in the Phase 10 handoff."
   ],
@@ -353,11 +353,11 @@
     "task typecheck",
     "task phase:gate PHASE=10",
     "task evidence PHASE=10",
-    "GitHub Actions hosted qualification pending dispatch"
+    "GitHub Actions hosted qualification https://github.com/Lengrowth/LenGeas/actions/runs/50687669885: success on 310eaf9540efeb0da20ee149bf9f2459456811ed"
   ],
   "toolchain": {
     "celery": "5.6.0",
-    "hosted_qualification": "pending",
+    "hosted_qualification": "success; https://github.com/Lengrowth/LenGeas/actions/runs/50687669885",
     "mongodb": "unavailable on workstation",
     "mypy": "1.18.2",
     "pyarrow": "26.0.1",
