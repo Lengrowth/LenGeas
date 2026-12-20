@@ -13,5 +13,7 @@
 {"command":"task evidence PHASE=06 --regenerate","result":"PASS","observed":"Phase 06 manifest digests refreshed after Phase 08 tooling changes"}
 {"command":"task evidence PHASE=07 --regenerate","result":"PASS","observed":"Phase 07 manifest digests refreshed after Phase 08 tooling changes"}
 {"command":"Check local integration configuration (Docker, Mongo, broker, ClamAV, object storage)","result":"UNAVAILABLE","observed":"docker, mongosh, and clamd absent; MONGODB_URI, CELERY_BROKER_URL, and R2 credentials absent from process environment and .env"}
+{"command":"gh workflow run phase-08-qualification.yml --ref main","result":"PASS","observed":"Dispatched GitHub Actions run 50648114175 on commit 7776ffed4b4bf371bbb12ac320b0f84fe6f09f00"}
+{"command":"gh run watch 50648114175 --exit-status","result":"PASS","observed":"Both jobs succeeded: publishing-domain (Phase 08 suites plus lint/typecheck) and full-regression (the complete task verify battery with the dependency stack, all CI policy checks, and the Phase 08 evidence and gate); https://github.com/Lengrowth/LenGeas/actions/runs/50648114175"}
 {"command":"task phase:gate PHASE=08","result":"PASS","observed":"Phase 08 is in_review with no blockers"}
 {"command":"task evidence PHASE=08","result":"PASS","observed":"Read-only Phase 08 manifest verified"}

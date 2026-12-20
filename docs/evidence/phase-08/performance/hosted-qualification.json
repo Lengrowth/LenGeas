@@ -1,6 +1,13 @@
 {
-  "run_result": "pending",
-  "run_url": "",
-  "workflow_head_sha": "",
-  "jobs": {}
+  "run_result": "success",
+  "run_url": "https://github.com/Lengrowth/LenGeas/actions/runs/50648114175",
+  "workflow_head_sha": "7776ffed4b4bf371bbb12ac320b0f84fe6f09f00",
+  "jobs": {
+    "publishing-domain": "success",
+    "full-regression": "success"
+  },
+  "coverage": {
+    "publishing_domain_suites": "unit, contract, integration, e2e, security all passed",
+    "full_regression": "task verify including fixture integration and e2e with the dependency stack, all CI policy checks, and the Phase 08 evidence and gate"
+  }
 }

@@ -7,10 +7,14 @@ Phase 08 battery (108 tests across unit, contract, integration, e2e,
 and security publishing suites) passed locally, lint and strict type
 checks passed, and the prior-phase evidence manifests were refreshed
 for the shared-tooling and directory digests. The hosted qualification
-workflow records its result in `performance/hosted-qualification.json`
-when dispatched. Mongo, broker, ClamAV, and object-store credentials
-are not available locally; see `blockers.md`. Phases 06 and 07
-acceptance also remain outstanding and must not be assumed.
+passed in
+[GitHub Actions run 50648114175](https://github.com/Lengrowth/LenGeas/actions/runs/50648114175)
+on commit `7776ffed4b4bf371bbb12ac320b0f84fe6f09f00`, covering the
+Phase 08 suites, the full regression battery with the dependency stack,
+and the Phase 08 evidence and gate. Mongo, broker, ClamAV, and
+object-store credentials are not available locally; see `blockers.md`.
+Phases 06 and 07 acceptance also remain outstanding and must not be
+assumed.
 
 ## What is operational
 

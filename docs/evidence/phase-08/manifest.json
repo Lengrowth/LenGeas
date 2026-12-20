@@ -187,11 +187,11 @@
     },
     {
       "path": "docs/evidence/phase-08/performance/README.md",
-      "sha256": "2603d3a8fa0ba8c6c6b75bc11e22987ae7a9ee7d52fc7cc9b196293bade802df"
+      "sha256": "105ceb0aeb37d65fb520a7d14d17600d1f9c7594e32eccc0b85b99c0e7c99a8b"
     },
     {
       "path": "docs/evidence/phase-08/performance/hosted-qualification.json",
-      "sha256": "cd3b327265fe6edbcb8fa1c3fbdacc00dd40fd824d9bf293c185cf1b43150c67"
+      "sha256": "d5b69d6f3bb0d2f0adb981a5c2f1e27a9b49339a7b8a4c29ef442c781116568a"
     },
     {
       "path": "docs/evidence/phase-08/operations/README.md",
@@ -207,11 +207,11 @@
     },
     {
       "path": "docs/evidence/phase-08/handoff.md",
-      "sha256": "b6ec0ff0b148d28bbfab1be465846478a6232e071eda5d10590d9d0045944293"
+      "sha256": "a057b42f0eb648d0bc91adb5465c6893956908a80f4cfe3ae5fb9485a837c7ce"
     },
     {
       "path": "docs/evidence/phase-08/commands.ndjson",
-      "sha256": "dbbf584fe68649fa6ab9679f006434ac6de00b7556162bb705b116e75bd2b167"
+      "sha256": "f8582755c41807cf5681bd167f3b0105d772174503301ecc5aa037f06369e9db"
     },
     {
       "path": "docs/evidence/phase-08/test-report.xml",
@@ -235,8 +235,8 @@
     "P08-T08",
     "P08-T09"
   ],
-  "end_utc": "2026-12-20T16:06:17.253503Z",
-  "final_commit": "59ffcf3018f993198a1808eb5b26c565dff063c2",
+  "end_utc": "2026-12-20T16:10:04.787590Z",
+  "final_commit": "7776ffed4b4bf371bbb12ac320b0f84fe6f09f00",
   "next_phase_prerequisites": [
     "Phase 09 consumes the active-definition resolver, channel and pinning interface, bundle/signature contract, migration hook, operation API, remote-config resolver, LiveOps timer needs, asset and localization APIs, audit event list, and rollback runbooks documented in the Phase 08 handoff."
   ],
@@ -264,12 +264,12 @@
     "task typecheck",
     "task phase:gate PHASE=08",
     "task evidence PHASE=08",
-    "GitHub Actions hosted qualification pending dispatch"
+    "GitHub Actions hosted qualification https://github.com/Lengrowth/LenGeas/actions/runs/50648114175: success on 7776ffed4b4bf371bbb12ac320b0f84fe6f09f00"
   ],
   "toolchain": {
     "celery": "5.6.0",
     "clamav": "unavailable on workstation (injected scanner fixtures ran)",
-    "hosted_qualification": "pending",
+    "hosted_qualification": "success; https://github.com/Lengrowth/LenGeas/actions/runs/50648114175",
     "mongodb": "unavailable on workstation",
     "mypy": "1.18.2",
     "pytest": "8.4.2",
