@@ -10,10 +10,13 @@ authority, and the tests hold the two in sync.
 
 from __future__ import annotations
 
+import contextvars
 import os
 
 from celery import Celery  # type: ignore[import-untyped]
 from kombu import Exchange, Queue  # type: ignore[import-untyped]
+
+from packages.domain.telemetry import TraceContext
 
 celery_app = Celery(
     "lengeas",
@@ -104,7 +107,43 @@ celery_app.conf.update(
     },
     worker_send_task_events=True,
     worker_prefetch_multiplier=1,
+    task_protocol=2,
 )
+
+# Trace context flows with every task message (docs/18: one trace context from
+# edge through workers and event consumers). The publisher injects the
+# current contextvar traceparent into the task headers; task bodies read it
+# from `self.request.headers` and derive child spans through
+# `packages.domain.telemetry`.
+from celery.signals import before_task_publish  # type: ignore[import-untyped]  # noqa: E402
+
+_current_traceparent: contextvars.ContextVar[str] = contextvars.ContextVar(
+    "lengeas_traceparent", default=""
+)
+
+
+def set_current_trace(traceparent: str) -> contextvars.Token[str]:
+    """Publishing code sets the trace context before dispatching tasks."""
+    if traceparent:
+        TraceContext.parse(traceparent)
+    return _current_traceparent.set(traceparent)
+
+
+def current_traceparent() -> str:
+    return _current_traceparent.get()
+
+
+@before_task_publish.connect  # type: ignore[misc]
+def _inject_traceparent(
+    sender: object | None = None,
+    headers: dict[str, object] | None = None,
+    **_kwargs: object,
+) -> None:
+    del sender
+    traceparent = _current_traceparent.get()
+    if traceparent and headers is not None:
+        headers["traceparent"] = traceparent
+
 
 # Task registration for the canonical app happens through service modules.
 from apps.workers import outbox_publisher  # noqa: E402,F401

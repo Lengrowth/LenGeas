@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "dashboard_definitions",
+  "owner": "platform_operations_owner",
+  "backend": "Amazon Managed Grafana",
+  "dashboards": [
+    {
+      "uid": "outbox",
+      "title": "Event publication (outbox)",
+      "refresh_s": 30,
+      "panels": [
+        {
+          "title": "Outbox depth by status",
+          "metric": "lengeas_outbox_records",
+          "labels": "status",
+          "unit": "records"
+        },
+        {
+          "title": "Oldest pending age",
+          "metric": "lengeas_outbox_oldest_pending_age_seconds",
+          "unit": "s"
+        },
+        {
+          "title": "Published / released / dead-lettered per minute",
+          "metric": "lengeas_outbox_publisher_outcome",
+          "labels": "outcome",
+          "unit": "ops"
+        },
+        {
+          "title": "Publication SLO attainment (99.9% within 60s)",
+          "metric": "lengeas_outbox_publication_slo_ratio",
+          "unit": "percent"
+        }
+      ]
+    },
+    {
+      "uid": "kafka-lag",
+      "title": "Consumer lag (MSK)",
+      "refresh_s": 30,
+      "panels": [
+        {
+          "title": "Lag records per topic",
+          "metric": "lengeas_consumer_lag_records",
+          "labels": "topic",
+          "unit": "records"
+        },
+        {
+          "title": "Consumer offset age",
+          "metric": "lengeas_consumer_offset_age_seconds",
+          "unit": "s"
+        },
+        {
+          "title": "Dead-letter entries per domain",
+          "metric": "lengeas_consumer_dead_letters",
+          "labels": "domain",
+          "unit": "records"
+        }
+      ]
+    },
+    {
+      "uid": "queues",
+      "title": "Celery queues and tasks",
+      "refresh_s": 30,
+      "panels": [
+        {
+          "title": "Queue depth by queue",
+          "metric": "lengeas_task_queue_depth",
+          "labels": "queue",
+          "unit": "tasks"
+        },
+        {
+          "title": "Oldest unacked task age",
+          "metric": "lengeas_task_oldest_age_seconds",
+          "labels": "queue",
+          "unit": "s"
+        },
+        {
+          "title": "Task failures by name",
+          "metric": "lengeas_task_failures",
+          "labels": "name",
+          "unit": "tasks"
+        },
+        {
+          "title": "Beat schedule lag",
+          "metric": "lengeas_beat_last_run_age_seconds",
+          "labels": "task",
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "uid": "timers",
+      "title": "Timers",
+      "refresh_s": 30,
+      "panels": [
+        {
+          "title": "Due timer depth",
+          "metric": "lengeas_timers_due_depth",
+          "unit": "timers"
+        },
+        {
+          "title": "Firing lateness p99 (SLO 99.9% within 30s)",
+          "metric": "lengeas_timer_firing_lateness_seconds",
+          "unit": "s"
+        },
+        {
+          "title": "Duplicate fire deliveries (must be zero effect)",
+          "metric": "lengeas_timer_duplicate_fires",
+          "unit": "deliveries"
+        },
+        {
+          "title": "Catch-up overflow and aggregated firings",
+          "metric": "lengeas_timer_catchup",
+          "labels": "outcome",
+          "unit": "timers"
+        }
+      ]
+    },
+    {
+      "uid": "analytics",
+      "title": "Analytics lake",
+      "refresh_s": 300,
+      "panels": [
+        {
+          "title": "Ingested / rejected events per minute",
+          "metric": "lengeas_analytics_ingest",
+          "labels": "result",
+          "unit": "events"
+        },
+        {
+          "title": "Partition bytes and objects per hour",
+          "metric": "lengeas_analytics_partitions",
+          "labels": "result",
+          "unit": "bytes"
+        },
+        {
+          "title": "Data-quality check status",
+          "metric": "lengeas_data_quality_checks",
+          "labels": "check,result",
+          "unit": "checks"
+        },
+        {
+          "title": "Invalid-marked dashboards and experiments",
+          "metric": "lengeas_data_quality_invalid_markers",
+          "unit": "markers"
+        }
+      ]
+    },
+    {
+      "uid": "notifications",
+      "title": "Notification delivery",
+      "refresh_s": 60,
+      "panels": [
+        {
+          "title": "Sends per channel and provider",
+          "metric": "lengeas_notification_sends",
+          "labels": "channel,provider,result",
+          "unit": "sends"
+        },
+        {
+          "title": "Dead-lettered sends",
+          "metric": "lengeas_notification_dead_letters",
+          "labels": "channel",
+          "unit": "sends"
+        },
+        {
+          "title": "Retired device tokens",
+          "metric": "lengeas_notification_tokens_retired",
+          "labels": "reason",
+          "unit": "tokens"
+        }
+      ]
+    },
+    {
+      "uid": "platform-slo",
+      "title": "Platform SLOs",
+      "refresh_s": 60,
+      "panels": [
+        {
+          "title": "API availability (99.95% monthly)",
+          "metric": "lengeas_api_availability_ratio",
+          "unit": "percent"
+        },
+        {
+          "title": "API latency p95/p99 (250ms/750ms)",
+          "metric": "lengeas_api_latency_ms",
+          "labels": "quantile",
+          "unit": "ms"
+        },
+        {
+          "title": "Error budget burn (30-day)",
+          "metric": "lengeas_slo_error_budget_burn",
+          "labels": "service",
+          "unit": "ratio"
+        }
+      ]
+    }
+  ]
+}

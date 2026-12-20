@@ -67,6 +67,7 @@ class TimerRecord:
     recurrence_ms: int | None = None
     catch_up: CatchUpPolicy | None = None
     payload: Mapping[str, Any] | None = None
+    traceparent: str | None = None
 
     def __post_init__(self) -> None:
         if not self.timer_id or not self.studio_id or not self.game_id or not self.player_id:
@@ -95,6 +96,7 @@ class FireTask:
     dispatched_at: datetime
     aggregate_firings: int = 1
     payload: Mapping[str, Any] | None = None
+    traceparent: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -352,6 +354,7 @@ class TimerScheduler:
                         now,
                         aggregate_firings=len(plan.firings) if plan.aggregated else 1,
                         payload=timer.payload,
+                        traceparent=timer.traceparent,
                     )
                 )
                 dispatched += 1

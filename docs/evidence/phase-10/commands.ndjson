@@ -26,3 +26,5 @@
 {"command":"task test:performance -- phase10","result":"PASS","observed":"2 passed after P10-T06: pruning reads scale with the window and query latency is bounded"}
 {"command":"task test:unit -- phase10","result":"PASS","observed":"91 passed after P10-T07 including the eight data-quality checks and marker recovery"}
 {"command":"task test:integration -- phase10","result":"PASS","observed":"18 passed after P10-T07 including the injected-failure quality report"}
+{"command":"task test:integration -- phase10","result":"PASS","observed":"22 passed after P10-T08 including the end-to-end trace across API, outbox, broker, consumer, Celery, timer, analytics, and R2 boundaries"}
+{"command":"task lint","result":"PASS","observed":"Python, JSON, and repository policy checks clean after P10-T08 including the observability JSON definitions"}

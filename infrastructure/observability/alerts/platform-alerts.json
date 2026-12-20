@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "alert_definitions",
+  "owner": "platform_operations_owner",
+  "backend": "Amazon Managed Service for Prometheus / Grafana alerting",
+  "policy": "Every alert names severity, owner, user impact, dashboard, runbook, and escalation; multi-window burn rates back the SLO alerts.",
+  "alerts": [
+    {
+      "name": "OutboxPublicationStalled",
+      "severity": "Sev-1",
+      "owner": "platform_operations_owner",
+      "expression": "lengeas_outbox_oldest_pending_age_seconds > 300 or lengeas_outbox_records{status=\"pending\"} > 10000 for 5m",
+      "dashboard": "outbox",
+      "runbook": "docs/runbooks/outbox-stall.md",
+      "impact": "Committed game events are not reaching the event stream."
+    },
+    {
+      "name": "ConsumerLagHigh",
+      "severity": "Sev-1",
+      "owner": "platform_operations_owner",
+      "expression": "lengeas_consumer_lag_records > 60000 for 5m",
+      "dashboard": "kafka-lag",
+      "runbook": "docs/runbooks/kafka-lag.md",
+      "impact": "Projections and analytics fall behind live play."
+    },
+    {
+      "name": "QueueDepthHigh",
+      "severity": "Sev-2",
+      "owner": "platform_operations_owner",
+      "expression": "lengeas_task_queue_depth > 10000 for 5m",
+      "dashboard": "queues",
+      "runbook": "docs/runbooks/queue-backlog.md",
+      "impact": "Background work (publishing, timers, notifications) slows."
+    },
+    {
+      "name": "QueueAgeHigh",
+      "severity": "Sev-2",
+      "owner": "platform_operations_owner",
+      "expression": "lengeas_task_oldest_age_seconds > 300 for 5m",
+      "dashboard": "queues",
+      "runbook": "docs/runbooks/queue-backlog.md",
+      "impact": "Unacknowledged work is aging past its time budget."
+    },
+    {
+      "name": "TimerBacklogHigh",
+      "severity": "Sev-1",
+      "owner": "platform_operations_owner",
+      "expression": "lengeas_timers_due_depth > 1000 or lengeas_timer_firing_lateness_seconds{quantile=\"0.99\"} > 30 for 5m",
+      "dashboard": "timers",
+      "runbook": "docs/runbooks/timer-backlog.md",
+      "impact": "Scheduled game actions fire late (SLO 99.9% within 30s)."
+    },
+    {
+      "name": "TimerDuplicateFire",
+      "severity": "Sev-1",
+      "owner": "platform_operations_owner",
+      "expression": "increase(lengeas_timer_duplicate_fires[15m]) > 0 and lengeas_timer_side_effects_dup > 0",
+      "dashboard": "timers",
+      "runbook": "docs/runbooks/timer-backlog.md",
+      "impact": "A timer action may have fired twice; integrity incident."
+    },
+    {
+      "name": "AnalyticsIngestRejected",
+      "severity": "Sev-3",
+      "owner": "analytics_owner",
+      "expression": "lengeas_analytics_ingest{result=\"rejected\"} / lengeas_analytics_ingest > 0.01 for 15m",
+      "dashboard": "analytics",
+      "runbook": "docs/runbooks/analytics-partitions.md",
+      "impact": "Analytics coverage is losing events (PII attempts page security)."
+    },
+    {
+      "name": "AnalyticsPiiAttempt",
+      "severity": "Sev-2",
+      "owner": "security_owner",
+      "expression": "increase(lengeas_analytics_ingest{reason=\"analytics_pii_forbidden\"}[15m]) > 0",
+      "dashboard": "analytics",
+      "runbook": "docs/runbooks/analytics-partitions.md",
+      "impact": "A producer attempted to send PII into analytics."
+    },
+    {
+      "name": "DataQualityFailed",
+      "severity": "Sev-2",
+      "owner": "analytics_owner",
+      "expression": "lengeas_data_quality_checks{result=\"failed\"} > 0 for 5m",
+      "dashboard": "analytics",
+      "runbook": "docs/runbooks/analytics-partitions.md",
+      "impact": "Affected dashboards and experiment results are marked invalid."
+    },
+    {
+      "name": "LedgerAnalyticsMismatch",
+      "severity": "Sev-1",
+      "owner": "economy_owner",
+      "expression": "lengeas_data_quality_checks{check=\"ledger_reconciliation\",result=\"failed\"} > 0",
+      "dashboard": "analytics",
+      "runbook": "docs/runbooks/economy-inventory-support.md",
+      "impact": "Analytics disagrees with the ledger; economy reporting is invalid."
+    },
+    {
+      "name": "NotificationDeadLetterSurge",
+      "severity": "Sev-2",
+      "owner": "platform_operations_owner",
+      "expression": "increase(lengeas_notification_dead_letters[15m]) > 25",
+      "dashboard": "notifications",
+      "runbook": "docs/runbooks/notifications-delivery.md",
+      "impact": "Player notifications are not being delivered."
+    },
+    {
+      "name": "SloBurnFast",
+      "severity": "Sev-1",
+      "owner": "platform_operations_owner",
+      "expression": "lengeas_slo_error_budget_burn > 14.4 for 1h or lengeas_slo_error_budget_burn > 6 for 6h",
+      "dashboard": "platform-slo",
+      "runbook": "docs/runbooks/development-host-incident.md",
+      "impact": "API availability budget is burning; releases stop when exhausted."
+    }
+  ]
+}
