@@ -11,3 +11,6 @@
 {"command":"task test:security -- phase10","result":"PASS","observed":"6 passed (unchanged) plus consumer-identity isolation in the unit suite (P10-T02)"}
 {"command":"task lint","result":"PASS","observed":"Python, JSON, and repository policy checks clean after P10-T02"}
 {"command":"task typecheck","result":"PASS","observed":"Mypy strict clean for 158 source files plus the SDK mirror; strict tsc clean after P10-T02"}
+{"command":"task test:unit -- phase10","result":"PASS","observed":"42 passed after P10-T03 (outbox 17, catalog+consumers 12, Celery 13)"}
+{"command":"task test:integration -- phase10","result":"PASS","observed":"8 passed after P10-T03 including broker failover and worker-kill-after-receipt scenarios"}
+{"command":"task typecheck","result":"PASS","observed":"Mypy strict clean for 165 source files plus the SDK mirror; strict tsc clean after P10-T03"}

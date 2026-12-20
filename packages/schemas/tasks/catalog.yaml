@@ -1,0 +1,164 @@
+schema_version: "1.0.0"
+record_type: task_catalog
+owner: platform_operations_owner
+queues:
+  critical:
+    description: Value-sensitive work that must not drop (publishing, timers, outbox).
+    worker_concurrency: 4
+    dead_letter: true
+  default:
+    description: Standard asynchronous work with bounded retries.
+    worker_concurrency: 8
+    dead_letter: true
+  simulation:
+    description: CPU-bound simulation runs on the simulation capacity provider.
+    worker_concurrency: 2
+    dead_letter: true
+  email:
+    description: Notification provider dispatch with per-channel failure handling.
+    worker_concurrency: 8
+    dead_letter: true
+  maintenance:
+    description: Reconciliation, data quality, and cleanup sweeps.
+    worker_concurrency: 2
+    dead_letter: true
+broker_policy:
+  queue_type: quorum
+  publisher_confirms: true
+  confirm_timeout_s: 5
+  result_backend_ttl_s: 3600
+  acks: late
+  reject_on_worker_lost: true
+tasks:
+  - name: lengeas.publishing.advance
+    queue: critical
+    idempotency: task
+    idempotency_key: "operation_id:{operation_id}"
+    max_retries: 5
+    backoff_s: 2
+    backoff_max_s: 120
+    soft_time_limit_s: 300
+    time_limit_s: 360
+    dead_letter: true
+    owner: release_manager
+    runbook: docs/runbooks/definition-publish.md
+  - name: lengeas.publishing.resume
+    queue: critical
+    idempotency: task
+    idempotency_key: "resume:{operation_id}"
+    max_retries: 5
+    backoff_s: 2
+    backoff_max_s: 120
+    soft_time_limit_s: 300
+    time_limit_s: 360
+    dead_letter: true
+    owner: release_manager
+    runbook: docs/runbooks/definition-publish.md
+  - name: lengeas.reconciliation.run
+    queue: maintenance
+    idempotency: task
+    idempotency_key: "reconciliation:{studio_id}:{date}"
+    max_retries: 8
+    backoff_s: 10
+    backoff_max_s: 300
+    soft_time_limit_s: 900
+    time_limit_s: 960
+    dead_letter: true
+    owner: economy_owner
+    runbook: docs/runbooks/economy-inventory-support.md
+  - name: lengeas.outbox.replay
+    queue: critical
+    idempotency: none
+    idempotency_key: null
+    max_retries: 0
+    backoff_s: 0
+    backoff_max_s: 0
+    soft_time_limit_s: 240
+    time_limit_s: 300
+    dead_letter: false
+    owner: platform_operations_owner
+    runbook: docs/runbooks/outbox-stall.md
+  - name: lengeas.outbox.stall_report
+    queue: maintenance
+    idempotency: none
+    idempotency_key: null
+    max_retries: 2
+    backoff_s: 30
+    backoff_max_s: 300
+    soft_time_limit_s: 60
+    time_limit_s: 90
+    dead_letter: false
+    owner: platform_operations_owner
+    runbook: docs/runbooks/outbox-stall.md
+  - name: lengeas.timers.scan
+    queue: critical
+    idempotency: none
+    idempotency_key: null
+    max_retries: 1
+    backoff_s: 1
+    backoff_max_s: 5
+    soft_time_limit_s: 20
+    time_limit_s: 30
+    dead_letter: false
+    owner: platform_operations_owner
+    runbook: docs/runbooks/timer-backlog.md
+  - name: lengeas.timers.fire
+    queue: critical
+    idempotency: task
+    idempotency_key: "timer:{timer_id}:{scheduled_due_at}"
+    max_retries: 5
+    backoff_s: 2
+    backoff_max_s: 60
+    soft_time_limit_s: 30
+    time_limit_s: 45
+    dead_letter: true
+    owner: platform_operations_owner
+    runbook: docs/runbooks/timer-backlog.md
+  - name: lengeas.analytics.ingest_batch
+    queue: default
+    idempotency: task
+    idempotency_key: "analytics_batch:{batch_id}"
+    max_retries: 5
+    backoff_s: 5
+    backoff_max_s: 120
+    soft_time_limit_s: 300
+    time_limit_s: 360
+    dead_letter: true
+    owner: analytics_owner
+    runbook: docs/runbooks/analytics-partitions.md
+  - name: lengeas.data_quality.daily
+    queue: maintenance
+    idempotency: task
+    idempotency_key: "data_quality:{studio_id}:{date}"
+    max_retries: 3
+    backoff_s: 30
+    backoff_max_s: 300
+    soft_time_limit_s: 900
+    time_limit_s: 960
+    dead_letter: true
+    owner: analytics_owner
+    runbook: docs/runbooks/analytics-partitions.md
+  - name: lengeas.notifications.dispatch
+    queue: email
+    idempotency: task
+    idempotency_key: "notification:{send_id}"
+    max_retries: 6
+    backoff_s: 10
+    backoff_max_s: 3600
+    soft_time_limit_s: 60
+    time_limit_s: 90
+    dead_letter: true
+    owner: platform_operations_owner
+    runbook: docs/runbooks/notifications-delivery.md
+  - name: lengeas.notifications.sweep
+    queue: maintenance
+    idempotency: none
+    idempotency_key: null
+    max_retries: 2
+    backoff_s: 30
+    backoff_max_s: 300
+    soft_time_limit_s: 120
+    time_limit_s: 180
+    dead_letter: false
+    owner: platform_operations_owner
+    runbook: docs/runbooks/notifications-delivery.md
