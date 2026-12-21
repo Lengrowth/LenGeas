@@ -266,7 +266,7 @@ def create_simulation_router(
 
     def check_run_scope(studio_id: str, game_id: str, spec_digest: str) -> None:
         try:
-            run_studio, run_game = service.scope(spec_digest)
+            run_studio, run_game = service.scope(spec_digest, studio_id=studio_id, game_id=game_id)
         except SimulationServiceError as error:
             raise HTTPException(_status(str(error)), detail={"code": str(error)}) from error
         if run_studio != studio_id or run_game != game_id:
@@ -311,7 +311,7 @@ def create_simulation_router(
         studio_scope(who, studio_id)
         check_run_scope(studio_id, game_id, spec_digest)
         try:
-            return _mapping(service.status(spec_digest))
+            return _mapping(service.status(spec_digest, studio_id=studio_id, game_id=game_id))
         except SimulationServiceError as error:
             raise HTTPException(_status(str(error)), detail={"code": str(error)}) from error
 
@@ -325,7 +325,9 @@ def create_simulation_router(
         studio_scope(who, studio_id)
         check_run_scope(studio_id, game_id, spec_digest)
         try:
-            return _mapping(service.result(spec_digest).as_dict())
+            return _mapping(
+                service.result(spec_digest, studio_id=studio_id, game_id=game_id).as_dict()
+            )
         except SimulationServiceError as error:
             raise HTTPException(_status(str(error)), detail={"code": str(error)}) from error
 
@@ -346,6 +348,8 @@ def create_simulation_router(
                 targets,
                 baseline_result_digest=body.baseline_result_digest,
                 approval_comments=body.approval_comments,
+                studio_id=studio_id,
+                game_id=game_id,
             )
         except (BalanceAssertionError, SimulationServiceError) as error:
             raise HTTPException(_status(str(error)), detail={"code": str(error)}) from error
@@ -360,7 +364,7 @@ def create_simulation_router(
         who: tuple[Any, Any] = Depends(identity),
     ) -> Mapping[str, Any]:
         studio_scope(who, studio_id)
-        del game_id
+        check_run_scope(studio_id, game_id, spec_digest)
         try:
             return _mapping(service.cancel(spec_digest, body.reason))
         except SimulationServiceError as error:
@@ -376,12 +380,34 @@ def create_simulation_router(
         studio_scope(who, studio_id)
         check_run_scope(studio_id, game_id, body.simulation.spec_digest)
         try:
+            stored = service.result(
+                body.simulation.spec_digest, studio_id=studio_id, game_id=game_id
+            )
+            if body.simulation.result_digest != stored.result_digest:
+                raise HTTPException(422, detail={"code": "release_gate_result_mismatch"})
+            stored_artifacts = {kind: entry["digest"] for kind, entry in stored.artifacts.items()}
+            if dict(body.simulation.artifact_digests) != stored_artifacts:
+                raise HTTPException(422, detail={"code": "release_gate_artifact_mismatch"})
+            stored_profiles = tuple(
+                str(value) for value in stored.aggregate.get("profile_kinds", ())
+            )
+            if tuple(body.simulation.profiles) != stored_profiles and set(
+                body.simulation.profiles
+            ) != set(stored_profiles):
+                raise HTTPException(422, detail={"code": "release_gate_profiles_mismatch"})
+            stored_metrics = tuple(str(value) for value in stored.aggregate.get("metrics", ()))
+            if tuple(body.simulation.metrics) != stored_metrics and set(
+                body.simulation.metrics
+            ) != set(stored_metrics):
+                raise HTTPException(422, detail={"code": "release_gate_metrics_mismatch"})
             targets = parse_balance_targets([target.model_dump() for target in body.targets])
             balance_report = service.evaluate_assertions(
                 body.simulation.spec_digest,
                 targets,
                 baseline_result_digest=body.baseline_result_digest,
                 approval_comments=body.approval_comments,
+                studio_id=studio_id,
+                game_id=game_id,
             )
             evidence = ReleaseEvidence(
                 studio_id=studio_id,
@@ -389,13 +415,13 @@ def create_simulation_router(
                 definition_digest=body.definition_digest,
                 simulation=SimulationEvidence(
                     spec_digest=body.simulation.spec_digest,
-                    result_digest=body.simulation.result_digest,
+                    result_digest=stored.result_digest,
                     repeated_digests_match=body.simulation.repeated_digests_match,
-                    artifact_digests=body.simulation.artifact_digests,
-                    profiles=tuple(body.simulation.profiles),
-                    metrics=tuple(body.simulation.metrics),
-                    cost_usd=body.simulation.cost_usd,
-                    cost_budget_usd=body.simulation.cost_budget_usd,
+                    artifact_digests=stored_artifacts,
+                    profiles=stored_profiles,
+                    metrics=stored_metrics,
+                    cost_usd=str(stored.runtime["estimated_cost_usd"]),
+                    cost_budget_usd=str(stored.runtime["budget_cost_usd_cap"]),
                 ),
                 balance_report=balance_report,
                 experiment_compatibility=ExperimentCompatibilityReport(

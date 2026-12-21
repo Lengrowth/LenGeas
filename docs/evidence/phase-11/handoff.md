@@ -6,15 +6,19 @@ Phase 11 is `in_review`. No owner acceptance is recorded. All eight
 Phase 11 tasks are implemented with unit, property, contract,
 integration, e2e, security, performance, and determinism suites, plus
 the signed defect corpus report and release-gate publishing scenarios.
-Phases 06 through 10 acceptance remains outstanding and must not be
-assumed. The entry caveat (Phase 10 was `in_review` when implementation
-started) is recorded in `blockers.md`.
+An independent review completed on 2026-12-21 and its findings were
+resolved; the review recommendation is `ready_for_owner_approval` once
+the repository owner records acceptance of the prior phases (Phase 10
+in particular) and then Phase 11. Phases 06 through 10 acceptance
+remains outstanding and must not be assumed. The entry caveat (Phase 10
+was `in_review` when implementation started) is recorded in
+`blockers.md`.
 
 ## What is operational
 
 - `packages/domain/simulation_spec.py` + `packages/simulation/`:
   pinned content-addressed specifications, eleven synthetic profiles,
-  34 required metrics, deterministic visible-state strategies, PCG64
+  35 required metrics, deterministic visible-state strategies, PCG64
   sample execution, per-cohort/overall aggregation, checkpointed
   Spot-safe resume without duplicate samples, R2 artifact manifests
   (inputs, logs, aggregate Parquet, sampled trace, environment,
@@ -125,13 +129,24 @@ durable history.
 2. Live Apple/Google sandbox receipt verification requires provider
    credentials; fixture store verifier and existing adapters carry the
    local evidence.
-3. MongoDB transaction boundaries for the new adapters are validated in
-   hosted Compose qualification rather than the workstation.
+3. MongoDB transaction boundaries for the new adapters were not
+   exercised locally; adapter contracts use fake async collections and
+   the experiment/monetization services remain in-memory, so production
+   composition must wire the durable repositories and validate Mongo
+   transactions before activation.
 4. The corpus report signing key is ephemeral per generation; the
    checked-in public key verifies the checked-in report, and production
    key custody should use an owner-managed signing key.
 5. Dashboard/alert definitions apply only with the production
    observability stack.
+6. `NetworkBehavior.packet_loss_ratio` and `PaymentBehavior` refund/
+   chargeback probabilities are pinned in the specification digest and
+   API but are not yet modeled in the local synthetic trajectory; live
+   provider/network fault drills remain activation work.
+7. Hosted qualification evidence predates the review fixes (run
+   50728003143 on e44605f); local review verification passed, and the
+   owner should re-dispatch the qualification workflow on the review
+   commit before activation.
 
 ## Credentials or external setup the next phase needs
 

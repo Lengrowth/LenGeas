@@ -30,7 +30,10 @@ models, dashboards, alerts, and runbooks.
   `GET .../runs/{spec_digest}/result`,
   `POST .../runs/{spec_digest}/assertions`,
   `POST .../runs/{spec_digest}/cancel`, and
-  `POST .../release-gate/evaluate`.
+  `POST .../release-gate/evaluate`. Run reads/cancellation/assertions are
+  scoped by studio and game; release-gate evaluation verifies the supplied
+  result digest and artifact digests against the stored run and derives
+  profiles, metrics, and runtime cost from that stored result.
 - Mongo adapters: `packages/persistence/mongodb/simulation.py`
   (`simulation_runs`, `simulation_checkpoints`, `simulation_samples`).
 - Terraform: `infrastructure/terraform/modules/simulation/` (disabled
@@ -47,7 +50,9 @@ models, dashboards, alerts, and runbooks.
 - Results include observed value, sample size, confidence interval,
   baseline digest, Cohen's d effect size, relative effect, approval
   comment, and publication-blocking state. Blocking failures block
-  publication; warnings require an approval comment.
+  publication; warnings require an approval comment. An effect-size limit
+  requires a digest-addressed baseline and fails closed when effect size
+  cannot be computed; dimension sample sizes use the summary count.
 
 ## Seeded corpus
 
@@ -72,7 +77,9 @@ models, dashboards, alerts, and runbooks.
   recommendation, data-quality invalidation, rebucketing of unexposed
   assignments after key rotation.
 - API (`apps/api/app/experiments_api.py`) under
-  `/api/v1/studios/{studio_id}/games/{game_id}/experiments`.
+  `/api/v1/studios/{studio_id}/games/{game_id}/experiments`; every route
+  verifies experiment studio/game ownership, and stop uses the
+  authenticated actor.
 - Mongo adapters: `packages/persistence/mongodb/experiments.py`.
 - Events: `experiment.created/started/assigned/exposed/guardrail_breached/stopped/closed/decided.v1`.
 
@@ -93,7 +100,10 @@ models, dashboards, alerts, and runbooks.
   recorded debt, subscription renewal/expiry, provider webhook
   idempotency, reconciliation, and case-bound audited support views.
 - API (`apps/api/app/monetization_api.py`) and Mongo adapters
-  (`packages/persistence/mongodb/monetization.py`).
+  (`packages/persistence/mongodb/monetization.py`). Placements, offers,
+  and products carry studio ownership; studio and player routes verify
+  game/player/studio ownership before mutation, and renewal, expiry,
+  reconciliation, and support views are scoped to studio/game.
 - Events: `monetization.ad_placement_created/killed/decided/outcome.v1`,
   `monetization.offer_created/killed/exposed.v1`,
   `monetization.purchase_pending/completed/refunded/chargeback.v1`,
@@ -146,4 +156,7 @@ models, dashboards, alerts, and runbooks.
 `experiment_variant_mismatch`, `experiment_decision_requires_owner`,
 `experiment_decision_invalid`), `ad_*`, `offer_*`, `product_*`,
 `purchase_*`, `receipt_verification_failed`, `provider_transaction_conflict`,
-`renewal_*`, `release_gate_*`, and `balance_*`.
+`renewal_*`, `product_scope_mismatch`, `release_gate_*` (including
+`release_gate_result_mismatch`, `release_gate_artifact_mismatch`,
+`release_gate_profiles_mismatch`, `release_gate_metrics_mismatch`), and
+`balance_*` (`assertion_baseline_required`, `effect_size_unavailable`).

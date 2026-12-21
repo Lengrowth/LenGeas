@@ -293,7 +293,13 @@ class InMemoryEntitlementRepository:
             self._entitlements[entitlement_id] = updated
             return updated
 
-    def expire_due(self, now: datetime | None = None) -> tuple[Entitlement, ...]:
+    def expire_due(
+        self,
+        now: datetime | None = None,
+        *,
+        studio_id: str | None = None,
+        game_id: str | None = None,
+    ) -> tuple[Entitlement, ...]:
         current_time = now or datetime.now(UTC)
         with self._lock:
             expired: list[Entitlement] = []
@@ -302,6 +308,8 @@ class InMemoryEntitlementRepository:
                     prior.status == "active"
                     and prior.expires_at is not None
                     and prior.expires_at <= current_time
+                    and (studio_id is None or prior.studio_id == studio_id)
+                    and (game_id is None or prior.game_id == game_id)
                 ):
                     updated = Entitlement(
                         prior.entitlement_id,

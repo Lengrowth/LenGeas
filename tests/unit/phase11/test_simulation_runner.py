@@ -94,6 +94,30 @@ def test_positive_artifact_store_and_result_cache_return_stored_result() -> None
     assert forced.result_digest == first.result_digest
 
 
+def test_positive_result_cache_is_scoped_to_studio_and_game() -> None:
+    pinned = spec()
+    store = InMemoryArtifactStore()
+    runner = SimulationRunner()
+    first = runner.run(pinned, studio_id="studio-1", game_id="game_1", artifact_store=store)
+    other = runner.run(pinned, studio_id="studio-2", game_id="game_2", artifact_store=store)
+    assert other.cached is False
+    assert other.result_digest == first.result_digest
+    assert other.artifacts["aggregate"]["spec_key"] == (
+        f"studio-2/game_2/aggregate/{pinned.digest}"
+    )
+    assert other.artifacts["aggregate"]["key"].startswith("studio-2/game_2/aggregate/")
+    for kind, artifact in other.artifacts.items():
+        payload = store.get(
+            studio_id="studio-2",
+            game_id="game_2",
+            artifact_type=kind,
+            digest=artifact["digest"],
+        )
+        assert digest_bytes(payload) == artifact["digest"]
+    again = runner.run(pinned, studio_id="studio-2", game_id="game_2", artifact_store=store)
+    assert again.cached is True
+
+
 def test_positive_interrupted_spot_run_resumes_without_duplicate_samples() -> None:
     pinned = spec()
     baseline = SimulationRunner().run(pinned, studio_id="studio-1", game_id="game_1")

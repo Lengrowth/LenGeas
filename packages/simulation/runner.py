@@ -249,14 +249,16 @@ class SimulationRunner:
     def __init__(self, result_cache: ResultCache | None = None) -> None:
         self._cache = result_cache or ResultCache()
         self._lock = threading.RLock()
-        self._results: dict[str, SimulationResult] = {}
+        self._results: dict[tuple[str, str, str], SimulationResult] = {}
 
-    def cached_result(self, spec: SimulationSpec) -> SimulationResult | None:
-        stored = self._cache.lookup(spec)
+    def cached_result(
+        self, spec: SimulationSpec, *, studio_id: str = "", game_id: str = ""
+    ) -> SimulationResult | None:
+        stored = self._cache.lookup(spec, studio_id=studio_id, game_id=game_id)
         if stored is None:
             return None
         with self._lock:
-            result = self._results.get(spec.digest)
+            result = self._results.get((studio_id, game_id, spec.digest))
         if result is None:
             return None
         if result.result_digest != stored.result_digest:
@@ -300,7 +302,7 @@ class SimulationRunner:
         if checkpoint_interval < 1:
             raise SimulationRunnerError("checkpoint_interval_invalid")
         model = behavior or ModelBehavior()
-        cached = self.cached_result(spec)
+        cached = self.cached_result(spec, studio_id=studio_id, game_id=game_id)
         if cached is not None:
             return cached
         coordinates = self._sample_coordinates(spec)
@@ -379,29 +381,6 @@ class SimulationRunner:
                 }
             )
         ).hexdigest()
-        payloads = _artifact_payloads(spec, aggregate, trace, environment, outcomes, assertions)
-        artifacts: dict[str, dict[str, str]] = {}
-        object_keys: dict[str, str] = {}
-        spec_keys = spec.artifact_keys(studio_id, game_id)
-        for kind, payload in payloads.items():
-            payload_digest = digest_bytes(payload)
-            key = (
-                artifact_store.put(
-                    studio_id=studio_id,
-                    game_id=game_id,
-                    artifact_type=kind,
-                    digest=payload_digest,
-                    payload=payload,
-                )
-                if artifact_store is not None
-                else object_key(studio_id, game_id, kind, payload_digest)
-            )
-            object_keys[kind] = key
-            artifacts[kind] = {
-                "digest": payload_digest,
-                "key": key,
-                "spec_key": spec_keys[kind],
-            }
         wall_seconds = time.perf_counter() - wall_started
         cpu_seconds = time.process_time() - cpu_started
         estimated_cost = min(
@@ -431,6 +410,29 @@ class SimulationRunner:
             and runtime["within_cost_budget"]
         ):
             raise SimulationError("simulation_budget_exceeded")
+        payloads = _artifact_payloads(spec, aggregate, trace, environment, outcomes, assertions)
+        artifacts: dict[str, dict[str, str]] = {}
+        object_keys: dict[str, str] = {}
+        spec_keys = spec.artifact_keys(studio_id, game_id)
+        for kind, payload in payloads.items():
+            payload_digest = digest_bytes(payload)
+            key = (
+                artifact_store.put(
+                    studio_id=studio_id,
+                    game_id=game_id,
+                    artifact_type=kind,
+                    digest=payload_digest,
+                    payload=payload,
+                )
+                if artifact_store is not None
+                else object_key(studio_id, game_id, kind, payload_digest)
+            )
+            object_keys[kind] = key
+            artifacts[kind] = {
+                "digest": payload_digest,
+                "key": key,
+                "spec_key": spec_keys[kind],
+            }
         result = SimulationResult(
             spec.digest,
             result_digest,
@@ -444,13 +446,15 @@ class SimulationRunner:
             runtime,
             artifacts,
         )
-        stored = StoredResult(spec.digest, result_digest, object_keys)
+        stored = StoredResult(
+            spec.digest, result_digest, object_keys, studio_id=studio_id, game_id=game_id
+        )
         try:
             self._cache.store(stored)
         except SimulationError:
-            existing = self._cache.lookup(spec)
+            existing = self._cache.lookup(spec, studio_id=studio_id, game_id=game_id)
             if existing is None or existing.result_digest != result_digest:
                 raise
         with self._lock:
-            self._results[spec.digest] = result
+            self._results[(studio_id, game_id, spec.digest)] = result
         return result

@@ -47,12 +47,15 @@ class AdPlacement:
     requires_consent: bool = True
     enabled: bool = True
     killed: bool = False
+    studio_id: str = ""
 
     def __post_init__(self) -> None:
         if not self.placement_id or len(self.placement_id) > 128:
             raise AdError("ad_placement_id_invalid")
         if not self.game_id:
             raise AdError("ad_game_required")
+        if len(self.studio_id) > 128:
+            raise AdError("ad_studio_id_invalid")
         if self.format not in AD_FORMATS:
             raise AdError("ad_format_invalid")
         if self.format == "rewarded" and not self.reward_id:
@@ -67,6 +70,7 @@ class AdPlacement:
     def as_dict(self) -> dict[str, Any]:
         return {
             "placement_id": self.placement_id,
+            "studio_id": self.studio_id,
             "game_id": self.game_id,
             "format": self.format,
             "reward_id": self.reward_id,
@@ -233,38 +237,36 @@ class AdService:
             )
             return updated
 
-    def _impressions_for(self, placement_id: str, player_id: str, day: str, session: str) -> int:
-        count = 0
+    def _impression_records(self, placement_id: str, player_id: str) -> tuple[AdOutcomeRecord, ...]:
+        earliest: dict[str, AdOutcomeRecord] = {}
         for record in self._outcomes:
             if (
                 record.placement_id == placement_id
                 and record.player_id == player_id
                 and record.outcome in {"shown", "completed", "clicked"}
-                and record.occurred_at.date().isoformat() == day
-                and record.session_id == session
             ):
-                count += 1
-        return count
+                existing = earliest.get(record.decision_id)
+                if existing is None or record.occurred_at < existing.occurred_at:
+                    earliest[record.decision_id] = record
+        return tuple(earliest.values())
+
+    def _impressions_for(self, placement_id: str, player_id: str, day: str, session: str) -> int:
+        return sum(
+            1
+            for record in self._impression_records(placement_id, player_id)
+            if record.occurred_at.date().isoformat() == day and record.session_id == session
+        )
 
     def _daily_impressions(self, placement_id: str, player_id: str, day: str) -> int:
         return sum(
             1
-            for record in self._outcomes
-            if record.placement_id == placement_id
-            and record.player_id == player_id
-            and record.outcome in {"shown", "completed", "clicked"}
-            and record.occurred_at.date().isoformat() == day
+            for record in self._impression_records(placement_id, player_id)
+            if record.occurred_at.date().isoformat() == day
         )
 
     def _last_impression(self, placement_id: str, player_id: str) -> datetime | None:
-        matching = [
-            record.occurred_at
-            for record in self._outcomes
-            if record.placement_id == placement_id
-            and record.player_id == player_id
-            and record.outcome in {"shown", "completed", "clicked"}
-        ]
-        return max(matching) if matching else None
+        records = self._impression_records(placement_id, player_id)
+        return max((record.occurred_at for record in records), default=None)
 
     def request(
         self,

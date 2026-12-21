@@ -2,7 +2,7 @@
 
 The Phase 11 performance suite exercises bounded execution of the new
 paths: deterministic simulation runs (22 samples across all profiles and
-34 metrics) complete well inside the local 5-second budget and 100
+35 metrics) complete well inside the local 5-second budget and 100
 balance assertions evaluate in under a second; the full seeded corpus
 (baseline plus 11 defect/exploit scenarios) builds within a 20-second
 budget; 500 experiment assignments/exposures/outcomes and analysis

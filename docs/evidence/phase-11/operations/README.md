@@ -8,7 +8,13 @@ Index creation is exposed by `ensure_indexes` on the new Mongo adapters:
 `MongoMonetizationRepository` (`product_catalog`, `ad_placements`,
 `ad_decisions`, `ad_outcomes`, `offers`, `offer_exposures`,
 `purchase_records`, `subscription_renewals`, `purchase_audit`). They must
-run through the repository migration process before traffic.
+run through the repository migration process before traffic. Adapter
+index, serialization, and simulation worker-wiring contracts are covered
+by unit tests with fake async collections; real Mongo transaction
+behavior for these collections remains a production activation item.
+The experiment and monetization services in this phase use in-memory
+repositories, so production composition must wire the durable adapters
+before activation.
 
 Operational runbooks added in this phase:
 

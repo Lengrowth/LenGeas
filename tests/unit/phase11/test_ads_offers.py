@@ -149,6 +149,45 @@ def test_failure_frequency_caps_session_cap_interval_and_personalization() -> No
     assert third.reason == "frequency_cap_reached"
 
 
+def test_failure_frequency_caps_count_each_decision_once_after_completion() -> None:
+    service = AdService(clock=lambda: NOW)
+    service.create_placement(
+        placement(
+            frequency_cap_per_day=2,
+            frequency_cap_per_session=1,
+            min_interval_seconds=0,
+        )
+    )
+    consent = AdConsent("player-1", ad_consent=True)
+    first = service.request("rewarded_shop", "player-1", consent=consent, session_id="session-1")
+    assert first.eligible is True
+    service.record_outcome(first.decision_id, "shown")
+    service.record_outcome(first.decision_id, "completed")
+    same_session = service.request(
+        "rewarded_shop", "player-1", consent=consent, session_id="session-1"
+    )
+    assert same_session.reason == "session_cap_reached"
+    later = NOW + timedelta(hours=1)
+    second = service.request(
+        "rewarded_shop",
+        "player-1",
+        consent=consent,
+        session_id="session-2",
+        now=later,
+    )
+    assert second.eligible is True
+    service.record_outcome(second.decision_id, "shown", now=later)
+    service.record_outcome(second.decision_id, "completed", now=later)
+    third = service.request(
+        "rewarded_shop",
+        "player-1",
+        consent=consent,
+        session_id="session-3",
+        now=later + timedelta(hours=1),
+    )
+    assert third.reason == "frequency_cap_reached"
+
+
 def test_positive_interstitial_state_machine_and_kill_switch() -> None:
     service = AdService(clock=lambda: NOW)
     service.create_placement(

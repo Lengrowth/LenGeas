@@ -379,39 +379,46 @@ class SimulationSpec:
 
 @dataclass(frozen=True, slots=True)
 class StoredResult:
-    """The cached outcome bound to a specification digest."""
+    """The cached outcome bound to a specification digest and tenant scope."""
 
     spec_digest: str
     result_digest: str
     object_keys: Mapping[str, str] = field(default_factory=dict)
+    studio_id: str = ""
+    game_id: str = ""
 
     def __post_init__(self) -> None:
         _hex64(self.spec_digest, "spec_digest_invalid")
         _hex64(self.result_digest, "result_digest_invalid")
+        if bool(self.studio_id) != bool(self.game_id):
+            raise SimulationError("result_cache_scope_invalid")
 
 
 class ResultCache:
-    """Content-addressed results: repeated specs return stored output."""
+    """Content-addressed results scoped per studio/game: repeated specs reuse output."""
 
     def __init__(self) -> None:
         import threading
 
         self._lock = threading.RLock()
-        self._entries: dict[str, StoredResult] = {}
+        self._entries: dict[tuple[str, str, str], StoredResult] = {}
 
     def store(self, result: StoredResult) -> None:
+        key = (result.spec_digest, result.studio_id, result.game_id)
         with self._lock:
-            existing = self._entries.get(result.spec_digest)
+            existing = self._entries.get(key)
             if existing is not None and existing != result:
                 raise SimulationError("result_cache_conflict")
-            self._entries[result.spec_digest] = result
+            self._entries[key] = result
 
-    def lookup(self, spec: SimulationSpec) -> StoredResult | None:
+    def lookup(
+        self, spec: SimulationSpec, *, studio_id: str = "", game_id: str = ""
+    ) -> StoredResult | None:
         """Force-recompute specs are excluded from cache hits by contract."""
         if spec.force_recompute:
             return None
         with self._lock:
-            return self._entries.get(spec.digest)
+            return self._entries.get((spec.digest, studio_id, game_id))
 
     def entries(self) -> tuple[StoredResult, ...]:
         with self._lock:

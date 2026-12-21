@@ -135,6 +135,15 @@ def create_experiments_router(
     def actor_of(who: tuple[Any, Any]) -> Any:
         return who[0]
 
+    def experiment_in_scope(studio_id: str, game_id: str, experiment_id: str) -> Any:
+        try:
+            experiment = service.experiment(experiment_id)
+        except ExperimentError as error:
+            raise HTTPException(_status(str(error)), detail={"code": str(error)}) from error
+        if experiment.studio_id != studio_id or experiment.game_id != game_id:
+            raise HTTPException(404, detail={"code": "experiment_not_found"})
+        return experiment
+
     @router.post("", status_code=201)
     async def create_experiment(
         studio_id: str,
@@ -200,12 +209,7 @@ def create_experiments_router(
         who: tuple[Any, Any] = Depends(identity),
     ) -> Mapping[str, Any]:
         scope(who, studio_id, game_id)
-        try:
-            experiment = service.experiment(experiment_id)
-        except ExperimentError as error:
-            raise HTTPException(_status(str(error)), detail={"code": str(error)}) from error
-        if experiment.studio_id != studio_id or experiment.game_id != game_id:
-            raise HTTPException(404, detail={"code": "experiment_not_found"})
+        experiment = experiment_in_scope(studio_id, game_id, experiment_id)
         return _mapping(experiment.as_dict())
 
     @router.post("/{experiment_id}/start")
@@ -216,6 +220,7 @@ def create_experiments_router(
         who: tuple[Any, Any] = Depends(identity),
     ) -> Mapping[str, Any]:
         scope(who, studio_id, game_id)
+        experiment_in_scope(studio_id, game_id, experiment_id)
         try:
             return _mapping(service.start(experiment_id, actor=actor_of(who)).as_dict())
         except ExperimentError as error:
@@ -230,6 +235,7 @@ def create_experiments_router(
         who: tuple[Any, Any] = Depends(identity),
     ) -> Mapping[str, Any]:
         scope(who, studio_id, game_id)
+        experiment_in_scope(studio_id, game_id, experiment_id)
         try:
             assignment = service.assign(
                 experiment_id,
@@ -252,6 +258,7 @@ def create_experiments_router(
         who: tuple[Any, Any] = Depends(identity),
     ) -> Mapping[str, Any]:
         scope(who, studio_id, game_id)
+        experiment_in_scope(studio_id, game_id, experiment_id)
         try:
             exposure = service.record_exposure(
                 experiment_id,
@@ -272,6 +279,7 @@ def create_experiments_router(
         who: tuple[Any, Any] = Depends(identity),
     ) -> Mapping[str, Any]:
         scope(who, studio_id, game_id)
+        experiment_in_scope(studio_id, game_id, experiment_id)
         try:
             outcome = service.record_outcome(experiment_id, body.player_id, body.metric, body.value)
         except ExperimentError as error:
@@ -287,6 +295,7 @@ def create_experiments_router(
         who: tuple[Any, Any] = Depends(identity),
     ) -> Mapping[str, Any]:
         scope(who, studio_id, game_id)
+        experiment_in_scope(studio_id, game_id, experiment_id)
         try:
             breaches = service.evaluate_guardrails(experiment_id, body.metrics)
             experiment = service.experiment(experiment_id)
@@ -306,9 +315,10 @@ def create_experiments_router(
         who: tuple[Any, Any] = Depends(identity),
     ) -> Mapping[str, Any]:
         scope(who, studio_id, game_id)
+        experiment_in_scope(studio_id, game_id, experiment_id)
         try:
             return _mapping(
-                service.stop(experiment_id, actor=body.actor, reason=body.reason).as_dict()
+                service.stop(experiment_id, actor=actor_of(who), reason=body.reason).as_dict()
             )
         except ExperimentError as error:
             raise HTTPException(_status(str(error)), detail={"code": str(error)}) from error
@@ -321,6 +331,7 @@ def create_experiments_router(
         who: tuple[Any, Any] = Depends(identity),
     ) -> Mapping[str, Any]:
         scope(who, studio_id, game_id)
+        experiment_in_scope(studio_id, game_id, experiment_id)
         try:
             return _mapping(service.close(experiment_id, actor=actor_of(who)).as_dict())
         except ExperimentError as error:
@@ -335,6 +346,7 @@ def create_experiments_router(
         who: tuple[Any, Any] = Depends(identity),
     ) -> Mapping[str, Any]:
         scope(who, studio_id, game_id)
+        experiment_in_scope(studio_id, game_id, experiment_id)
         try:
             decided = service.decide(experiment_id, body.decision, actor=actor_of(who))
         except ExperimentError as error:
@@ -349,6 +361,7 @@ def create_experiments_router(
         who: tuple[Any, Any] = Depends(identity),
     ) -> Mapping[str, Any]:
         scope(who, studio_id, game_id)
+        experiment_in_scope(studio_id, game_id, experiment_id)
         try:
             return _mapping(service.analysis(experiment_id))
         except ExperimentError as error:
@@ -363,6 +376,7 @@ def create_experiments_router(
         who: tuple[Any, Any] = Depends(identity),
     ) -> Mapping[str, Any]:
         scope(who, studio_id, game_id)
+        experiment_in_scope(studio_id, game_id, experiment_id)
         try:
             changed = service.rebucket(experiment_id, body.secret_version)
         except ExperimentError as error:

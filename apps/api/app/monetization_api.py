@@ -203,6 +203,7 @@ def create_monetization_router(
                     min_interval_seconds=body.min_interval_seconds,
                     requires_consent=body.requires_consent,
                     enabled=body.enabled,
+                    studio_id=studio_id,
                 )
             )
         except AdError as error:
@@ -221,6 +222,7 @@ def create_monetization_router(
                 placement.as_dict()
                 for placement in ads.placements()
                 if placement.game_id == game_id
+                and (not placement.studio_id or placement.studio_id == studio_id)
             ]
         }
 
@@ -236,11 +238,17 @@ def create_monetization_router(
     ) -> Mapping[str, Any]:
         studio_scope(who, studio_id)
         try:
+            placement = ads.placement(placement_id)
+        except AdError as error:
+            raise HTTPException(_status(str(error)), detail={"code": str(error)}) from error
+        if placement.game_id != game_id or (
+            placement.studio_id and placement.studio_id != studio_id
+        ):
+            raise HTTPException(404, detail={"code": "ad_placement_not_found"})
+        try:
             killed = ads.kill_switch(placement_id, actor=actor_id(who), reason=body.reason)
         except AdError as error:
             raise HTTPException(_status(str(error)), detail={"code": str(error)}) from error
-        if killed.game_id != game_id:
-            raise HTTPException(404, detail={"code": "ad_placement_not_found"})
         return {"placement_id": killed.placement_id, "killed": killed.killed}
 
     @router.post("/games/{game_id}/players/{player_id}/ads/{placement_id}/request")
@@ -251,7 +259,15 @@ def create_monetization_router(
         body: AdRequestbody,
         who: tuple[Any, Any] = Depends(identity),
     ) -> Mapping[str, Any]:
-        del who, game_id
+        studio_id = str(getattr(who[0], "studio_id", ""))
+        try:
+            placement = ads.placement(placement_id)
+        except AdError as error:
+            raise HTTPException(_status(str(error)), detail={"code": str(error)}) from error
+        if placement.game_id != game_id or (
+            placement.studio_id and placement.studio_id != studio_id
+        ):
+            raise HTTPException(404, detail={"code": "ad_placement_not_found"})
         try:
             decision = ads.request(
                 placement_id,
@@ -272,7 +288,18 @@ def create_monetization_router(
         body: AdOutcomeBody,
         who: tuple[Any, Any] = Depends(identity),
     ) -> Mapping[str, Any]:
-        del who, game_id, player_id
+        studio_id = str(getattr(who[0], "studio_id", ""))
+        try:
+            decision = ads.decision(decision_id)
+            placement = ads.placement(decision.placement_id)
+        except AdError as error:
+            raise HTTPException(_status(str(error)), detail={"code": str(error)}) from error
+        if (
+            decision.game_id != game_id
+            or decision.player_id != player_id
+            or (placement.studio_id and placement.studio_id != studio_id)
+        ):
+            raise HTTPException(404, detail={"code": "ad_decision_not_found"})
         try:
             record = ads.record_outcome(decision_id, body.outcome)
         except AdError as error:
@@ -302,6 +329,7 @@ def create_monetization_router(
                     targeting=body.targeting,
                     purchase_limit=body.purchase_limit,
                     version=body.version,
+                    studio_id=studio_id,
                 )
             )
         except OfferError as error:
@@ -316,7 +344,12 @@ def create_monetization_router(
     ) -> Mapping[str, Any]:
         studio_scope(who, studio_id)
         return {
-            "offers": [offer.as_dict() for offer in offers.offers() if offer.game_id == game_id]
+            "offers": [
+                offer.as_dict()
+                for offer in offers.offers()
+                if offer.game_id == game_id
+                and (not offer.studio_id or offer.studio_id == studio_id)
+            ]
         }
 
     @router.post("/studios/{studio_id}/games/{game_id}/monetization/offers/{offer_id}/kill")
@@ -329,11 +362,15 @@ def create_monetization_router(
     ) -> Mapping[str, Any]:
         studio_scope(who, studio_id)
         try:
+            offer = offers.offer(offer_id)
+        except OfferError as error:
+            raise HTTPException(_status(str(error)), detail={"code": str(error)}) from error
+        if offer.game_id != game_id or (offer.studio_id and offer.studio_id != studio_id):
+            raise HTTPException(404, detail={"code": "offer_not_found"})
+        try:
             killed = offers.kill_switch(offer_id, actor=actor_id(who), reason=body.reason)
         except OfferError as error:
             raise HTTPException(_status(str(error)), detail={"code": str(error)}) from error
-        if killed.game_id != game_id:
-            raise HTTPException(404, detail={"code": "offer_not_found"})
         return {"offer_id": killed.offer_id, "killed": killed.killed}
 
     @router.get("/games/{game_id}/players/{player_id}/offers")
@@ -345,13 +382,13 @@ def create_monetization_router(
         account_age_days: int | None = None,
         who: tuple[Any, Any] = Depends(identity),
     ) -> Mapping[str, Any]:
-        del who
+        studio_id = str(getattr(who[0], "studio_id", ""))
         context = {
             "country": country,
             "segments": [item for item in segments.split(",") if item],
             "account_age_days": account_age_days,
         }
-        eligible = offers.eligible_offers(game_id, player_id, context=context)
+        eligible = offers.eligible_offers(game_id, player_id, context=context, studio_id=studio_id)
         return {"offers": [item.as_dict() for item in eligible]}
 
     @router.post("/games/{game_id}/players/{player_id}/offers/{offer_id}/expose")
@@ -362,7 +399,13 @@ def create_monetization_router(
         body: OfferContextBody,
         who: tuple[Any, Any] = Depends(identity),
     ) -> Mapping[str, Any]:
-        del who, game_id
+        studio_id = str(getattr(who[0], "studio_id", ""))
+        try:
+            offer = offers.offer(offer_id)
+        except OfferError as error:
+            raise HTTPException(_status(str(error)), detail={"code": str(error)}) from error
+        if offer.game_id != game_id or (offer.studio_id and offer.studio_id != studio_id):
+            raise HTTPException(404, detail={"code": "offer_not_found"})
         context = {
             "country": body.country,
             "segments": body.segments,
@@ -396,6 +439,7 @@ def create_monetization_router(
                     grant_amount=body.grant_amount,
                     subscription_period_days=body.subscription_period_days,
                     active=body.active,
+                    studio_id=studio_id,
                 )
             )
         except PurchaseError as error:
@@ -409,7 +453,9 @@ def create_monetization_router(
         who: tuple[Any, Any] = Depends(identity),
     ) -> Mapping[str, Any]:
         studio_scope(who, studio_id)
-        return {"products": [item.as_dict() for item in catalog.products(game_id)]}
+        return {
+            "products": [item.as_dict() for item in catalog.products(game_id, studio_id=studio_id)]
+        }
 
     @router.post("/games/{game_id}/players/{player_id}/purchases", status_code=201)
     async def create_pending_purchase(
@@ -441,7 +487,17 @@ def create_monetization_router(
         body: CompletePurchaseBody,
         who: tuple[Any, Any] = Depends(identity),
     ) -> Mapping[str, Any]:
-        del who, game_id, player_id
+        studio_id = str(getattr(who[0], "studio_id", ""))
+        try:
+            existing = purchases.purchase(purchase_id)
+        except PurchaseError as error:
+            raise HTTPException(_status(str(error)), detail={"code": str(error)}) from error
+        if (
+            existing.studio_id != studio_id
+            or existing.game_id != game_id
+            or existing.player_id != player_id
+        ):
+            raise HTTPException(404, detail={"code": "purchase_not_found"})
         try:
             record = purchases.complete(purchase_id, transaction_id=body.transaction_id)
         except PurchaseError as error:
@@ -560,12 +616,11 @@ def create_monetization_router(
         who: tuple[Any, Any] = Depends(identity),
     ) -> Mapping[str, Any]:
         studio_scope(who, studio_id)
-        del game_id
         try:
             record = purchases.purchase_for_provider_transaction(
                 "apple", provider_transaction_id
             ) or purchases.purchase_for_provider_transaction("google", provider_transaction_id)
-            if record is None:
+            if record is None or record.studio_id != studio_id or record.game_id != game_id:
                 raise PurchaseError("purchase_not_found")
             renewal = purchases.renew_subscription(
                 record.provider,
@@ -585,9 +640,8 @@ def create_monetization_router(
         who: tuple[Any, Any] = Depends(identity),
     ) -> Mapping[str, Any]:
         studio_scope(who, studio_id)
-        del game_id
         try:
-            expired = purchases.expire_entitlements(body.now)
+            expired = purchases.expire_entitlements(body.now, studio_id=studio_id, game_id=game_id)
         except PurchaseError as error:
             raise HTTPException(_status(str(error)), detail={"code": str(error)}) from error
         return {"expired": [item.entitlement_id for item in expired]}
@@ -599,8 +653,7 @@ def create_monetization_router(
         who: tuple[Any, Any] = Depends(identity),
     ) -> Mapping[str, Any]:
         studio_scope(who, studio_id)
-        del game_id
-        report = purchases.reconcile()
+        report = purchases.reconcile(studio_id=studio_id, game_id=game_id)
         return _mapping(report.as_dict())
 
     @router.get(
@@ -614,13 +667,14 @@ def create_monetization_router(
         who: tuple[Any, Any] = Depends(identity),
     ) -> Mapping[str, Any]:
         studio_scope(who, studio_id)
-        del game_id
         try:
             return _mapping(
                 purchases.support_view(
                     player_id,
                     support_case_id=support_case_id,
                     actor=actor_id(who),
+                    studio_id=studio_id,
+                    game_id=game_id,
                 )
             )
         except PurchaseError as error:

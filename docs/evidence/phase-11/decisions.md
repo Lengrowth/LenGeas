@@ -91,3 +91,17 @@
 - Event catalog and analytics catalog gained the `experiment` and
   `monetization` domains/events and mappings; the MSK topic retention
   contract carries the matching domains.
+- Independent review hardening: every experiment route now verifies
+  studio/game ownership; simulation run reads, cancellation, assertions,
+  and release-gate evaluation are scoped per studio/game; release-gate
+  API evidence is derived from the stored simulation result instead of
+  trusting client-supplied digests/profiles/metrics/cost; monetization
+  studio/player routes verify game/player/studio ownership before
+  mutation; ad placements, offers, and products carry optional studio
+  ownership; balance targets with an effect-size limit require a
+  digest-addressed baseline and fail closed when effect size cannot be
+  computed; dimension sample sizes use the summary count; simulation
+  result caches and run registries are scoped per studio/game; Mongo
+  simulation adapters bridge async collections for the synchronous
+  Celery runner and worker run-store writes resolve awaitables; adapter
+  contracts are covered by fake async collection tests.

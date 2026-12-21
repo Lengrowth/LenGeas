@@ -43,9 +43,8 @@ class SimulationService:
         self._checkpoint_store = checkpoint_store
         self._clock = clock or (lambda: datetime.now(UTC))
         self._lock = threading.RLock()
-        self._results: dict[str, SimulationResult] = {}
-        self._by_digest: dict[str, SimulationResult] = {}
-        self._scopes: dict[str, tuple[str, str]] = {}
+        self._results: dict[tuple[str, str, str], SimulationResult] = {}
+        self._by_digest: dict[tuple[str, str, str], SimulationResult] = {}
         self._cancelled: dict[str, str] = {}
 
     def submit(
@@ -60,7 +59,8 @@ class SimulationService:
         with self._lock:
             if spec.digest in self._cancelled:
                 raise SimulationServiceError("simulation_cancelled")
-            existing = self._results.get(spec.digest)
+            key = (studio_id, game_id, spec.digest)
+            existing = self._results.get(key)
             if existing is not None and not spec.force_recompute:
                 return existing
             result = self._runner.run(
@@ -72,23 +72,54 @@ class SimulationService:
                 behavior=behavior,
                 assertions=assertions,
             )
-            self._results[spec.digest] = result
-            self._by_digest[result.result_digest] = result
-            self._scopes[spec.digest] = (studio_id, game_id)
+            self._results[key] = result
+            self._by_digest[(studio_id, game_id, result.result_digest)] = result
             return result
 
-    def result(self, spec_digest: str) -> SimulationResult:
+    def _key_for(
+        self, spec_digest: str, studio_id: str | None, game_id: str | None
+    ) -> tuple[str, str, str]:
+        if studio_id is not None or game_id is not None:
+            if not studio_id or not game_id:
+                raise SimulationServiceError("simulation_scope_required")
+            return (studio_id, game_id, spec_digest)
+        matches = sorted(key for key in self._results if key[2] == spec_digest)
+        if not matches:
+            raise SimulationServiceError("simulation_run_not_found")
+        if len(matches) > 1:
+            raise SimulationServiceError("simulation_scope_required")
+        return matches[0]
+
+    def result(
+        self, spec_digest: str, *, studio_id: str | None = None, game_id: str | None = None
+    ) -> SimulationResult:
         with self._lock:
-            found = self._results.get(spec_digest)
+            key = self._key_for(spec_digest, studio_id, game_id)
+            found = self._results.get(key)
         if found is None:
             raise SimulationServiceError("simulation_run_not_found")
         return found
 
-    def result_by_digest(self, result_digest: str) -> SimulationResult | None:
+    def result_by_digest(
+        self, result_digest: str, *, studio_id: str | None = None, game_id: str | None = None
+    ) -> SimulationResult | None:
         with self._lock:
-            return self._by_digest.get(result_digest)
+            if studio_id is not None or game_id is not None:
+                if not studio_id or not game_id:
+                    return None
+                return self._by_digest.get((studio_id, game_id, result_digest))
+            return next(
+                (
+                    result
+                    for (_, _, digest), result in self._by_digest.items()
+                    if digest == result_digest
+                ),
+                None,
+            )
 
-    def status(self, spec_digest: str) -> dict[str, Any]:
+    def status(
+        self, spec_digest: str, *, studio_id: str | None = None, game_id: str | None = None
+    ) -> dict[str, Any]:
         with self._lock:
             if spec_digest in self._cancelled:
                 return {
@@ -96,7 +127,8 @@ class SimulationService:
                     "status": "cancelled",
                     "reason": self._cancelled[spec_digest],
                 }
-            found = self._results.get(spec_digest)
+            key = self._key_for(spec_digest, studio_id, game_id)
+            found = self._results.get(key)
         if found is None:
             raise SimulationServiceError("simulation_run_not_found")
         return {
@@ -116,17 +148,20 @@ class SimulationService:
         with self._lock:
             return tuple(
                 result
-                for spec_digest, result in self._results.items()
-                if (studio_id is None or self._scopes.get(spec_digest, ("", ""))[0] == studio_id)
-                and (game_id is None or self._scopes.get(spec_digest, ("", ""))[1] == game_id)
+                for (run_studio, run_game, _), result in self._results.items()
+                if (studio_id is None or run_studio == studio_id)
+                and (game_id is None or run_game == game_id)
             )
 
-    def scope(self, spec_digest: str) -> tuple[str, str]:
+    def scope(
+        self, spec_digest: str, *, studio_id: str | None = None, game_id: str | None = None
+    ) -> tuple[str, str]:
         with self._lock:
-            found = self._scopes.get(spec_digest)
+            key = self._key_for(spec_digest, studio_id, game_id)
+            found = self._results.get(key)
         if found is None:
             raise SimulationServiceError("simulation_run_not_found")
-        return found
+        return key[0], key[1]
 
     def cancel(self, spec_digest: str, reason: str) -> dict[str, Any]:
         if not reason:
@@ -142,11 +177,16 @@ class SimulationService:
         *,
         baseline_result_digest: str | None = None,
         approval_comments: Mapping[str, str] | None = None,
+        studio_id: str | None = None,
+        game_id: str | None = None,
     ) -> AssertionReport:
-        result = self.result(spec_digest)
+        result = self.result(spec_digest, studio_id=studio_id, game_id=game_id)
+        run_studio, run_game = self.scope(spec_digest, studio_id=studio_id, game_id=game_id)
         baseline: BaselineResult | None = None
         if baseline_result_digest is not None:
-            baseline_result = self.result_by_digest(baseline_result_digest)
+            baseline_result = self.result_by_digest(
+                baseline_result_digest, studio_id=run_studio, game_id=run_game
+            )
             if baseline_result is None:
                 raise SimulationServiceError("baseline_result_not_found")
             baseline = BaselineResult(baseline_result.result_digest, baseline_result.aggregate)

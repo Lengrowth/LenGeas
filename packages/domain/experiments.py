@@ -62,7 +62,7 @@ def _actor_kind(actor: Any) -> str:
     if kind is not None:
         value = getattr(kind, "value", kind)
         return str(value)
-    return "account"
+    return "unknown"
 
 
 def _actor_id(actor: Any) -> str:
@@ -740,6 +740,8 @@ class ExperimentService:
         """Recompute unexposed assignments under a rotated key; exposed stay locked."""
         with self._lock:
             experiment = self.experiment(experiment_id)
+            if experiment.status != "running":
+                raise ExperimentError("experiment_transition_invalid")
             secret = self._secrets.secret(secret_version)
             changed = 0
             for key, assignment in list(self._assignments.items()):
@@ -795,8 +797,16 @@ class ExperimentService:
             if existing is not None:
                 return existing
             clock = _aware(now or self.now(), "experiment_time_invalid")
-            late = clock > experiment.end_at or clock > assignment.assigned_at + timedelta(
-                seconds=experiment.exposure_window_seconds
+            stopped_at = experiment.stopped_at or experiment.closed_at
+            late = (
+                clock > experiment.end_at
+                or clock
+                > assignment.assigned_at + timedelta(seconds=experiment.exposure_window_seconds)
+                or (
+                    experiment.status in {"stopped", "closed", "decided"}
+                    and stopped_at is not None
+                    and clock > stopped_at
+                )
             )
             exposure = Exposure(
                 experiment_id,

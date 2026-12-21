@@ -13,6 +13,10 @@ from packages.domain.release_gate import ReleaseReport
 def _as_mapping(value: Any) -> dict[str, Any]:
     if isinstance(value, Mapping):
         return {str(key): item for key, item in value.items()}
+    if hasattr(value, "as_dict") and callable(value.as_dict):
+        data = value.as_dict()
+        if isinstance(data, Mapping):
+            return {str(key): item for key, item in data.items()}
     if hasattr(value, "manifest") and callable(value.manifest):
         return {str(key): item for key, item in value.manifest().items()}
     return {}

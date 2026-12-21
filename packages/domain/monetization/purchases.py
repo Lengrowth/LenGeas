@@ -67,12 +67,15 @@ class Product:
     grant_amount: int = 0
     subscription_period_days: int | None = None
     active: bool = True
+    studio_id: str = ""
 
     def __post_init__(self) -> None:
         if not self.product_id or len(self.product_id) > 128:
             raise PurchaseError("product_id_invalid")
         if not self.game_id or not self.name:
             raise PurchaseError("product_scope_required")
+        if len(self.studio_id) > 128:
+            raise PurchaseError("product_studio_id_invalid")
         if self.kind not in PRODUCT_KINDS:
             raise PurchaseError("product_kind_invalid")
         if isinstance(self.price_amount, bool) or self.price_amount < 0:
@@ -104,6 +107,7 @@ class Product:
     def as_dict(self) -> dict[str, Any]:
         return {
             "product_id": self.product_id,
+            "studio_id": self.studio_id,
             "game_id": self.game_id,
             "name": self.name,
             "kind": self.kind,
@@ -152,12 +156,15 @@ class ProductCatalog:
                     return product
         raise PurchaseError("product_not_found")
 
-    def products(self, game_id: str | None = None) -> tuple[Product, ...]:
+    def products(
+        self, game_id: str | None = None, *, studio_id: str | None = None
+    ) -> tuple[Product, ...]:
         with self._lock:
             return tuple(
                 product
                 for product in self._products.values()
-                if game_id is None or product.game_id == game_id
+                if (game_id is None or product.game_id == game_id)
+                and (studio_id is None or not product.studio_id or product.studio_id == studio_id)
             )
 
 
@@ -390,6 +397,8 @@ class PurchaseService:
             raise PurchaseError("product_inactive")
         if product.game_id != game_id:
             raise PurchaseError("product_game_mismatch")
+        if product.studio_id and product.studio_id != studio_id:
+            raise PurchaseError("product_scope_mismatch")
         identity = (studio_id, game_id, player_id, provider, idempotency_key)
         with self._lock:
             existing_id = self._by_idempotency.get(identity)
@@ -447,6 +456,8 @@ class PurchaseService:
     ) -> PurchaseRecord:
         record = self.purchase(purchase_id)
         if record.status == "completed":
+            if transaction_id != record.provider_transaction_id:
+                raise PurchaseError("provider_transaction_conflict")
             return record
         if record.status != "pending":
             raise PurchaseError("purchase_not_pending")
@@ -496,6 +507,8 @@ class PurchaseService:
             raise PurchaseError("product_inactive")
         if product.game_id != purchase.game_id:
             raise PurchaseError("product_game_mismatch")
+        if product.studio_id and product.studio_id != purchase.studio_id:
+            raise PurchaseError("product_scope_mismatch")
         with self._lock:
             existing_id = self._by_provider.get(
                 (purchase.provider, purchase.provider_transaction_id)
@@ -524,6 +537,11 @@ class PurchaseService:
                 existing = self._purchases[existing_id]
                 if existing.product_id != product.product_id:
                     raise PurchaseError("purchase_idempotency_conflict")
+                if (
+                    existing.status == "completed"
+                    and existing.provider_transaction_id != purchase.provider_transaction_id
+                ):
+                    raise PurchaseError("provider_transaction_conflict")
                 return self._complete_record(existing, purchase, now=now)
             clock = _aware(now or self.now(), "purchase_time_invalid")
             record = PurchaseRecord(
@@ -571,11 +589,7 @@ class PurchaseService:
             else replace(verified, product_id=product.product_id)
         )
         with self._lock:
-            existing_id = (
-                self._by_provider.get((record.provider, record.provider_transaction_id))
-                if record.provider_transaction_id
-                else None
-            )
+            existing_id = self._by_provider.get((record.provider, verified.provider_transaction_id))
             if existing_id is not None and existing_id != record.purchase_id:
                 raise PurchaseError("provider_transaction_conflict")
             try:
@@ -832,6 +846,7 @@ class PurchaseService:
             )
             self._renewals.append(renewal)
             self._renewal_keys[key] = renewal
+            self._expired_notified.discard(entitlement.entitlement_id)
             self._emit(
                 "monetization.subscription_renewed.v1",
                 record,
@@ -849,9 +864,15 @@ class PurchaseService:
             )
             return renewal
 
-    def expire_entitlements(self, now: datetime | None = None) -> tuple[Entitlement, ...]:
+    def expire_entitlements(
+        self,
+        now: datetime | None = None,
+        *,
+        studio_id: str | None = None,
+        game_id: str | None = None,
+    ) -> tuple[Entitlement, ...]:
         clock = _aware(now or self.now(), "purchase_time_invalid")
-        expired = self._entitlements.expire_due(clock)
+        expired = self._entitlements.expire_due(clock, studio_id=studio_id, game_id=game_id)
         for entitlement in expired:
             with self._lock:
                 if entitlement.entitlement_id in self._expired_notified:
@@ -884,6 +905,16 @@ class PurchaseService:
         now: datetime | None = None,
     ) -> bool:
         """Accept one provider webhook idempotently and apply a revocation when named."""
+        if outcome is not None:
+            if not event.transaction_id:
+                raise PurchaseError("purchase_transaction_required")
+            purchase_id = self._by_provider.get((event.provider, event.transaction_id))
+            if purchase_id is None:
+                raise PurchaseError("purchase_not_found")
+            target_status = "refunded" if outcome == "refund" else "chargeback"
+            status = self._purchases[purchase_id].status
+            if status not in {"completed", target_status}:
+                raise PurchaseError("purchase_not_completed")
         try:
             accepted = self._entitlements.accept_webhook(
                 event.provider, event.event_id, event.payload_digest
@@ -911,20 +942,39 @@ class PurchaseService:
                 )
         return True
 
-    def reconcile(self, *, now: datetime | None = None) -> PurchaseReconciliationReport:
+    def reconcile(
+        self,
+        *,
+        now: datetime | None = None,
+        studio_id: str | None = None,
+        game_id: str | None = None,
+    ) -> PurchaseReconciliationReport:
         clock = _aware(now or self.now(), "purchase_time_invalid")
         findings: list[dict[str, Any]] = []
         with self._lock:
-            purchases = tuple(self._purchases.values())
-            debts = tuple(self._debts)
+            purchases = tuple(
+                record
+                for record in self._purchases.values()
+                if (studio_id is None or record.studio_id == studio_id)
+                and (game_id is None or record.game_id == game_id)
+            )
+            purchase_ids = {record.purchase_id for record in purchases}
+            debts = tuple(debt for debt in self._debts if debt["purchase_id"] in purchase_ids)
             ledger_transactions = (
-                {item.transaction_id: item for item in self._ledger.transactions()}
+                {
+                    item.transaction_id: item
+                    for item in self._ledger.transactions()
+                    if (studio_id is None or item.studio_id == studio_id)
+                    and (game_id is None or item.game_id == game_id)
+                }
                 if self._ledger is not None
                 else {}
             )
             entitlements = {
                 (item.provider, item.provider_transaction_id): item
                 for item in self._entitlements.all_entitlements()
+                if (studio_id is None or item.studio_id == studio_id)
+                and (game_id is None or item.game_id == game_id)
             }
             provider_counts: dict[tuple[str, str], int] = {}
             for record in purchases:
@@ -1064,15 +1114,21 @@ class PurchaseService:
         *,
         support_case_id: str,
         actor: str,
+        studio_id: str | None = None,
+        game_id: str | None = None,
     ) -> dict[str, Any]:
         if not support_case_id or not actor:
             raise PurchaseError("support_case_required")
         with self._lock:
-            purchases = [
-                record.as_dict()
+            scoped_purchases = [
+                record
                 for record in self._purchases.values()
                 if record.player_id == player_id
+                and (studio_id is None or record.studio_id == studio_id)
+                and (game_id is None or record.game_id == game_id)
             ]
+            scoped_purchase_ids = {record.purchase_id for record in scoped_purchases}
+            purchases = [record.as_dict() for record in scoped_purchases]
             entitlements = [
                 {
                     "entitlement_id": item.entitlement_id,
@@ -1086,6 +1142,8 @@ class PurchaseService:
                 }
                 for item in self._entitlements.all_entitlements()
                 if item.player_id == player_id
+                and (studio_id is None or item.studio_id == studio_id)
+                and (game_id is None or item.game_id == game_id)
             ]
             ledger = (
                 [
@@ -1105,12 +1163,27 @@ class PurchaseService:
                     }
                     for item in self._ledger.transactions()
                     if item.player_id == player_id
+                    and (studio_id is None or item.studio_id == studio_id)
+                    and (game_id is None or item.game_id == game_id)
                 ]
                 if self._ledger is not None
                 else []
             )
-            debts = [dict(item) for item in self._debts if item["player_id"] == player_id]
-            audit = [dict(item) for item in self._audit_entries if item.get("support_case_id")]
+            debts = [
+                dict(item)
+                for item in self._debts
+                if item["player_id"] == player_id and item["purchase_id"] in scoped_purchase_ids
+            ]
+            audit = [
+                dict(item)
+                for item in self._audit_entries
+                if item.get("purchase_id") in scoped_purchase_ids
+                or (
+                    item.get("support_case_id") == support_case_id
+                    and isinstance(item.get("detail"), Mapping)
+                    and item["detail"].get("player_id") == player_id
+                )
+            ]
         access_id = new_uuid7()
         self._audit(
             "support_access",

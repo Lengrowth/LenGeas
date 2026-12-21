@@ -310,6 +310,64 @@ def test_failure_reconciliation_detects_orphan_entitlement_and_bad_state() -> No
     assert report.as_dict()["findings"]
 
 
+def test_failure_duplicate_provider_transaction_across_purchases_and_idempotency() -> None:
+    service, _, _, ledger, verifier = build()
+    verifier.register(verified("txn-dup"))
+    first = service.pending_purchase(
+        studio_id="studio-1",
+        game_id="game_1",
+        player_id="player-1",
+        product_id="coins_pack",
+        provider="apple",
+        idempotency_key="dup-idem-1",
+    )
+    second = service.pending_purchase(
+        studio_id="studio-1",
+        game_id="game_1",
+        player_id="player-1",
+        product_id="coins_pack",
+        provider="apple",
+        idempotency_key="dup-idem-2",
+    )
+    completed = service.complete(first.purchase_id, transaction_id="txn-dup")
+    with pytest.raises(PurchaseError, match="provider_transaction_conflict"):
+        service.complete(second.purchase_id, transaction_id="txn-dup")
+    assert service.purchase(second.purchase_id).status == "pending"
+    with pytest.raises(PurchaseError, match="provider_transaction_conflict"):
+        service.complete(first.purchase_id, transaction_id="txn-other")
+    assert ledger.balance("player:player-1:coins", "coins") == 100
+    assert completed.status == "completed"
+    service.process_verified(verified("txn-dup-2"), idempotency_key="idem-reuse")
+    with pytest.raises(PurchaseError, match="provider_transaction_conflict"):
+        service.process_verified(verified("txn-dup-3"), idempotency_key="idem-reuse")
+    assert ledger.balance("player:player-1:coins", "coins") == 200
+
+
+def test_positive_subscription_expiry_after_renewal_emits_again() -> None:
+    service, _, _, _, _ = build()
+    first_expiry = NOW + timedelta(days=30)
+    service.process_verified(
+        verified("sub-renew-expiry", product_id="vip_monthly", expires_at=first_expiry),
+        idempotency_key="sub-renew-expiry-idem",
+    )
+    assert len(service.expire_entitlements(first_expiry + timedelta(seconds=1))) == 1
+    renewed_expiry = first_expiry + timedelta(days=30)
+    service.renew_subscription(
+        "apple",
+        "sub-renew-expiry",
+        renewal_transaction_id="sub-renew-expiry-2",
+        expires_at=renewed_expiry,
+        now=first_expiry + timedelta(hours=1),
+    )
+    assert len(service.expire_entitlements(renewed_expiry + timedelta(seconds=1))) == 1
+    expired_events = [
+        event
+        for event in service.events()
+        if event["type"] == "monetization.subscription_expired.v1"
+    ]
+    assert len(expired_events) == 2
+
+
 def test_negative_purchase_validation_fails_closed() -> None:
     with pytest.raises(PurchaseError, match="product_kind_invalid"):
         Product("x", "game_1", "X", "loot_box", 1, "USD")

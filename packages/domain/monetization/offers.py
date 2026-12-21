@@ -61,12 +61,15 @@ class Offer:
     killed: bool = False
     purchase_limit: int | None = None
     version: int = 1
+    studio_id: str = ""
 
     def __post_init__(self) -> None:
         if not self.offer_id or len(self.offer_id) > 128:
             raise OfferError("offer_id_invalid")
         if not self.game_id or not self.name:
             raise OfferError("offer_scope_required")
+        if len(self.studio_id) > 128:
+            raise OfferError("offer_studio_id_invalid")
         if (
             not self.product_ids
             or len(self.product_ids) > 50
@@ -141,6 +144,7 @@ class Offer:
     def as_dict(self) -> dict[str, Any]:
         return {
             "offer_id": self.offer_id,
+            "studio_id": self.studio_id,
             "game_id": self.game_id,
             "name": self.name,
             "product_ids": list(self.product_ids),
@@ -367,12 +371,18 @@ class OfferService:
         *,
         context: Mapping[str, Any],
         now: datetime | None = None,
+        studio_id: str | None = None,
     ) -> tuple[OfferEligibility, ...]:
         clock = _aware(now or self.now(), "offer_time_invalid")
         with self._lock:
             found: list[OfferEligibility] = []
             for offer in sorted(
-                (item for item in self._offers.values() if item.game_id == game_id),
+                (
+                    item
+                    for item in self._offers.values()
+                    if item.game_id == game_id
+                    and (studio_id is None or not item.studio_id or item.studio_id == studio_id)
+                ),
                 key=lambda item: item.offer_id,
             ):
                 if offer.killed or not offer.enabled:

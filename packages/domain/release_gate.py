@@ -543,7 +543,7 @@ def monetization_safety_from_services(
     reconciliation_ok = False
     if purchases is not None:
         try:
-            reconciliation_ok = bool(purchases.reconcile().ok)
+            reconciliation_ok = bool(purchases.reconcile(game_id=game_id).ok)
         except Exception:
             reconciliation_ok = False
     if not reconciliation_ok:

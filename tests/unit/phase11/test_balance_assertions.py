@@ -226,6 +226,72 @@ def test_failure_effect_size_limit_is_enforced() -> None:
     assert result.effect_size is not None
 
 
+def test_failure_effect_size_limit_requires_baseline_and_effect() -> None:
+    with pytest.raises(BalanceAssertionError, match="assertion_baseline_required"):
+        BalanceTarget(
+            "effect_only",
+            "resource_faucet",
+            effect_size_limit=Decimal("0.5"),
+        )
+    data, digest = aggregate()
+    baseline_data = {
+        **data,
+        "overall": {
+            **data["overall"],  # type: ignore[arg-type]
+            "resource_faucet": "100",
+        },
+    }
+    baseline = BaselineResult(digest, baseline_data)
+    target = BalanceTarget(
+        "effect_unavailable",
+        "resource_faucet",
+        baseline_result_digest=digest,
+        effect_size_limit=Decimal("0.5"),
+    )
+    result = evaluate_assertion(target, data, baseline=baseline)
+    assert result.status == "fail"
+    assert result.code == "effect_size_unavailable"
+    assert result.publication_blocking is True
+
+
+def test_failure_dimension_sample_size_uses_summary_count() -> None:
+    aggregate_data = {
+        "sample_count": 10,
+        "overall": {
+            "sample_count": 10,
+            "milestone_percentiles": {
+                "first_prestige": {
+                    "count": 2,
+                    "mean": "5",
+                    "stddev": "1",
+                    "p50": "5",
+                    "p90": "5",
+                    "p95": "5",
+                    "p99": "5",
+                    "min": "4",
+                    "max": "6",
+                    "sum": "10",
+                }
+            },
+        },
+        "cohorts": {},
+    }
+    result = evaluate_assertion(
+        BalanceTarget(
+            "prestige_sample",
+            "milestone_percentiles",
+            dimension="first_prestige",
+            percentile="p50",
+            min_sample_size=5,
+            min_value=Decimal(0),
+        ),
+        aggregate_data,
+    )
+    assert result.sample_size == 2
+    assert result.status == "fail"
+    assert result.code == "insufficient_sample"
+
+
 def test_negative_targets_and_parser_fail_closed() -> None:
     with pytest.raises(BalanceAssertionError, match="assertion_metric_not_registered"):
         BalanceTarget("x", "fun_factor", min_value=1)

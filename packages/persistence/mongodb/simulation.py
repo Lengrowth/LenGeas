@@ -2,10 +2,28 @@
 
 from __future__ import annotations
 
-from typing import Any
+import asyncio
+import inspect
+from collections.abc import Coroutine
+from typing import Any, cast
 
 from packages.simulation.metrics import SampleOutcome
 from packages.simulation.runner import SimulationCheckpoint
+
+
+def _resolve(value: Any) -> Any:
+    """Resolve an async collection call from the synchronous Celery runner."""
+    if not inspect.isawaitable(value):
+        return value
+    if not inspect.iscoroutine(value):
+        raise RuntimeError("mongo_awaitable_unsupported")
+    coroutine = cast(Coroutine[Any, Any, Any], value)
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        return asyncio.run(coroutine)
+    coroutine.close()
+    raise RuntimeError("mongo_async_context_required")
 
 
 class MongoSimulationCheckpointStore:
@@ -27,11 +45,8 @@ class MongoSimulationCheckpointStore:
             [("spec_digest", 1), ("sample_key", 1)], unique=True, name="uq_simulation_sample"
         )
 
-    def load(self, spec_digest: str) -> SimulationCheckpoint | None:
-        raise RuntimeError("mongo_async_required")
-
-    async def load_async(self, spec_digest: str) -> SimulationCheckpoint | None:
-        document = await self.checkpoints.find_one({"spec_digest": spec_digest})
+    @staticmethod
+    def _parse(document: dict[str, Any] | None) -> SimulationCheckpoint | None:
         if document is None:
             return None
         outcomes = tuple(
@@ -53,6 +68,30 @@ class MongoSimulationCheckpointStore:
             outcomes,
         )
 
+    def load(self, spec_digest: str) -> SimulationCheckpoint | None:
+        document = _resolve(self.checkpoints.find_one({"spec_digest": spec_digest}))
+        return self._parse(document)
+
+    async def load_async(self, spec_digest: str) -> SimulationCheckpoint | None:
+        document = await self.checkpoints.find_one({"spec_digest": spec_digest})
+        return self._parse(document)
+
+    def save(self, checkpoint: SimulationCheckpoint) -> None:
+        _resolve(
+            self.checkpoints.update_one(
+                {"spec_digest": checkpoint.spec_digest},
+                {
+                    "$set": {
+                        "spec_digest": checkpoint.spec_digest,
+                        "completed_keys": list(checkpoint.completed_keys),
+                        "outcomes": [outcome.as_dict() for outcome in checkpoint.outcomes],
+                        "completed": checkpoint.completed,
+                    }
+                },
+                upsert=True,
+            )
+        )
+
     async def save_async(self, checkpoint: SimulationCheckpoint) -> None:
         await self.checkpoints.update_one(
             {"spec_digest": checkpoint.spec_digest},
@@ -71,6 +110,13 @@ class MongoSimulationCheckpointStore:
         await self.runs.update_one(
             {"spec_digest": manifest["spec_digest"]},
             {"$set": dict(manifest)},
+            upsert=True,
+        )
+
+    async def cancel_run(self, spec_digest: str, reason: str) -> None:
+        await self.runs.update_one(
+            {"spec_digest": spec_digest},
+            {"$set": {"spec_digest": spec_digest, "status": "cancelled", "reason": reason}},
             upsert=True,
         )
 

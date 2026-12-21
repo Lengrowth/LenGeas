@@ -185,6 +185,19 @@ def test_failure_late_exposure_is_flagged() -> None:
     assert analysis["valid"] is False
 
 
+def test_failure_exposure_after_stop_is_late_and_rebucket_requires_running() -> None:
+    service, _, clock = make_service()
+    experiment = service.create(make_experiment())
+    service.start(experiment.experiment_id, actor=OWNER)
+    service.assign(experiment.experiment_id, "player-1")
+    service.stop(experiment.experiment_id, actor=OWNER, reason="manual stop")
+    clock["now"] = NOW + timedelta(minutes=1)
+    exposure = service.record_exposure(experiment.experiment_id, "player-1")
+    assert exposure.late is True
+    with pytest.raises(ExperimentError, match="experiment_transition_invalid"):
+        service.rebucket(experiment.experiment_id, 1)
+
+
 def test_positive_key_rotation_and_rebucket_keep_exposed_players_locked() -> None:
     service, secrets, _ = make_service()
     experiment = service.create(make_experiment())
@@ -272,6 +285,8 @@ def test_positive_stop_close_and_owner_decision_state_machine() -> None:
     assert closed.status == "closed"
     with pytest.raises(ExperimentError, match="experiment_decision_requires_owner"):
         service.decide(experiment.experiment_id, {"decision": "ship"}, actor=AI)
+    with pytest.raises(ExperimentError, match="experiment_decision_requires_owner"):
+        service.decide(experiment.experiment_id, {"decision": "ship"}, actor="owner-1")
     with pytest.raises(ExperimentError, match="experiment_decision_invalid"):
         service.decide(experiment.experiment_id, {"decision": "launch"}, actor=OWNER)
     decided = service.decide(

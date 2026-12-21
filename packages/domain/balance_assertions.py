@@ -117,6 +117,8 @@ class BalanceTarget:
             raise BalanceAssertionError("assertion_range_invalid")
         if self.effect_size_limit is not None and self.effect_size_limit < 0:
             raise BalanceAssertionError("assertion_effect_limit_invalid")
+        if self.effect_size_limit is not None and self.baseline_result_digest is None:
+            raise BalanceAssertionError("assertion_baseline_required")
         if self.baseline_result_digest is not None and (
             len(self.baseline_result_digest) != 64
             or any(c not in "0123456789abcdef" for c in self.baseline_result_digest)
@@ -280,6 +282,9 @@ def _extract_observed(
         cohorts = aggregate.get("cohorts")
         section = cohorts.get(cohort) if isinstance(cohorts, Mapping) else None
         sample_size = int(section.get("sample_count", 0)) if isinstance(section, Mapping) else 0
+    summary_count = summary.get("count")
+    if isinstance(summary_count, int) and not isinstance(summary_count, bool):
+        sample_size = max(0, summary_count)
     if "rate" in summary and percentile not in summary:
         raw = summary["rate"]
     elif percentile in summary:
@@ -421,14 +426,15 @@ def evaluate_assertion(
                 effect, relative = _effect_sizes(
                     observed, summary, baseline_observed, baseline_summary
                 )
-                if (
-                    target.effect_size_limit is not None
-                    and effect is not None
-                    and abs(Decimal(effect)) > target.effect_size_limit
-                ):
-                    status = "fail" if target.severity == "blocking" else "warn"
-                    code = "effect_size_exceeded"
-                    message = f"Effect size {effect} exceeds limit {target.effect_size_limit}."
+                if target.effect_size_limit is not None:
+                    if effect is None:
+                        status = "fail" if target.severity == "blocking" else "warn"
+                        code = "effect_size_unavailable"
+                        message = "Effect size could not be computed for the effect-size limit."
+                    elif abs(Decimal(effect)) > target.effect_size_limit:
+                        status = "fail" if target.severity == "blocking" else "warn"
+                        code = "effect_size_exceeded"
+                        message = f"Effect size {effect} exceeds limit {target.effect_size_limit}."
     blocking = status == "fail" or (status == "warn" and not approval_comment)
     interval = (
         _confidence_interval(observed, summary, sample_size) if observed is not None else None
@@ -510,6 +516,10 @@ def parse_balance_targets(items: Sequence[Mapping[str, Any]]) -> tuple[BalanceTa
                     description=str(item.get("description", "")),
                 )
             )
+        except BalanceAssertionError:
+            raise
         except KeyError as error:
             raise BalanceAssertionError("assertion_field_missing") from error
+        except (TypeError, ValueError) as error:
+            raise BalanceAssertionError("assertion_field_invalid") from error
     return tuple(targets)

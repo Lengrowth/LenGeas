@@ -108,6 +108,19 @@ def test_positive_simulation_service_registry_assertions_and_cancel() -> None:
     other.cancel(pinned.digest, "cancelled")
     with pytest.raises(SimulationServiceError, match="simulation_cancelled"):
         other.submit(pinned, studio_id="studio-1", game_id="game_1")
+    scoped = SimulationService(clock=lambda: NOW)
+    first = scoped.submit(pinned, studio_id="studio-1", game_id="game_1")
+    second = scoped.submit(pinned, studio_id="studio-2", game_id="game_2")
+    assert first is not second
+    assert second.artifacts["aggregate"]["spec_key"].startswith("studio-2/game_2/")
+    assert scoped.runs(studio_id="studio-1") == (first,)
+    assert scoped.runs(studio_id="studio-2") == (second,)
+    assert scoped.scope(pinned.digest, studio_id="studio-2", game_id="game_2") == (
+        "studio-2",
+        "game_2",
+    )
+    with pytest.raises(SimulationServiceError, match="simulation_run_not_found"):
+        scoped.result(pinned.digest, studio_id="studio-1", game_id="game_2")
 
 
 def test_positive_studio_view_models_cover_phase11_surfaces() -> None:
@@ -121,7 +134,9 @@ def test_positive_studio_view_models_cover_phase11_surfaces() -> None:
     assert len(run_view["artifacts"]) == len(ARTIFACT_KINDS)
     assert run_view["artifacts"][0]["digest"]
     assert run_view["cost_usd"] is not None
-    assert "aggregate" in run_view
+    assert run_view["cached"] is False
+    assert run_view["aggregate"]["sample_count"] == 11
+    assert run_view["sampled_trace"]
     report = service.evaluate_assertions(
         pinned.digest,
         (BalanceTarget("sessions", "session_count", min_value=1),),

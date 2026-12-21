@@ -2,12 +2,34 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping
-from typing import Any
+import asyncio
+import inspect
+from collections.abc import Callable, Coroutine, Mapping
+from typing import Any, cast
 
 from apps.workers.celery_app import celery_app
 
 _composition: dict[str, Any] = {}
+
+
+def _resolve_store_call(value: Any) -> Any:
+    if not inspect.isawaitable(value):
+        return value
+    if not inspect.iscoroutine(value):
+        raise RuntimeError("simulation_store_awaitable_unsupported")
+    coroutine = cast(Coroutine[Any, Any, Any], value)
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        return asyncio.run(coroutine)
+    coroutine.close()
+    raise RuntimeError("simulation_store_async_context_required")
+
+
+def _save_run(run_store: Any, manifest: dict[str, Any]) -> None:
+    if run_store is None or not hasattr(run_store, "save_run"):
+        return
+    _resolve_store_call(run_store.save_run(manifest))
 
 
 def configure_simulation(
@@ -69,9 +91,7 @@ def start_run(
             raise
         return {"spec_digest": spec_digest, "status": "interrupted"}
     manifest: dict[str, Any] = dict(result.manifest())
-    run_store = composition.get("run_store")
-    if run_store is not None and hasattr(run_store, "save_run"):
-        run_store.save_run(manifest)
+    _save_run(composition.get("run_store"), manifest)
     return manifest
 
 
@@ -152,9 +172,7 @@ def aggregate_run(
         artifact_store=composition["artifact_store"],
     )
     manifest: dict[str, Any] = dict(result.manifest())
-    run_store = composition.get("run_store")
-    if run_store is not None and hasattr(run_store, "save_run"):
-        run_store.save_run(manifest)
+    _save_run(composition.get("run_store"), manifest)
     return manifest
 
 
@@ -169,7 +187,10 @@ def aggregate_run(
 def cancel_run(self: Any, spec_digest: str, reason: str) -> dict[str, Any]:
     """Cancel a queued/running run by marking its operation terminal."""
     del self
-    _require()
+    composition = _require()
+    run_store = composition.get("run_store")
+    if run_store is not None and hasattr(run_store, "cancel_run"):
+        _resolve_store_call(run_store.cancel_run(spec_digest, reason))
     return {"spec_digest": spec_digest, "status": "cancelled", "reason": reason}
 
 

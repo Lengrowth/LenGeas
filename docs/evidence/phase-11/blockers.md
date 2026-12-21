@@ -32,13 +32,21 @@ acceptance is recorded.
   Compose stack.
 - **MongoDB transactions:** the workstation has no MongoDB/Docker; the
   Mongo simulation/experiment/monetization adapters expose documented
-  collections and `ensure_indexes`, while functional suites use the
-  in-memory adapters. Hosted qualification exercises the Compose stack.
+  collections and `ensure_indexes`. Adapter index, serialization, and
+  worker-wiring contracts are covered by unit tests with fake async
+  collections; real MongoDB transaction behavior for these new
+  collections was not exercised locally and has no Phase 11-specific
+  Mongo integration test. Functional suites use the in-memory adapters.
+  Production composition must inject durable repositories and validate
+  the new collections against Mongo before activation.
 - **Hosted qualification:** the phase-11 qualification workflow ran
   successfully (run 50728003143 on commit e44605f); both the
   simulation-domain and full-regression jobs passed with the Compose
-  dependency stack and Terraform validation. Live production simulation
-  ECS capacity and provider sandboxes remain unavailable under ADR-0011.
+  dependency stack and Terraform validation. The independent review
+  corrections were verified locally on the review commit; the hosted
+  workflow was not re-dispatched from the workstation. Live production
+  simulation ECS capacity and provider sandboxes remain unavailable
+  under ADR-0011.
 - **Grafana/Prometheus live dashboards:** the simulation, experiment,
   and monetization dashboard and alert definitions are checked in as
   JSON and apply only with the production observability stack under the

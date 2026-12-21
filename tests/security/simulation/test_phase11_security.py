@@ -47,6 +47,7 @@ from packages.domain.release_gate import (
 )
 from packages.domain.simulation_spec import (
     ARTIFACT_KINDS,
+    PROFILE_KINDS,
     REQUIRED_METRICS,
     AdBehavior,
     NetworkBehavior,
@@ -135,6 +136,67 @@ def test_security_simulation_api_tenant_scope_and_fail_closed_auth() -> None:
     assert cross.json()["detail"]["code"] == "studio_scope_mismatch"
     other_game = client.get(f"/api/v1/studios/studio-1/games/game_2/simulations/runs/{spec_digest}")
     assert other_game.status_code == 404
+    cross_cancel = client.post(
+        f"/api/v1/studios/studio-1/games/game_2/simulations/runs/{spec_digest}/cancel",
+        json={"reason": "cross-game"},
+    )
+    assert cross_cancel.status_code == 404
+    still_completed = client.get(
+        f"/api/v1/studios/studio-1/games/game_1/simulations/runs/{spec_digest}"
+    )
+    assert still_completed.json()["status"] == "completed"
+    run = created.json()
+    artifact_digests = {item["kind"]: item["digest"] for item in run["artifacts"]}
+    release_body = {
+        "simulation": {
+            "spec_digest": spec_digest,
+            "result_digest": run["result_digest"],
+            "repeated_digests_match": True,
+            "artifact_digests": artifact_digests,
+            "profiles": list(PROFILE_KINDS),
+            "metrics": list(REQUIRED_METRICS),
+            "cost_usd": "0",
+            "cost_budget_usd": "5",
+        },
+        "targets": [{"assertion_id": "sessions", "metric": "session_count", "min_value": "1"}],
+        "experiment_compatibility": {},
+        "monetization_safety": {
+            "ads_policy_passed": True,
+            "offers_policy_passed": True,
+            "kill_switches_ready": True,
+            "purchase_reconciliation_ok": True,
+        },
+        "data_quality": {"valid": True},
+    }
+    passed = client.post(
+        "/api/v1/studios/studio-1/games/game_1/release-gate/evaluate",
+        json=release_body,
+    )
+    assert passed.status_code == 200
+    assert passed.json()["passed"] is True
+    forged_result = {
+        **release_body,
+        "simulation": {**release_body["simulation"], "result_digest": "0" * 64},
+    }
+    mismatch = client.post(
+        "/api/v1/studios/studio-1/games/game_1/release-gate/evaluate",
+        json=forged_result,
+    )
+    assert mismatch.status_code == 422
+    assert mismatch.json()["detail"]["code"] == "release_gate_result_mismatch"
+    forged_artifacts = {
+        **release_body,
+        "simulation": {
+            **release_body["simulation"],
+            "artifact_digests": {kind: "0" * 64 for kind in ARTIFACT_KINDS},
+        },
+    }
+    tampered = client.post(
+        "/api/v1/studios/studio-1/games/game_1/release-gate/evaluate",
+        json=forged_artifacts,
+    )
+    assert tampered.status_code == 422
+    assert tampered.json()["detail"]["code"] == "release_gate_artifact_mismatch"
     assert (
         TestClient(failing)
         .get("/api/v1/studios/studio-1/games/game_1/simulations/runs")
@@ -204,6 +266,21 @@ def test_security_experiment_agent_cannot_decide_and_layers_are_exclusive() -> N
     )
     assert denied.status_code == 409
     assert denied.json()["detail"]["code"] == "experiment_decision_requires_owner"
+    other_studio_app = FastAPI()
+    other_studio_app.include_router(
+        create_experiments_router(service, make_trusted(Principal(studio_id="studio-2")))
+    )
+    other_game = TestClient(api_app).get(
+        "/api/v1/studios/studio-1/games/game_2/experiments/exp_secure/analysis"
+    )
+    assert other_game.status_code == 404
+    assert other_game.json()["detail"]["code"] == "experiment_not_found"
+    cross_studio = TestClient(other_studio_app).post(
+        "/api/v1/studios/studio-2/games/game_1/experiments/exp_secure/close"
+    )
+    assert cross_studio.status_code == 404
+    assert cross_studio.json()["detail"]["code"] == "experiment_not_found"
+    assert service.experiment("exp_secure").status == "running"
 
 
 def test_security_ads_consent_offers_targeting_and_kill_switches() -> None:
@@ -392,6 +469,137 @@ def test_security_monetization_api_scope_and_required_idempotency() -> None:
     assert missing_key.status_code == 422
     cross = client.get("/api/v1/studios/studio-2/games/game_1/monetization/products")
     assert cross.status_code == 403
+
+
+def test_security_monetization_cross_scope_and_kill_switch_order() -> None:
+    ads = AdService(clock=lambda: NOW)
+    offers = OfferService(clock=lambda: NOW)
+    catalog = ProductCatalog()
+    entitlements = InMemoryEntitlementRepository()
+    ledger = InMemoryEconomyLedger()
+    verifier = InMemoryStoreVerifier()
+    purchases = PurchaseService(catalog, entitlements, ledger, verifier=verifier, clock=lambda: NOW)
+    app1 = FastAPI()
+    app1.include_router(
+        create_monetization_router(
+            ads, offers, purchases, catalog, make_trusted(Principal("studio-1", "owner-1"))
+        )
+    )
+    app2 = FastAPI()
+    app2.include_router(
+        create_monetization_router(
+            ads, offers, purchases, catalog, make_trusted(Principal("studio-2", "owner-2"))
+        )
+    )
+    client1 = TestClient(app1)
+    client2 = TestClient(app2)
+    placement = client1.post(
+        "/api/v1/studios/studio-1/games/game_1/monetization/ads/placements",
+        json={"placement_id": "rewarded_shop", "format": "rewarded", "reward_id": "coins_50"},
+    )
+    assert placement.status_code == 201
+    offer = client1.post(
+        "/api/v1/studios/studio-1/games/game_1/monetization/offers",
+        json={
+            "offer_id": "starter_pack",
+            "name": "Starter Pack",
+            "product_ids": ["coins_pack"],
+            "base_price_amount": 499,
+            "currency": "USD",
+            "start_at": (NOW - timedelta(hours=1)).isoformat(),
+            "end_at": (NOW + timedelta(days=1)).isoformat(),
+        },
+    )
+    assert offer.status_code == 201
+    product = client1.post(
+        "/api/v1/studios/studio-1/games/game_1/monetization/products",
+        json={
+            "product_id": "coins_pack",
+            "name": "Coins Pack",
+            "kind": "consumable",
+            "price_amount": 499,
+            "currency": "USD",
+            "provider_product_ids": {"apple": "apple_coins_pack"},
+            "grant_asset": "coins",
+            "grant_amount": 100,
+        },
+    )
+    assert product.status_code == 201
+    cross_game_kill = client1.post(
+        "/api/v1/studios/studio-1/games/game_2/monetization/ads/placements/rewarded_shop/kill",
+        json={"reason": "wrong game"},
+    )
+    assert cross_game_kill.status_code == 404
+    assert ads.placement("rewarded_shop").killed is False
+    cross_studio_kill = client2.post(
+        "/api/v1/studios/studio-2/games/game_1/monetization/ads/placements/rewarded_shop/kill",
+        json={"reason": "wrong studio"},
+    )
+    assert cross_studio_kill.status_code == 404
+    assert ads.placement("rewarded_shop").killed is False
+    cross_studio_offer = client2.post(
+        "/api/v1/studios/studio-2/games/game_1/monetization/offers/starter_pack/kill",
+        json={"reason": "wrong studio"},
+    )
+    assert cross_studio_offer.status_code == 404
+    assert offers.offer("starter_pack").killed is False
+    assert (
+        client2.get("/api/v1/studios/studio-2/games/game_1/monetization/products").json()[
+            "products"
+        ]
+        == []
+    )
+    denied_offer = client2.post(
+        "/api/v1/games/game_1/players/player-1/offers/starter_pack/expose",
+        json={"country": "US"},
+    )
+    assert denied_offer.status_code == 404
+    denied_ad = client2.post(
+        "/api/v1/games/game_1/players/player-1/ads/rewarded_shop/request",
+        json={"session_id": "s1", "ad_consent": True},
+    )
+    assert denied_ad.status_code == 404
+    pending = client1.post(
+        "/api/v1/games/game_1/players/player-1/purchases",
+        headers={"Idempotency-Key": "scope-idem-1"},
+        json={"product_id": "coins_pack", "provider": "apple"},
+    )
+    assert pending.status_code == 201
+    purchase_id = pending.json()["purchase_id"]
+    wrong_player = client1.post(
+        f"/api/v1/games/game_1/players/player-2/purchases/{purchase_id}/complete",
+        json={"transaction_id": "txn-scope"},
+    )
+    assert wrong_player.status_code == 404
+    wrong_game = client1.post(
+        f"/api/v1/games/game_2/players/player-1/purchases/{purchase_id}/complete",
+        json={"transaction_id": "txn-scope"},
+    )
+    assert wrong_game.status_code == 404
+    cross_studio_complete = client2.post(
+        f"/api/v1/games/game_1/players/player-1/purchases/{purchase_id}/complete",
+        json={"transaction_id": "txn-scope"},
+    )
+    assert cross_studio_complete.status_code == 404
+    assert purchases.purchase(purchase_id).status == "pending"
+    support = client2.get(
+        "/api/v1/studios/studio-2/games/game_1/monetization/players/player-1/support-view",
+        params={"support_case_id": "case-scope"},
+    )
+    assert support.status_code == 200
+    assert support.json()["purchases"] == []
+    reconcile = client2.post(
+        "/api/v1/studios/studio-2/games/game_1/monetization/purchases/reconcile"
+    )
+    assert reconcile.status_code == 200
+    assert reconcile.json()["checked_counts"]["purchases"] == 0
+    assert (
+        client2.post(
+            "/api/v1/studios/studio-2/games/game_1/monetization/entitlements/expire",
+            json={},
+        ).json()["expired"]
+        == []
+    )
 
 
 def test_security_release_gate_fails_closed_without_evidence() -> None:
