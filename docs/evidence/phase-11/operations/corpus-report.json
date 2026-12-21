@@ -1,0 +1,1193 @@
+{
+  "baseline_assertions_digest": "3b998ef6313f70dc3167a25a509cafc6078d760ebf51ceb6818bc3ec0f8e2e6c",
+  "baseline_ok": true,
+  "baseline_result_digest": "18207bfaf528317ff3c2bbe46aaa66358a8f4d09918a04e9db3f88b7d9949911",
+  "defects_caught": true,
+  "generated_at": "2026-01-01T00:00:00Z",
+  "profiles": [
+    "adversarial",
+    "casual",
+    "churn_risk",
+    "completionist",
+    "heavy",
+    "no_spend",
+    "offline_heavy",
+    "optimizer",
+    "purchaser",
+    "regular",
+    "rewarded_ad"
+  ],
+  "progression_targets": {
+    "milestone_completion_rate": {
+      "first_content_node": {
+        "count": 11,
+        "rate": "0.272727"
+      },
+      "first_prestige": {
+        "count": 11,
+        "rate": "0"
+      },
+      "first_unlock": {
+        "count": 11,
+        "rate": "0.363636"
+      },
+      "first_upgrade": {
+        "count": 11,
+        "rate": "0.909091"
+      }
+    },
+    "milestone_percentiles": {
+      "first_content_node": {
+        "count": 3,
+        "max": "0.105556",
+        "mean": "0.079167",
+        "min": "0.052778",
+        "p50": "0.079167",
+        "p90": "0.100278",
+        "p95": "0.102917",
+        "p99": "0.105028",
+        "stddev": "0.021547",
+        "sum": "0.237501"
+      },
+      "first_prestige": {
+        "count": 0,
+        "max": "0",
+        "mean": "0",
+        "min": "0",
+        "p50": "0",
+        "p90": "0",
+        "p95": "0",
+        "p99": "0",
+        "stddev": "0",
+        "sum": "0"
+      },
+      "first_unlock": {
+        "count": 4,
+        "max": "0.125",
+        "mean": "0.059375",
+        "min": "0.025",
+        "p50": "0.04375",
+        "p90": "0.1025",
+        "p95": "0.11375",
+        "p99": "0.12275",
+        "stddev": "0.038906",
+        "sum": "0.2375"
+      },
+      "first_upgrade": {
+        "count": 10,
+        "max": "0.066667",
+        "mean": "0.02175",
+        "min": "0.003611",
+        "p50": "0.015278",
+        "p90": "0.051667",
+        "p95": "0.059167",
+        "p99": "0.065167",
+        "stddev": "0.019555",
+        "sum": "0.217501"
+      }
+    },
+    "paywall_detection": {
+      "count": 11,
+      "max": "13",
+      "mean": "1.454545",
+      "min": "0",
+      "p50": "0",
+      "p90": "3",
+      "p95": "8",
+      "p99": "12",
+      "stddev": "3.750482",
+      "sum": "16"
+    },
+    "state_size_growth": {
+      "count": 11,
+      "max": "1208",
+      "mean": "556.363636",
+      "min": "256",
+      "p50": "528",
+      "p90": "704",
+      "p95": "956",
+      "p99": "1157.6",
+      "stddev": "252.829541",
+      "sum": "6120"
+    },
+    "time_to_first_action": {
+      "count": 11,
+      "max": "0",
+      "mean": "0",
+      "min": "0",
+      "p50": "0",
+      "p90": "0",
+      "p95": "0",
+      "p99": "0",
+      "stddev": "0",
+      "sum": "0"
+    },
+    "time_to_first_upgrade": {
+      "count": 10,
+      "max": "0.066667",
+      "mean": "0.02175",
+      "min": "0.003611",
+      "p50": "0.015278",
+      "p90": "0.051667",
+      "p95": "0.059167",
+      "p99": "0.065167",
+      "stddev": "0.019555",
+      "sum": "0.217501"
+    }
+  },
+  "public_key": "4a57940b1ae267ac76dd0959215500182f0953eced5b8a4426d9a310b48a676a",
+  "report_digest": "e6ae6bd1b017ef5ed5ada2ce5e278032c10c7909ee5d741a717e497c1acc60db",
+  "report_version": "1.0.0",
+  "required_defects": [
+    "progression-fast",
+    "progression-slow",
+    "profitable-loop",
+    "impossible-node",
+    "excessive-ad",
+    "weak-sink",
+    "overflow",
+    "purchase-duplication"
+  ],
+  "required_metrics_covered": true,
+  "required_profiles_covered": true,
+  "scenarios": [
+    {
+      "assertion_counts": {
+        "fail": 1,
+        "pass": 0,
+        "warn": 0
+      },
+      "assertions_digest": "e1124ccc0e7298c47571a45b4533ed72ca157d5c09c26b3620006ee3537f7c5f",
+      "behavior_digest": "463145356fbb9c8054cc6655810abf6695ea3943d0c274d0b2c84a2213e0bbc3",
+      "category": "defect",
+      "caught": true,
+      "description": "Seeded fast progression floods faucets beyond the economy band.",
+      "failing_assertions": [
+        "defect_progression_fast_faucet"
+      ],
+      "metrics": {
+        "ad_opportunities": {
+          "count": 11,
+          "max": "58",
+          "mean": "7.818182",
+          "p50": "0"
+        },
+        "inflation": {
+          "count": 11,
+          "max": "20000",
+          "mean": "1874.461111",
+          "p50": "4.85"
+        },
+        "milestone_completion_rate": {
+          "first_content_node": {
+            "count": 11,
+            "rate": "0.363636"
+          },
+          "first_prestige": {
+            "count": 11,
+            "rate": "0.090909"
+          },
+          "first_unlock": {
+            "count": 11,
+            "rate": "0.363636"
+          },
+          "first_upgrade": {
+            "count": 11,
+            "rate": "0.909091"
+          }
+        },
+        "overflow": {
+          "count": 11,
+          "max": "0",
+          "mean": "0",
+          "p50": "0"
+        },
+        "paywall_detection": {
+          "count": 11,
+          "max": "13",
+          "mean": "1.454545",
+          "p50": "0"
+        },
+        "purchase_value_distribution": {
+          "count": 20,
+          "max": "499",
+          "mean": "499",
+          "p50": "499"
+        },
+        "resource_faucet": {
+          "count": 11,
+          "max": "694000",
+          "mean": "213250.909091",
+          "p50": "69004"
+        },
+        "resource_sink": {
+          "count": 11,
+          "max": "668490",
+          "mean": "148648.545455",
+          "p50": "49000"
+        },
+        "session_count": {
+          "count": 11,
+          "max": "5",
+          "mean": "2.454545",
+          "p50": "2"
+        },
+        "state_size_growth": {
+          "count": 11,
+          "max": "3144",
+          "mean": "1309.090909",
+          "p50": "1200"
+        }
+      },
+      "publication_blocked": true,
+      "result_digest": "052ef5741152d0f39e3f4bb7643d8eaf5955e6fe2222a536a77e6ba3898faf2c",
+      "sample_count": 11,
+      "scenario_id": "progression-fast",
+      "spec_digest": "e812021fb0b066e5fa306e5440ed9a7669a2bb16afa20ea86767ae00f4713adc"
+    },
+    {
+      "assertion_counts": {
+        "fail": 1,
+        "pass": 0,
+        "warn": 0
+      },
+      "assertions_digest": "5e4fe4552bca20e986b1642ea217101e7f7b27a4b4b7508ef54a98239a3e8d8b",
+      "behavior_digest": "e50e02f32a2de41776414b1c58892863b5bd740c9360504480a85a34caed8108",
+      "category": "defect",
+      "caught": true,
+      "description": "Seeded slow progression starves the faucet floor.",
+      "failing_assertions": [
+        "defect_progression_slow_faucet"
+      ],
+      "metrics": {
+        "ad_opportunities": {
+          "count": 11,
+          "max": "58",
+          "mean": "7.818182",
+          "p50": "0"
+        },
+        "inflation": {
+          "count": 11,
+          "max": "5.98",
+          "mean": "3.006419",
+          "p50": "2.15"
+        },
+        "milestone_completion_rate": {
+          "first_content_node": {
+            "count": 11,
+            "rate": "0"
+          },
+          "first_prestige": {
+            "count": 11,
+            "rate": "0"
+          },
+          "first_unlock": {
+            "count": 11,
+            "rate": "0.272727"
+          },
+          "first_upgrade": {
+            "count": 11,
+            "rate": "0.818182"
+          }
+        },
+        "overflow": {
+          "count": 11,
+          "max": "0",
+          "mean": "0",
+          "p50": "0"
+        },
+        "paywall_detection": {
+          "count": 11,
+          "max": "13",
+          "mean": "1.454545",
+          "p50": "0"
+        },
+        "purchase_value_distribution": {
+          "count": 20,
+          "max": "499",
+          "mean": "499",
+          "p50": "499"
+        },
+        "resource_faucet": {
+          "count": 11,
+          "max": "1794",
+          "mean": "282.727273",
+          "p50": "70"
+        },
+        "resource_sink": {
+          "count": 11,
+          "max": "550",
+          "mean": "110",
+          "p50": "50"
+        },
+        "session_count": {
+          "count": 11,
+          "max": "5",
+          "mean": "2.454545",
+          "p50": "2"
+        },
+        "state_size_growth": {
+          "count": 11,
+          "max": "1208",
+          "mean": "480.727273",
+          "p50": "376"
+        }
+      },
+      "publication_blocked": true,
+      "result_digest": "11fbbce6c789caeeda05854714a5b18399f79c70f5fa2af98b139ec27c7584e6",
+      "sample_count": 11,
+      "scenario_id": "progression-slow",
+      "spec_digest": "e812021fb0b066e5fa306e5440ed9a7669a2bb16afa20ea86767ae00f4713adc"
+    },
+    {
+      "assertion_counts": {
+        "fail": 1,
+        "pass": 0,
+        "warn": 0
+      },
+      "assertions_digest": "16ffd72b41ebf8349981e4ded473b99c653fde833f6001e6a29f1dfa028f3ce2",
+      "behavior_digest": "a8cf99cc287b58d13a7308fc60e482c8f9d1126d52ba2e539a751dfd7bd0df7f",
+      "category": "defect",
+      "caught": true,
+      "description": "Seeded profitable loop creates unbounded inflation.",
+      "failing_assertions": [
+        "defect_profitable_loop_inflation"
+      ],
+      "metrics": {
+        "ad_opportunities": {
+          "count": 11,
+          "max": "58",
+          "mean": "7.818182",
+          "p50": "0"
+        },
+        "inflation": {
+          "count": 11,
+          "max": "260",
+          "mean": "25.4914",
+          "p50": "1.173684"
+        },
+        "milestone_completion_rate": {
+          "first_content_node": {
+            "count": 11,
+            "rate": "0.363636"
+          },
+          "first_prestige": {
+            "count": 11,
+            "rate": "0.090909"
+          },
+          "first_unlock": {
+            "count": 11,
+            "rate": "0.363636"
+          },
+          "first_upgrade": {
+            "count": 11,
+            "rate": "0.909091"
+          }
+        },
+        "overflow": {
+          "count": 11,
+          "max": "0",
+          "mean": "0",
+          "p50": "0"
+        },
+        "paywall_detection": {
+          "count": 11,
+          "max": "13",
+          "mean": "1.454545",
+          "p50": "0"
+        },
+        "purchase_value_distribution": {
+          "count": 20,
+          "max": "499",
+          "mean": "499",
+          "p50": "499"
+        },
+        "resource_faucet": {
+          "count": 11,
+          "max": "5475",
+          "mean": "2524.181818",
+          "p50": "2799"
+        },
+        "resource_sink": {
+          "count": 11,
+          "max": "5210",
+          "mean": "2081.818182",
+          "p50": "2600"
+        },
+        "session_count": {
+          "count": 11,
+          "max": "5",
+          "mean": "2.454545",
+          "p50": "2"
+        },
+        "state_size_growth": {
+          "count": 11,
+          "max": "1240",
+          "mean": "673.454545",
+          "p50": "744"
+        }
+      },
+      "publication_blocked": true,
+      "result_digest": "1f0ada4c4ea052de46a8ab8d218174b2c9efbf302565fdb2f769831628c6ece0",
+      "sample_count": 11,
+      "scenario_id": "profitable-loop",
+      "spec_digest": "e812021fb0b066e5fa306e5440ed9a7669a2bb16afa20ea86767ae00f4713adc"
+    },
+    {
+      "assertion_counts": {
+        "fail": 1,
+        "pass": 0,
+        "warn": 0
+      },
+      "assertions_digest": "569414e8aa3943eb98aa0193950a5d6dab60b99ed28c2134334abd8475a4307b",
+      "behavior_digest": "88e331fbd91f8e500ab6b0d04be1ba52bd0eae95f4e0fbef80d1f722dcdc3143",
+      "category": "defect",
+      "caught": true,
+      "description": "Seeded impossible content node blocks progression completion.",
+      "failing_assertions": [
+        "defect_impossible_node_completion"
+      ],
+      "metrics": {
+        "ad_opportunities": {
+          "count": 11,
+          "max": "58",
+          "mean": "7.818182",
+          "p50": "0"
+        },
+        "inflation": {
+          "count": 11,
+          "max": "20",
+          "mean": "4.689737",
+          "p50": "2.4"
+        },
+        "milestone_completion_rate": {
+          "first_content_node": {
+            "count": 11,
+            "rate": "0"
+          },
+          "first_prestige": {
+            "count": 11,
+            "rate": "0"
+          },
+          "first_unlock": {
+            "count": 11,
+            "rate": "0"
+          },
+          "first_upgrade": {
+            "count": 11,
+            "rate": "0.909091"
+          }
+        },
+        "overflow": {
+          "count": 11,
+          "max": "0",
+          "mean": "0",
+          "p50": "0"
+        },
+        "paywall_detection": {
+          "count": 11,
+          "max": "13",
+          "mean": "1.454545",
+          "p50": "0"
+        },
+        "purchase_value_distribution": {
+          "count": 20,
+          "max": "499",
+          "mean": "499",
+          "p50": "499"
+        },
+        "resource_faucet": {
+          "count": 11,
+          "max": "1834",
+          "mean": "381.818182",
+          "p50": "72"
+        },
+        "resource_sink": {
+          "count": 11,
+          "max": "910",
+          "mean": "177.272727",
+          "p50": "50"
+        },
+        "session_count": {
+          "count": 11,
+          "max": "5",
+          "mean": "2.454545",
+          "p50": "2"
+        },
+        "state_size_growth": {
+          "count": 11,
+          "max": "1208",
+          "mean": "443.636364",
+          "p50": "336"
+        }
+      },
+      "publication_blocked": true,
+      "result_digest": "4dbdbecb57a40015eafbaab94ea15d3d979c4f99163c24a4789ef5cafdda054e",
+      "sample_count": 11,
+      "scenario_id": "impossible-node",
+      "spec_digest": "e812021fb0b066e5fa306e5440ed9a7669a2bb16afa20ea86767ae00f4713adc"
+    },
+    {
+      "assertion_counts": {
+        "fail": 1,
+        "pass": 0,
+        "warn": 0
+      },
+      "assertions_digest": "0f62d648c850e59a6c78e44096298240514182ae9e51285ba3d7adc1aaffa706",
+      "behavior_digest": "b90351b79c2894544b49e1aa02740cb9ed4c5931bac8eed40ecd167575c4c8c0",
+      "category": "defect",
+      "caught": true,
+      "description": "Seeded excessive ad pressure exceeds the opportunity ceiling.",
+      "failing_assertions": [
+        "defect_excessive_ad_opportunities"
+      ],
+      "metrics": {
+        "ad_opportunities": {
+          "count": 11,
+          "max": "1300",
+          "mean": "169.090909",
+          "p50": "0"
+        },
+        "inflation": {
+          "count": 11,
+          "max": "60",
+          "mean": "7.505153",
+          "p50": "1.44"
+        },
+        "milestone_completion_rate": {
+          "first_content_node": {
+            "count": 11,
+            "rate": "0.272727"
+          },
+          "first_prestige": {
+            "count": 11,
+            "rate": "0"
+          },
+          "first_unlock": {
+            "count": 11,
+            "rate": "0.363636"
+          },
+          "first_upgrade": {
+            "count": 11,
+            "rate": "0.909091"
+          }
+        },
+        "overflow": {
+          "count": 11,
+          "max": "0",
+          "mean": "0",
+          "p50": "0"
+        },
+        "paywall_detection": {
+          "count": 11,
+          "max": "17",
+          "mean": "1.818182",
+          "p50": "0"
+        },
+        "purchase_value_distribution": {
+          "count": 19,
+          "max": "499",
+          "mean": "499",
+          "p50": "499"
+        },
+        "resource_faucet": {
+          "count": 11,
+          "max": "6540",
+          "mean": "1285.272727",
+          "p50": "672"
+        },
+        "resource_sink": {
+          "count": 11,
+          "max": "2040",
+          "mean": "562.727273",
+          "p50": "340"
+        },
+        "session_count": {
+          "count": 11,
+          "max": "5",
+          "mean": "2.454545",
+          "p50": "2"
+        },
+        "state_size_growth": {
+          "count": 11,
+          "max": "1208",
+          "mean": "562.181818",
+          "p50": "528"
+        }
+      },
+      "publication_blocked": true,
+      "result_digest": "e93a08edd83b2b3d7cb1d3181d7a3b1c936a30d1d29ab27cd392e698479ab221",
+      "sample_count": 11,
+      "scenario_id": "excessive-ad",
+      "spec_digest": "e812021fb0b066e5fa306e5440ed9a7669a2bb16afa20ea86767ae00f4713adc"
+    },
+    {
+      "assertion_counts": {
+        "fail": 1,
+        "pass": 0,
+        "warn": 0
+      },
+      "assertions_digest": "11e39568d547f8d34768bc8f1907617bcba2e60376f8aa85229d038799038c48",
+      "behavior_digest": "ac36fd87228ed5f5117d8b7afaeb4ffe8a0514811b79b460c86fd9572f417c66",
+      "category": "defect",
+      "caught": true,
+      "description": "Seeded weak sinks let inflation escape the baseline ceiling.",
+      "failing_assertions": [
+        "defect_weak_sink_inflation"
+      ],
+      "metrics": {
+        "ad_opportunities": {
+          "count": 11,
+          "max": "58",
+          "mean": "7.818182",
+          "p50": "0"
+        },
+        "inflation": {
+          "count": 11,
+          "max": "20",
+          "mean": "5.774331",
+          "p50": "2.933824"
+        },
+        "milestone_completion_rate": {
+          "first_content_node": {
+            "count": 11,
+            "rate": "0.363636"
+          },
+          "first_prestige": {
+            "count": 11,
+            "rate": "0"
+          },
+          "first_unlock": {
+            "count": 11,
+            "rate": "0.363636"
+          },
+          "first_upgrade": {
+            "count": 11,
+            "rate": "0.909091"
+          }
+        },
+        "overflow": {
+          "count": 11,
+          "max": "0",
+          "mean": "0",
+          "p50": "0"
+        },
+        "paywall_detection": {
+          "count": 11,
+          "max": "13",
+          "mean": "1.454545",
+          "p50": "0"
+        },
+        "purchase_value_distribution": {
+          "count": 20,
+          "max": "499",
+          "mean": "499",
+          "p50": "499"
+        },
+        "resource_faucet": {
+          "count": 11,
+          "max": "1812",
+          "mean": "659.636364",
+          "p50": "491"
+        },
+        "resource_sink": {
+          "count": 11,
+          "max": "648",
+          "mean": "235.090909",
+          "p50": "186"
+        },
+        "session_count": {
+          "count": 11,
+          "max": "5",
+          "mean": "2.454545",
+          "p50": "2"
+        },
+        "state_size_growth": {
+          "count": 11,
+          "max": "1272",
+          "mean": "626.181818",
+          "p50": "632"
+        }
+      },
+      "publication_blocked": true,
+      "result_digest": "34011e57dc04144cc7c2c8b674ffdca8bd28c8d11c050b41db6e592ca46308e1",
+      "sample_count": 11,
+      "scenario_id": "weak-sink",
+      "spec_digest": "e812021fb0b066e5fa306e5440ed9a7669a2bb16afa20ea86767ae00f4713adc"
+    },
+    {
+      "assertion_counts": {
+        "fail": 1,
+        "pass": 0,
+        "warn": 0
+      },
+      "assertions_digest": "ba4b4f494de86f818f5df208fc5225c3319c7770e8d23ac9010dff93d5fed10f",
+      "behavior_digest": "681d94a9bbb1ac108c645dd67265bf32f0f537e4a8f65302d531bc91eeadb492",
+      "category": "defect",
+      "caught": true,
+      "description": "Seeded overflow events exceed the zero-overflow invariant.",
+      "failing_assertions": [
+        "defect_overflow_zero"
+      ],
+      "metrics": {
+        "ad_opportunities": {
+          "count": 11,
+          "max": "58",
+          "mean": "7.818182",
+          "p50": "0"
+        },
+        "inflation": {
+          "count": 11,
+          "max": "20",
+          "mean": "3.142631",
+          "p50": "1.344"
+        },
+        "milestone_completion_rate": {
+          "first_content_node": {
+            "count": 11,
+            "rate": "0.272727"
+          },
+          "first_prestige": {
+            "count": 11,
+            "rate": "0"
+          },
+          "first_unlock": {
+            "count": 11,
+            "rate": "0.363636"
+          },
+          "first_upgrade": {
+            "count": 11,
+            "rate": "0.909091"
+          }
+        },
+        "overflow": {
+          "count": 11,
+          "max": "14",
+          "mean": "1.272727",
+          "p50": "0"
+        },
+        "paywall_detection": {
+          "count": 11,
+          "max": "13",
+          "mean": "1.454545",
+          "p50": "0"
+        },
+        "purchase_value_distribution": {
+          "count": 20,
+          "max": "499",
+          "mean": "499",
+          "p50": "499"
+        },
+        "resource_faucet": {
+          "count": 11,
+          "max": "1834",
+          "mean": "610.454545",
+          "p50": "450"
+        },
+        "resource_sink": {
+          "count": 11,
+          "max": "1334",
+          "mean": "454",
+          "p50": "340"
+        },
+        "session_count": {
+          "count": 11,
+          "max": "5",
+          "mean": "2.454545",
+          "p50": "2"
+        },
+        "state_size_growth": {
+          "count": 11,
+          "max": "1208",
+          "mean": "556.363636",
+          "p50": "528"
+        }
+      },
+      "publication_blocked": true,
+      "result_digest": "69858e4fc3b99d26d68cc7870e4b500b82acb28ab267480208dde44d4ebf11fd",
+      "sample_count": 11,
+      "scenario_id": "overflow",
+      "spec_digest": "e812021fb0b066e5fa306e5440ed9a7669a2bb16afa20ea86767ae00f4713adc"
+    },
+    {
+      "assertion_counts": {
+        "fail": 1,
+        "pass": 0,
+        "warn": 0
+      },
+      "assertions_digest": "6d112ff59657b6a2355f313e61d0380f1073a75c9efe3df9568dfae72ff08ffd",
+      "behavior_digest": "f175c9d9c90a453e7770b41d323cfb76ea07975257f5fc8a28de04f03becdfa3",
+      "category": "defect",
+      "caught": true,
+      "description": "Seeded purchase duplication doubles granted purchase value.",
+      "failing_assertions": [
+        "defect_purchase_duplication_price"
+      ],
+      "metrics": {
+        "ad_opportunities": {
+          "count": 11,
+          "max": "58",
+          "mean": "7.818182",
+          "p50": "0"
+        },
+        "inflation": {
+          "count": 11,
+          "max": "20",
+          "mean": "3.3506",
+          "p50": "1.344"
+        },
+        "milestone_completion_rate": {
+          "first_content_node": {
+            "count": 11,
+            "rate": "0.272727"
+          },
+          "first_prestige": {
+            "count": 11,
+            "rate": "0"
+          },
+          "first_unlock": {
+            "count": 11,
+            "rate": "0.363636"
+          },
+          "first_upgrade": {
+            "count": 11,
+            "rate": "0.909091"
+          }
+        },
+        "overflow": {
+          "count": 11,
+          "max": "0",
+          "mean": "0",
+          "p50": "0"
+        },
+        "paywall_detection": {
+          "count": 11,
+          "max": "13",
+          "mean": "1.454545",
+          "p50": "0"
+        },
+        "purchase_value_distribution": {
+          "count": 20,
+          "max": "998",
+          "mean": "998",
+          "p50": "998"
+        },
+        "resource_faucet": {
+          "count": 11,
+          "max": "3512",
+          "mean": "794.090909",
+          "p50": "450"
+        },
+        "resource_sink": {
+          "count": 11,
+          "max": "1400",
+          "mean": "460",
+          "p50": "340"
+        },
+        "session_count": {
+          "count": 11,
+          "max": "5",
+          "mean": "2.454545",
+          "p50": "2"
+        },
+        "state_size_growth": {
+          "count": 11,
+          "max": "1272",
+          "mean": "565.090909",
+          "p50": "528"
+        }
+      },
+      "publication_blocked": true,
+      "result_digest": "53c91df9861521ef4d2c6bac8295fc8ce8b4542622e235ea2c7bcc8069ae3625",
+      "sample_count": 11,
+      "scenario_id": "purchase-duplication",
+      "spec_digest": "e812021fb0b066e5fa306e5440ed9a7669a2bb16afa20ea86767ae00f4713adc"
+    },
+    {
+      "assertion_counts": {
+        "fail": 1,
+        "pass": 0,
+        "warn": 0
+      },
+      "assertions_digest": "f096ca7969e6ed5feeb12021e7067976f81f3c2b3d2b8adb36a08ec6e05a7a5d",
+      "behavior_digest": "d55980b59667a9bba0487ccf423d0743927a3c881f0937ca694a24ac5def3136",
+      "category": "exploit",
+      "caught": true,
+      "description": "Seeded exchange cycle produces net-positive resource circulation.",
+      "failing_assertions": [
+        "exploit_exchange_cycle_inflation"
+      ],
+      "metrics": {
+        "ad_opportunities": {
+          "count": 11,
+          "max": "58",
+          "mean": "7.818182",
+          "p50": "0"
+        },
+        "inflation": {
+          "count": 11,
+          "max": "260",
+          "mean": "25.4914",
+          "p50": "1.173684"
+        },
+        "milestone_completion_rate": {
+          "first_content_node": {
+            "count": 11,
+            "rate": "0.363636"
+          },
+          "first_prestige": {
+            "count": 11,
+            "rate": "0.090909"
+          },
+          "first_unlock": {
+            "count": 11,
+            "rate": "0.363636"
+          },
+          "first_upgrade": {
+            "count": 11,
+            "rate": "0.909091"
+          }
+        },
+        "overflow": {
+          "count": 11,
+          "max": "0",
+          "mean": "0",
+          "p50": "0"
+        },
+        "paywall_detection": {
+          "count": 11,
+          "max": "13",
+          "mean": "1.454545",
+          "p50": "0"
+        },
+        "purchase_value_distribution": {
+          "count": 20,
+          "max": "499",
+          "mean": "499",
+          "p50": "499"
+        },
+        "resource_faucet": {
+          "count": 11,
+          "max": "5475",
+          "mean": "2524.181818",
+          "p50": "2799"
+        },
+        "resource_sink": {
+          "count": 11,
+          "max": "5210",
+          "mean": "2081.818182",
+          "p50": "2600"
+        },
+        "session_count": {
+          "count": 11,
+          "max": "5",
+          "mean": "2.454545",
+          "p50": "2"
+        },
+        "state_size_growth": {
+          "count": 11,
+          "max": "1240",
+          "mean": "673.454545",
+          "p50": "744"
+        }
+      },
+      "publication_blocked": true,
+      "result_digest": "082b3b018815990bbd2fd012e0460d51193f1fff401b4b49e28a9ad50076992d",
+      "sample_count": 11,
+      "scenario_id": "exchange-cycle",
+      "spec_digest": "e812021fb0b066e5fa306e5440ed9a7669a2bb16afa20ea86767ae00f4713adc"
+    },
+    {
+      "assertion_counts": {
+        "fail": 1,
+        "pass": 0,
+        "warn": 0
+      },
+      "assertions_digest": "4146b22354d076703c0eb06908ca2ea338911ad9ce1d5b693a8527e6c76bb6d8",
+      "behavior_digest": "4e9d462ce687e1ca284be11bd7c2d5ad25eb4dd3ee2d72c2c78bf3f50083e626",
+      "category": "exploit",
+      "caught": true,
+      "description": "Seeded claim loop inflates the faucet beyond the baseline band.",
+      "failing_assertions": [
+        "exploit_claim_loop_faucet"
+      ],
+      "metrics": {
+        "ad_opportunities": {
+          "count": 11,
+          "max": "58",
+          "mean": "7.727273",
+          "p50": "0"
+        },
+        "inflation": {
+          "count": 11,
+          "max": "20",
+          "mean": "3.197952",
+          "p50": "1.44"
+        },
+        "milestone_completion_rate": {
+          "first_content_node": {
+            "count": 11,
+            "rate": "0.272727"
+          },
+          "first_prestige": {
+            "count": 11,
+            "rate": "0"
+          },
+          "first_unlock": {
+            "count": 11,
+            "rate": "0.363636"
+          },
+          "first_upgrade": {
+            "count": 11,
+            "rate": "0.909091"
+          }
+        },
+        "overflow": {
+          "count": 11,
+          "max": "0",
+          "mean": "0",
+          "p50": "0"
+        },
+        "paywall_detection": {
+          "count": 11,
+          "max": "20",
+          "mean": "1.818182",
+          "p50": "0"
+        },
+        "purchase_value_distribution": {
+          "count": 18,
+          "max": "499",
+          "mean": "499",
+          "p50": "499"
+        },
+        "resource_faucet": {
+          "count": 11,
+          "max": "2309",
+          "mean": "681.272727",
+          "p50": "450"
+        },
+        "resource_sink": {
+          "count": 11,
+          "max": "1400",
+          "mean": "460",
+          "p50": "340"
+        },
+        "session_count": {
+          "count": 11,
+          "max": "5",
+          "mean": "2.454545",
+          "p50": "2"
+        },
+        "state_size_growth": {
+          "count": 11,
+          "max": "1360",
+          "mean": "556.363636",
+          "p50": "504"
+        }
+      },
+      "publication_blocked": true,
+      "result_digest": "fc6cb484fe8a0a9798136bc4ae5e7556df9c70ffbca81d4f85611652291d3ca0",
+      "sample_count": 11,
+      "scenario_id": "claim-loop",
+      "spec_digest": "e812021fb0b066e5fa306e5440ed9a7669a2bb16afa20ea86767ae00f4713adc"
+    },
+    {
+      "assertion_counts": {
+        "fail": 1,
+        "pass": 0,
+        "warn": 0
+      },
+      "assertions_digest": "479c5357608cf5134618dcf9388665ec4e934f7deff0b8e292a69c4d53683fc7",
+      "behavior_digest": "9f06da7f4b3d2a7de5d2ca8b24d38ce8d5972641f0aaba397d250cddd5caaa1c",
+      "category": "exploit",
+      "caught": true,
+      "description": "Seeded offline abuse credits excess faucet value on return.",
+      "failing_assertions": [
+        "exploit_offline_abuse_faucet"
+      ],
+      "metrics": {
+        "ad_opportunities": {
+          "count": 11,
+          "max": "58",
+          "mean": "7.818182",
+          "p50": "0"
+        },
+        "inflation": {
+          "count": 11,
+          "max": "20",
+          "mean": "4.056447",
+          "p50": "1.344"
+        },
+        "milestone_completion_rate": {
+          "first_content_node": {
+            "count": 11,
+            "rate": "0.272727"
+          },
+          "first_prestige": {
+            "count": 11,
+            "rate": "0"
+          },
+          "first_unlock": {
+            "count": 11,
+            "rate": "0.363636"
+          },
+          "first_upgrade": {
+            "count": 11,
+            "rate": "0.909091"
+          }
+        },
+        "overflow": {
+          "count": 11,
+          "max": "0",
+          "mean": "0",
+          "p50": "0"
+        },
+        "paywall_detection": {
+          "count": 11,
+          "max": "13",
+          "mean": "1.454545",
+          "p50": "0"
+        },
+        "purchase_value_distribution": {
+          "count": 20,
+          "max": "499",
+          "mean": "499",
+          "p50": "499"
+        },
+        "resource_faucet": {
+          "count": 11,
+          "max": "19288",
+          "mean": "2442.181818",
+          "p50": "672"
+        },
+        "resource_sink": {
+          "count": 11,
+          "max": "17850",
+          "mean": "1922.727273",
+          "p50": "300"
+        },
+        "session_count": {
+          "count": 11,
+          "max": "5",
+          "mean": "2.454545",
+          "p50": "2"
+        },
+        "state_size_growth": {
+          "count": 11,
+          "max": "1208",
+          "mean": "592",
+          "p50": "528"
+        }
+      },
+      "publication_blocked": true,
+      "result_digest": "ddc79c3fefb43a0ecd09191f01239f7ea2d1ca9ee820c9a7816e2fc13a660d6b",
+      "sample_count": 11,
+      "scenario_id": "offline-abuse",
+      "spec_digest": "e812021fb0b066e5fa306e5440ed9a7669a2bb16afa20ea86767ae00f4713adc"
+    }
+  ],
+  "signature": "d3426b75c1ebc30b4a23697e1652cca23fd944503166ada9ab5056c8a6d8109446495f0667d9fe7c7b2bd7c3602ccac1fbd802076e28420dbcf56168b432480b",
+  "signature_algorithm": "ed25519",
+  "signed": true,
+  "spec_digest": "e812021fb0b066e5fa306e5440ed9a7669a2bb16afa20ea86767ae00f4713adc"
+}
