@@ -105,6 +105,69 @@
       "impact": "Player notifications are not being delivered."
     },
     {
+      "name": "SimulationQueueBacklog",
+      "severity": "Sev-2",
+      "owner": "simulation_owner",
+      "expression": "lengeas_simulation_queue_depth > 100 or lengeas_simulation_oldest_age_seconds > 600 for 5m",
+      "dashboard": "simulation",
+      "runbook": "docs/runbooks/simulation-runs.md",
+      "impact": "Balance simulations and release evidence are delayed."
+    },
+    {
+      "name": "SimulationRunFailedOrBudgetExceeded",
+      "severity": "Sev-2",
+      "owner": "simulation_owner",
+      "expression": "increase(lengeas_simulation_runs{status=~\"failed|interrupted\"}[15m]) > 0 or increase(lengeas_simulation_budget_exceeded_total[15m]) > 0",
+      "dashboard": "simulation",
+      "runbook": "docs/runbooks/simulation-runs.md",
+      "impact": "A simulation run did not complete within its pinned budgets."
+    },
+    {
+      "name": "BalanceAssertionBlockedRelease",
+      "severity": "Sev-2",
+      "owner": "simulation_owner",
+      "expression": "increase(lengeas_release_gate_blocked_total[15m]) > 0",
+      "dashboard": "simulation",
+      "runbook": "docs/runbooks/balance-regression.md",
+      "impact": "Publishing is blocked by simulation, balance, or release-gate evidence."
+    },
+    {
+      "name": "ExperimentGuardrailBreached",
+      "severity": "Sev-2",
+      "owner": "analytics_owner",
+      "expression": "increase(lengeas_experiment_guardrail_breaches[5m]) > 0",
+      "dashboard": "experiments",
+      "runbook": "docs/runbooks/experiment-integrity.md",
+      "impact": "An experiment stopped automatically on an integrity, crash, latency, economy, or purchase guardrail."
+    },
+    {
+      "name": "ExperimentSampleRatioMismatch",
+      "severity": "Sev-2",
+      "owner": "analytics_owner",
+      "expression": "lengeas_experiment_sample_ratio{state=\"mismatch\"} > 0 for 5m",
+      "dashboard": "experiments",
+      "runbook": "docs/runbooks/experiment-integrity.md",
+      "impact": "Experiment results are marked invalid and cannot support a decision."
+    },
+    {
+      "name": "PurchaseReconciliationGap",
+      "severity": "Sev-1",
+      "owner": "economy_owner",
+      "expression": "lengeas_purchase_reconciliation_findings > 0 for 5m",
+      "dashboard": "monetization",
+      "runbook": "docs/runbooks/monetization-incidents.md",
+      "impact": "Purchases, entitlements, and ledger value disagree; quarantine and support review are required."
+    },
+    {
+      "name": "MonetizationKillSwitchActivated",
+      "severity": "Sev-2",
+      "owner": "economy_owner",
+      "expression": "increase(lengeas_monetization_kill_switches{result=\"killed\"}[5m]) > 0",
+      "dashboard": "monetization",
+      "runbook": "docs/runbooks/monetization-incidents.md",
+      "impact": "An ad placement or offer was killed; confirm player impact and follow up."
+    },
+    {
       "name": "SloBurnFast",
       "severity": "Sev-1",
       "owner": "platform_operations_owner",

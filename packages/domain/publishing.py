@@ -17,6 +17,12 @@ from packages.domain.registry import (
     ModuleLock,
     RegistryError,
 )
+from packages.domain.release_gate import (
+    ReleaseEvidence,
+    ReleaseGateError,
+    ReleaseGateService,
+    ReleaseReport,
+)
 
 STAGE_ORDER = (
     "freeze",
@@ -151,6 +157,8 @@ class InMemoryPublishingService:
         stage_hooks: Mapping[str, StageHook] | None = None,
         health_monitor: HealthMonitor | None = None,
         signer: Signer | None = None,
+        release_gate: ReleaseGateService | None = None,
+        release_evidence_provider: Callable[[PublishingOperation], ReleaseEvidence] | None = None,
         soak: timedelta = DEFAULT_SOAK,
         approval_window: timedelta = DEFAULT_APPROVAL_WINDOW,
         clock: Callable[[], datetime] | None = None,
@@ -160,6 +168,8 @@ class InMemoryPublishingService:
         self._hooks: dict[str, StageHook] = dict(stage_hooks or {})
         self._health_monitor = health_monitor
         self._signer = signer
+        self._release_gate = release_gate
+        self._release_evidence_provider = release_evidence_provider
         self._soak = soak
         self._approval_window = approval_window
         self._clock = clock or (lambda: datetime.now(UTC))
@@ -418,6 +428,16 @@ class InMemoryPublishingService:
         }
         import json
 
+        gate_report: ReleaseReport | None = None
+        if self._release_gate is not None or self._release_evidence_provider is not None:
+            if self._release_gate is None or self._release_evidence_provider is None:
+                raise StageFailure("report", "release_gate_unconfigured")
+            try:
+                evidence = self._release_evidence_provider(operation)
+                gate_report = self._release_gate.evaluate(evidence)
+            except ReleaseGateError as error:
+                raise StageFailure("report", f"release_gate_invalid:{error}") from error
+            payload["release_gate"] = gate_report.as_dict()
         report = json.dumps(payload, sort_keys=True, separators=(",", ":"))
         signature = ""
         if self._signer is not None:
@@ -428,6 +448,9 @@ class InMemoryPublishingService:
         }
         if signature:
             artifacts["release_report_signature"] = signature[:64]
+        if gate_report is not None and not gate_report.passed:
+            code = gate_report.blockers[0].code if gate_report.blockers else "unknown"
+            raise StageFailure("report", f"release_gate_blocked:{code}")
         return artifacts
 
     def _stage_promote(

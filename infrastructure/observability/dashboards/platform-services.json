@@ -172,6 +172,122 @@
       ]
     },
     {
+      "uid": "simulation",
+      "title": "Headless simulation and balance",
+      "refresh_s": 60,
+      "panels": [
+        {
+          "title": "Simulation queue depth and oldest age",
+          "metric": "lengeas_simulation_queue_depth",
+          "labels": "queue",
+          "unit": "tasks"
+        },
+        {
+          "title": "Runs by status",
+          "metric": "lengeas_simulation_runs",
+          "labels": "status",
+          "unit": "runs"
+        },
+        {
+          "title": "Completed samples and checkpoint resumes",
+          "metric": "lengeas_simulation_samples",
+          "labels": "result",
+          "unit": "samples"
+        },
+        {
+          "title": "CPU seconds per simulated hour",
+          "metric": "lengeas_simulation_cpu_seconds_per_hour",
+          "unit": "s"
+        },
+        {
+          "title": "Estimated run cost against budget",
+          "metric": "lengeas_simulation_cost_usd",
+          "labels": "budget_state",
+          "unit": "usd"
+        },
+        {
+          "title": "Balance assertion outcomes",
+          "metric": "lengeas_balance_assertions",
+          "labels": "status,severity",
+          "unit": "assertions"
+        }
+      ]
+    },
+    {
+      "uid": "experiments",
+      "title": "Experiments",
+      "refresh_s": 60,
+      "panels": [
+        {
+          "title": "Assignments and exposures by experiment and variant",
+          "metric": "lengeas_experiment_assignments",
+          "labels": "experiment,variant",
+          "unit": "players"
+        },
+        {
+          "title": "Sample-ratio mismatch state",
+          "metric": "lengeas_experiment_sample_ratio",
+          "labels": "experiment,state",
+          "unit": "ratio"
+        },
+        {
+          "title": "Guardrail breaches and automatic stops",
+          "metric": "lengeas_experiment_guardrail_breaches",
+          "labels": "experiment,metric",
+          "unit": "events"
+        },
+        {
+          "title": "Late exposures",
+          "metric": "lengeas_experiment_late_exposures",
+          "labels": "experiment",
+          "unit": "players"
+        },
+        {
+          "title": "Owner decisions",
+          "metric": "lengeas_experiment_decisions",
+          "labels": "decision",
+          "unit": "decisions"
+        }
+      ]
+    },
+    {
+      "uid": "monetization",
+      "title": "Monetization",
+      "refresh_s": 60,
+      "panels": [
+        {
+          "title": "Ad requests and outcomes by placement",
+          "metric": "lengeas_ad_outcomes",
+          "labels": "placement,outcome",
+          "unit": "events"
+        },
+        {
+          "title": "Offer exposures and localized price cohorts",
+          "metric": "lengeas_offer_exposures",
+          "labels": "offer,country",
+          "unit": "exposures"
+        },
+        {
+          "title": "Purchases by state",
+          "metric": "lengeas_purchase_records",
+          "labels": "provider,status",
+          "unit": "purchases"
+        },
+        {
+          "title": "Purchase reconciliation findings",
+          "metric": "lengeas_purchase_reconciliation_findings",
+          "labels": "code",
+          "unit": "findings"
+        },
+        {
+          "title": "Kill switches and provider failures",
+          "metric": "lengeas_monetization_kill_switches",
+          "labels": "kind,result",
+          "unit": "events"
+        }
+      ]
+    },
+    {
       "uid": "platform-slo",
       "title": "Platform SLOs",
       "refresh_s": 60,

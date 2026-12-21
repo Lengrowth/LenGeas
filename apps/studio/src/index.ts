@@ -10,3 +10,4 @@ export const health = (): ShellResponse => ({
   status: "ok",
 });
 
+export * from "./phase11.ts";
