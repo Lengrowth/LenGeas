@@ -562,6 +562,94 @@ events:
       country: string
       price_amount: integer
       currency: string
+  - type: monetization.purchase_pending.v1
+    producer: monetization-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 730
+    pii_class: pseudonymous
+    analytics: null
+    owner: economy_owner
+    dashboard: monetization
+    replay: outbox-replay
+    payload_schema:
+      purchase_id: string
+      product_id: string
+      provider: string
+  - type: monetization.purchase_completed.v1
+    producer: monetization-service
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 730
+    pii_class: pseudonymous
+    analytics: purchase_completed
+    owner: economy_owner
+    dashboard: monetization
+    replay: outbox-replay
+    payload_schema:
+      purchase_id: string
+      provider: string
+      provider_transaction_id: string
+      product_id: string
+      price_amount: integer
+      currency: string
+      receipt_id: string
+  - type: monetization.purchase_refunded.v1
+    producer: monetization-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 730
+    pii_class: pseudonymous
+    analytics: null
+    owner: economy_owner
+    dashboard: monetization
+    replay: outbox-replay
+    payload_schema:
+      purchase_id: string
+      provider_transaction_id: string
+      reason: string
+  - type: monetization.purchase_chargeback.v1
+    producer: monetization-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 730
+    pii_class: pseudonymous
+    analytics: null
+    owner: economy_owner
+    dashboard: monetization
+    replay: outbox-replay
+    payload_schema:
+      purchase_id: string
+      provider_transaction_id: string
+      reason: string
+  - type: monetization.subscription_renewed.v1
+    producer: monetization-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 730
+    pii_class: pseudonymous
+    analytics: null
+    owner: economy_owner
+    dashboard: monetization
+    replay: outbox-replay
+    payload_schema:
+      purchase_id: string
+      provider_transaction_id: string
+      renewal_transaction_id: string
+      expires_at: string
+  - type: monetization.subscription_expired.v1
+    producer: monetization-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 730
+    pii_class: pseudonymous
+    analytics: null
+    owner: economy_owner
+    dashboard: monetization
+    replay: outbox-replay
+    payload_schema:
+      purchase_id: string
+      provider_transaction_id: string
   - type: notification.requested.v1
     producer: notification-service
     consumers: [event-projector, analytics-ingest]

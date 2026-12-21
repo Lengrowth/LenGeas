@@ -68,6 +68,7 @@ class InMemoryEntitlementRepository:
         self._entitlements: dict[str, Entitlement] = {}
         self._receipts: dict[str, PurchaseReceipt] = {}
         self._webhook_ids: dict[tuple[str, str], str] = {}
+        self._renewals: dict[tuple[str, str], tuple[str, datetime, str]] = {}
 
     def fulfill(
         self,
@@ -127,6 +128,78 @@ class InMemoryEntitlementRepository:
             self._entitlements[entitlement.entitlement_id] = entitlement
             self._receipts[receipt.receipt_id] = receipt
             return receipt, entitlement
+
+    def find_by_provider_transaction(
+        self, provider: str, provider_transaction_id: str
+    ) -> tuple[PurchaseReceipt, Entitlement] | None:
+        with self._lock:
+            found = self._provider_transactions.get((provider, provider_transaction_id))
+            if found is None:
+                return None
+            receipt = found[1]
+            entitlement = self._entitlements.get(receipt.entitlement_id)
+            if entitlement is None:
+                return None
+            return receipt, entitlement
+
+    def renew(
+        self,
+        provider: str,
+        provider_transaction_id: str,
+        *,
+        renewal_transaction_id: str,
+        expires_at: datetime,
+        now: datetime | None = None,
+    ) -> Entitlement:
+        if not renewal_transaction_id:
+            raise EntitlementError("renewal_transaction_required")
+        if expires_at.tzinfo is None or expires_at.utcoffset() is None:
+            raise EntitlementError("renewal_expiry_invalid")
+        with self._lock:
+            found = self._provider_transactions.get((provider, provider_transaction_id))
+            if found is None:
+                raise EntitlementError("purchase_not_found")
+            prior = self._entitlements[found[1].entitlement_id]
+            if prior.kind != "subscription":
+                raise EntitlementError("entitlement_not_subscription")
+            if prior.status in {"revoked", "consumed"}:
+                raise EntitlementError("entitlement_not_renewable")
+            renewal_key = (provider, renewal_transaction_id)
+            previous = self._renewals.get(renewal_key)
+            if previous is not None:
+                original_txn, previous_expiry, entitlement_id = previous
+                if (
+                    original_txn != provider_transaction_id
+                    or previous_expiry != expires_at
+                    or entitlement_id != prior.entitlement_id
+                ):
+                    raise EntitlementError("renewal_transaction_conflict")
+                return self._entitlements[entitlement_id]
+            if prior.expires_at is not None and expires_at <= prior.expires_at:
+                raise EntitlementError("renewal_expiry_not_extended")
+            updated = Entitlement(
+                prior.entitlement_id,
+                prior.studio_id,
+                prior.game_id,
+                prior.player_id,
+                prior.product_id,
+                prior.kind,
+                "active",
+                prior.provider,
+                prior.provider_transaction_id,
+                prior.granted_at,
+                expires_at,
+                prior.revoked_at,
+                prior.revocation_reason,
+                prior.quantity_remaining,
+            )
+            self._entitlements[prior.entitlement_id] = updated
+            self._renewals[renewal_key] = (
+                provider_transaction_id,
+                expires_at,
+                prior.entitlement_id,
+            )
+            return updated
 
     def revoke(
         self,

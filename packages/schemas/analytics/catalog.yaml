@@ -180,6 +180,13 @@ business_mappings:
     analytics_event: offer_exposed
     field_map:
       offer_id: "payload:offer_id"
+  - business_event: monetization.purchase_completed.v1
+    analytics_event: purchase_completed
+    field_map:
+      sku: "payload:product_id"
+      price_amount: "payload:price_amount"
+      currency: "payload:currency"
+      receipt_id: "payload:receipt_id"
   - business_event: experiment.exposed.v1
     analytics_event: experiment_exposed
     field_map:
