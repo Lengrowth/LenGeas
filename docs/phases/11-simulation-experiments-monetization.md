@@ -10,14 +10,14 @@ Phase 10 is accepted.
 
 ## Tasks
 
-- [ ] **P11-T01 — Build simulation specification.** Define pinned inputs, synthetic profiles, strategies, session/network behavior, metrics, seed sets, artifacts, cache digest, and budgets. Evidence: schema and reproducibility tests.
-- [ ] **P11-T02 — Build simulation runner.** Execute production runtime on simulation ECS/Celery, checkpoint Spot jobs, aggregate results, store R2 artifacts, and report resource use. Depends on P11-T01, P10-T03. Evidence: interrupted-run recovery.
-- [ ] **P11-T03 — Implement balance assertions.** Evaluate ranges, cohorts, percentiles, sample sizes, severities, confidence intervals, effect sizes, and publication blocking. Depends on P11-T02, P08-T03. Evidence: pass/warn/fail fixtures.
-- [ ] **P11-T04 — Implement experiments.** Build HMAC assignment, mutually exclusive layers, exposure, variants, guardrails, sample-ratio checks, stop rules, analysis plans, and decisions. Depends on P10-T05–T07. Evidence: deterministic assignment and SRM tests.
-- [ ] **P11-T05 — Implement ads/offers.** Model placements, rewarded/interstitial outcomes, frequency caps, consent, offer targeting, price localization, kill switches, and analytics. Depends on P08-T07, P10-T05. Evidence: policy/state-machine tests.
-- [ ] **P11-T06 — Complete purchase/subscription flows.** Connect store product catalog, receipt verification, pending/complete/refund/chargeback, entitlement expiry, reconciliation, and support. Depends on P06-T05, P10-T03. Evidence: store sandbox E2E.
-- [ ] **P11-T07 — Build balance/exploit corpus.** Simulate required player profiles, progression targets, exchange cycles, claim loops, offline abuse, paywall detection, and state growth. Depends on P11-T02–T06. Evidence: signed corpus report.
-- [ ] **P11-T08 — Gate publishing on evidence.** Require simulation, balance, experiment compatibility, monetization safety, data quality, and cost budgets in release report. Depends on P11-T03–T07. Evidence: blocked and successful release scenarios.
+- [x] **P11-T01 — Build simulation specification.** Define pinned inputs, synthetic profiles, strategies, session/network behavior, metrics, seed sets, artifacts, cache digest, and budgets. Evidence: schema and reproducibility tests.
+- [x] **P11-T02 — Build simulation runner.** Execute production runtime on simulation ECS/Celery, checkpoint Spot jobs, aggregate results, store R2 artifacts, and report resource use. Depends on P11-T01, P10-T03. Evidence: interrupted-run recovery.
+- [x] **P11-T03 — Implement balance assertions.** Evaluate ranges, cohorts, percentiles, sample sizes, severities, confidence intervals, effect sizes, and publication blocking. Depends on P11-T02, P08-T03. Evidence: pass/warn/fail fixtures.
+- [x] **P11-T04 — Implement experiments.** Build HMAC assignment, mutually exclusive layers, exposure, variants, guardrails, sample-ratio checks, stop rules, analysis plans, and decisions. Depends on P10-T05–T07. Evidence: deterministic assignment and SRM tests.
+- [x] **P11-T05 — Implement ads/offers.** Model placements, rewarded/interstitial outcomes, frequency caps, consent, offer targeting, price localization, kill switches, and analytics. Depends on P08-T07, P10-T05. Evidence: policy/state-machine tests.
+- [x] **P11-T06 — Complete purchase/subscription flows.** Connect store product catalog, receipt verification, pending/complete/refund/chargeback, entitlement expiry, reconciliation, and support. Depends on P06-T05, P10-T03. Evidence: store sandbox E2E.
+- [x] **P11-T07 — Build balance/exploit corpus.** Simulate required player profiles, progression targets, exchange cycles, claim loops, offline abuse, paywall detection, and state growth. Depends on P11-T02–T06. Evidence: signed corpus report.
+- [x] **P11-T08 — Gate publishing on evidence.** Require simulation, balance, experiment compatibility, monetization safety, data quality, and cost budgets in release report. Depends on P11-T03–T07. Evidence: blocked and successful release scenarios.
 
 ## Exit gate
 

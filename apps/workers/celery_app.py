@@ -150,5 +150,4 @@ def _inject_traceparent(
 
 
 # Task registration for the canonical app happens through service modules.
-from apps.workers import outbox_publisher  # noqa: E402,F401
-from apps.workers import simulation_runner  # noqa: E402,F401
+from apps.workers import outbox_publisher, simulation_runner  # noqa: E402,F401

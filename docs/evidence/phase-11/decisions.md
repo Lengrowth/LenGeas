@@ -30,3 +30,64 @@
   `<studio_id>/<game_id>/<artifact_type>/<digest>` with the artifact
   kinds inputs, logs, aggregate, sampled trace, environment, and
   assertions.
+- The simulation runner is deterministic over the specification,
+  behavior knobs, and seed derivation. Runtime wall/CPU/memory/cost
+  measurements are reported outside the result digest; the result digest
+  covers aggregate metrics, sampled trace, and deterministic environment
+  metadata so repeated simulations match digests. Checkpoints store
+  completed sample keys/outcomes and resume without duplicate samples;
+  budget breaches fail closed and are not cached.
+- Aggregate Parquet bytes are deterministic (pinned pyarrow 26.0.1,
+  sorted rows, fixed string schema, zstd, no dictionary) and stored by
+  content digest; the specification digest key is retained alongside the
+  content key in the artifact manifest for R2 layout compatibility.
+- Balance assertions evaluate normalized decimal values with
+  nearest-rank percentile summaries and normal-approximation confidence
+  intervals from aggregate mean/stddev/count (or binomial rate
+  intervals). Blocking failures block publication; warnings require a
+  recorded approval comment; baseline comparisons require the exact
+  digest-addressed result digest and report Cohen's d and relative
+  effect size.
+- Experiments use versioned HMAC-SHA256 secrets and deterministic
+  weighted buckets over 10,000 slots. Assignments are persisted before
+  exposure; exposures are recorded only on first behavior observation
+  (idempotent), and late exposures (after experiment end or the exposure
+  window) are flagged and excluded from analysis. Mutually exclusive
+  layers reject overlapping active experiments and return no assignment
+  on conflict. Key rotation adds a secret version; rebucketing updates
+  only unexposed assignments while exposed players remain locked.
+- Experiment guardrail breaches stop the experiment automatically; only
+  an account actor (repository owner) records a decision. Sample-ratio
+  mismatch requires both the 5% deviation tolerance and chi-square
+  critical value so small samples are not falsely invalidated; data
+  quality or late exposures invalidate analysis results.
+- Ads enforce consent, personalized-consent, per-day/per-session caps,
+  minimum intervals, an explicit outcome state machine, a single
+  rewarded grant on completion, and idempotent kill switches. Offers
+  accept bounded targeting fields and localized price entries only and
+  use UTC windows and kill switches. Analytics projections never claim
+  revenue prediction and carry no PII.
+- Purchases use the Phase 06 entitlement repository and ledger only:
+  provider transaction IDs are permanent idempotency keys, pending
+  purchases survive provider verification outages, refunds and
+  chargebacks revoke entitlements and post compensating ledger
+  transactions (or record an open debt when value was spent) without
+  editing history, subscriptions renew/expire through the entitlement
+  repository, provider webhooks are idempotent, and reconciliation
+  compares purchases against entitlements, ledger transactions, and
+  debts. Support views require a case ID and audit every access.
+- The signed corpus report uses an ephemeral Ed25519 key; the public key
+  and signature are stored in the report and the private key is never
+  persisted. The corpus baseline and every seeded defect/exploit scenario
+  are deterministic and covered by blocking assertions.
+- The release gate requires repeated simulation digest match, all
+  artifact kinds, all required profiles/metrics, cost within budget,
+  passing or approved balance assertions, experiment compatibility and
+  valid results, monetization safety and purchase reconciliation, and
+  valid data quality. Publishing embeds the gate report in the signed
+  release report and fails the `report` stage with
+  `release_gate_blocked:<code>` while preserving the report and channel
+  pointer.
+- Event catalog and analytics catalog gained the `experiment` and
+  `monetization` domains/events and mappings; the MSK topic retention
+  contract carries the matching domains.

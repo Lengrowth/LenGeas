@@ -1,0 +1,23 @@
+{"command":"task generate","result":"PASS","observed":"Regenerated schemas, models, SDK catalogs, and OpenAPI with no tracked-tree drift"}
+{"command":"terraform -chdir=infrastructure/terraform/modules/simulation validate","result":"PASS","observed":"Simulation ECS module validates on Terraform 1.15.8; fmt -check -recursive clean"}
+{"command":"terraform -chdir=infrastructure/terraform/modules/msk validate","result":"PASS","observed":"MSK topic/IAM contract with experiment and monetization domains validates on Terraform 1.15.8"}
+{"command":"task test:unit -- phase11","result":"PASS","observed":"58 passed across simulation specification, runner, balance assertions, experiments, ads/offers, purchases/subscriptions, corpus, release gate, simulation service, and Studio view models"}
+{"command":"task test:property -- phase11","result":"PASS","observed":"4 property tests passed: seed derivation determinism/uniqueness, assertion range bounds, deterministic weighted assignment, SRM expected-count conservation"}
+{"command":"task test:contract -- phase11","result":"PASS","observed":"4 contract tests passed: experiment lifecycle/owner decision, monetization ads/offers and purchase/subscription APIs, simulation/assertions/release-gate API"}
+{"command":"task test:integration -- phase11","result":"PASS","observed":"3 passed: checkpoint recovery and artifact store, signed corpus CLI generate/verify, full simulation-to-release-gate evidence chain"}
+{"command":"task test:e2e -- phase11","result":"PASS","observed":"1 passed: fixture store sandbox purchase, provider outage, refund, subscription expiry/renewal, reconciliation, and support flow"}
+{"command":"task test:security -- phase11","result":"PASS","observed":"6 passed: simulation tenant scope/auth, owner-only decisions and layer exclusivity, ad consent/offer targeting/kill switches, purchase conflicts/refund/webhook replay/support, monetization API scope/idempotency, release-gate fail-closed"}
+{"command":"task test:performance -- phase11","result":"PASS","observed":"4 passed: bounded simulation/assertions, corpus generation, experiment assignment/analysis, purchase/reconciliation"}
+{"command":"task test:determinism -- phase11","result":"PASS","observed":"3 passed: repeated simulation digests/artifacts, corpus and release report digests, cross-instance experiment assignment"}
+{"command":"task test:unit -- phase10","result":"PASS","observed":"104 passed: event/task/analytics catalogs and Phase 10 suites remain green with experiment/monetization catalog additions"}
+{"command":"task test:unit -- phase08","result":"PASS","observed":"80 passed: publishing pipeline remains green with optional release-gate integration"}
+{"command":"task test:unit -- phase06","result":"PASS","observed":"20 passed: entitlement repository remains green with renewal lookup additions"}
+{"command":"uv run --frozen python tools/dev/phase11_corpus.py verify","result":"PASS","observed":"Signed corpus report verified: 11 scenarios, all required defects caught, baseline ok"}
+{"command":"task lint","result":"PASS","observed":"Python, JSON, and repository policy checks clean"}
+{"command":"task typecheck","result":"PASS","observed":"Mypy strict clean for 210 source files plus SDK mirror; strict tsc clean"}
+{"command":"uv run --frozen python tools/dev/ci_checks.py workflow-policy","result":"PASS","observed":"10 workflows, exact action refs, fail-closed gates"}
+{"command":"uv run --frozen python tools/dev/ci_checks.py terraform-policy","result":"PASS","observed":"110 HCL files, provider pins, Phase 02 contract, no credentials"}
+{"command":"uv run --frozen python tools/dev/ci_checks.py docs-links","result":"PASS","observed":"All repository-relative Markdown links resolve"}
+{"command":"uv run --frozen python tools/dev/ci_checks.py openapi","result":"PASS","observed":"OpenAPI 3.1 document validates"}
+{"command":"task evidence PHASE=11","result":"PASS","observed":"Phase 11 evidence manifest verified (read-only)"}
+{"command":"task phase:gate PHASE=11","result":"PASS","observed":"Phase 11 is in_review with no blockers"}

@@ -1,0 +1,18 @@
+{
+  "run_result": "pending",
+  "run_url": "",
+  "workflow_head_sha": "pending",
+  "jobs": [
+    {
+      "name": "simulation-domain",
+      "conclusion": "pending",
+      "coverage": "Phase 11 unit, property, contract, integration, e2e, security, performance, and determinism suites plus catalog/corpus validation, lint, and typecheck"
+    },
+    {
+      "name": "full-regression",
+      "conclusion": "pending",
+      "coverage": "task verify with the Compose dependency stack, Phase 11 Terraform simulation/msk validation, and the Phase 11 evidence + phase gate"
+    }
+  ],
+  "observed": "Pending dispatch of .github/workflows/phase-11-qualification.yml."
+}

@@ -19,19 +19,19 @@
     },
     {
       "path": "tools/dev/evidence.py",
-      "sha256": "0eb881898e57f2027fed0cba1fcad520d791582034ea5641c524cbb0e3f82d02"
+      "sha256": "5993235bc4f3713a4c82ab00065e0baf7e15729530bbad53f524048e17da6158"
     },
     {
       "path": "tools/dev/phase_gate.py",
-      "sha256": "b1e6b57bb0ba24c6b8a0666b1e34a5164c4edad60da2bcd1f7030c8749bfe933"
+      "sha256": "5185df77d16af395e83dbc074eb258c5924a3c0a4c66ad21d131900fddb9eff0"
     },
     {
       "path": "tools/dev/ci_checks.py",
-      "sha256": "fbc1481c0742ea43424cb9562dbf8260d2a8f7c25b848948a9ce1dc86c7b4fb2"
+      "sha256": "e9eb48babaf489b8043e2677ef165e63db3a8d1541eeded9136621ed2a84ec05"
     },
     {
       "path": "apps/workers/celery_app.py",
-      "sha256": "349eb2b9237a181dc02eb125ac69a4003487889057aed1389dffd83f0ef78cb0"
+      "sha256": "489405d4ee2145a2776959c258acec57ec30b38e8b2bbc8f7a450d73fa54aaab"
     },
     {
       "path": "apps/workers/monitoring.py",
@@ -131,15 +131,15 @@
     },
     {
       "path": "packages/schemas/events",
-      "sha256": "3ea70a75352cac2b369254ed1efaf20227e7db5902d396d88d5c9991bf317e7c"
+      "sha256": "9c2cc893b3d76337db8deff5ecb263eb60a74253aee59c09697868f1b258fa1d"
     },
     {
       "path": "packages/schemas/tasks",
-      "sha256": "ae1b82493e5b7415c15f852c2291c7172a5bf2213061a19ce52cdebc6c1e2576"
+      "sha256": "39565f31c580c60c52c5aa2984be8a5455eec4f7931a4dd958b9aabeb2b82372"
     },
     {
       "path": "packages/schemas/analytics",
-      "sha256": "94253ef16109c41cef1d600a907c7a82e1bbe422c00ce70358e25ca0190f7712"
+      "sha256": "d52c397a3a5eb7f0cc8e562efbf8e33c3c78f6f36ebfc38c28c2e779aed29e68"
     },
     {
       "path": "tests/unit/phase10",
@@ -171,11 +171,11 @@
     },
     {
       "path": "infrastructure/observability",
-      "sha256": "b125674b9ac04398b0070fab22a83a8fb237805f6a4b476f1d0ef41d5a1454cf"
+      "sha256": "08a604071321d8c0c640c3a2f20940d37578d6985fff64bc045129cc0ea9eb92"
     },
     {
       "path": "infrastructure/terraform/modules/msk/topics.tf",
-      "sha256": "8cbc2ebba08ed7252569e69b3340e721f8cb92b2b5cc8c098c1f1527f3deb9b4"
+      "sha256": "273620400aa6bc1e0e1d60b03ab6e899231ab230079110984d0ad30f9505706f"
     },
     {
       "path": "infrastructure/terraform/modules/r2/analytics.tf",
@@ -191,15 +191,15 @@
     },
     {
       "path": "docs/23-traceability-matrix.md",
-      "sha256": "18b5381986f227f5d280b707e851cf2eddaa043d9c8e56edf07183b064fdb29d"
+      "sha256": "95d257fffd7395368499f28acce234b0069173704940f9bb2ed4dc4bb4f2de48"
     },
     {
       "path": "docs/governance/requirement-register.yaml",
-      "sha256": "f63a5025cdcce898dd12b96592bf492bcd2ebbc573436b980dc7e8c3be1cbb5c"
+      "sha256": "034c6b7a28c2ff52dd885f700feed915e7ff4b90befc8d5295647f3e1191d902"
     },
     {
       "path": "docs/governance/requirements.yaml",
-      "sha256": "dde2aa7b1e42f79a55c32a606fcf6c96dc6e01616840053c474140fcca04166e"
+      "sha256": "10bcf5994d8c652dbdaf12efc804f1f3205a391106bbe44538b4c895af605961"
     },
     {
       "path": "docs/reference/events-jobs-timers-analytics-v1.md",
@@ -319,8 +319,8 @@
     "P10-T08",
     "P10-T09"
   ],
-  "end_utc": "2026-12-20T22:43:50.115969Z",
-  "final_commit": "bc863dfb5e45672586e6c5f31d3880df9389d60d",
+  "end_utc": "2026-12-21T04:22:50.281047Z",
+  "final_commit": "006197ad9d248de365e4bc3d4f3f4a02128f3728",
   "next_phase_prerequisites": [
     "Phase 11 consumes the event/task/timer catalogs and APIs, the simulation queue SLA, the R2 Iceberg/R2 SQL analytics contract, the data-quality status API, metrics/alerts, replay commands, and the failure-tested runbooks documented in the Phase 10 handoff."
   ],

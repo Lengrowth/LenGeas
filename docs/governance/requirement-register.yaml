@@ -84,23 +84,23 @@ requirements:
     title: Simulation and balance
     owner_role: simulation_owner
     source_anchors: [docs/00-product-charter.md#v1-completion-boundary, docs/12-simulation-balance-experiments-analytics.md#headless-simulation]
-    phase_tasks: [P00-T01, P00-T06, P11-T01]
-    verification_method: deterministic simulation report
+    phase_tasks: [P00-T01, P00-T06, P11-T01, P11-T02, P11-T03, P11-T07, P11-T08]
+    verification_method: deterministic simulation report, balance assertions, and signed corpus report
     evidence_path: docs/evidence/phase-11/manifest.json
   - id: RQ-012
     title: Experiments and analytics
     owner_role: analytics_owner
     source_anchors: [docs/00-product-charter.md#v1-completion-boundary, docs/12-simulation-balance-experiments-analytics.md#analytics-contract]
-    phase_tasks: [P00-T01, P00-T06, P10-T05, P10-T06, P10-T07, P11-T04]
-    verification_method: sample-ratio, data-quality, and decision report
-    evidence_path: docs/evidence/phase-10/manifest.json
+    phase_tasks: [P00-T01, P00-T06, P10-T05, P10-T06, P10-T07, P11-T04, P11-T08]
+    verification_method: sample-ratio, data-quality, and owner decision report
+    evidence_path: docs/evidence/phase-11/manifest.json
   - id: RQ-013
     title: LiveOps, monetization, and entitlements
     owner_role: economy_owner
     source_anchors: [docs/00-product-charter.md#v1-completion-boundary, docs/17-security-and-abuse-prevention.md#economy-and-purchase-integrity]
-    phase_tasks: [P00-T01, P00-T06, P08-T06, P08-T07, P11-T05]
-    verification_method: purchase and kill-switch report
-    evidence_path: docs/evidence/phase-08/manifest.json
+    phase_tasks: [P00-T01, P00-T06, P08-T06, P08-T07, P11-T05, P11-T06, P11-T08]
+    verification_method: purchase, subscription, reconciliation, and kill-switch report
+    evidence_path: docs/evidence/phase-11/manifest.json
   - id: RQ-014
     title: Game Studio
     owner_role: studio_owner
@@ -147,9 +147,9 @@ requirements:
     title: Security, privacy, and abuse prevention
     owner_role: security_owner
     source_anchors: [docs/01-principles-and-invariants.md#platform-invariants, docs/17-security-and-abuse-prevention.md#security-testing]
-    phase_tasks: [P00-T02, P00-T03, P00-T06, P03-T08, P06-T08, P09-T07, P11-T07, P15-T07, P16-T08, P17-T01]
-    verification_method: penetration, privacy, and abuse reports
-    evidence_path: docs/evidence/phase-00/tasks/P00-T06.md
+    phase_tasks: [P00-T02, P00-T03, P00-T06, P03-T08, P06-T08, P09-T07, P11-T04, P11-T05, P11-T06, P11-T07, P15-T07, P16-T08, P17-T01]
+    verification_method: penetration, privacy, abuse, and exploit-corpus reports
+    evidence_path: docs/evidence/phase-11/manifest.json
   - id: RQ-021
     title: Observability, SRE, and disaster recovery
     owner_role: sre_owner

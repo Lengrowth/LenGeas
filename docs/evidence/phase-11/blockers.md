@@ -12,18 +12,32 @@ confirm Phase 10 acceptance before accepting Phase 11.
 
 ## Implementation blockers
 
-None identified in the local specification, reproducibility, or gate
-checks so far. Phase status remains `in_review` as tasks complete; no
-owner acceptance is recorded.
+None identified in the local specification, reproducibility, runner,
+assertion, experiment, monetization, corpus, release-gate, or API
+checks. Phase status remains `in_review` as tasks complete; no owner
+acceptance is recorded.
 
 ## Unavailable qualification and infrastructure
 
 - **Simulation ECS capacity:** headless simulation runs on the dedicated
   ECS capacity provider, which is inactive under ADR-0011; local
   evidence uses the in-process deterministic runtime and in-memory
-  artifact stores.
-- **Live store sandboxes:** Apple and Google sandbox receipt verification
-  remains unavailable locally (the Phase 06 pattern continues); fixture
-  provider contracts carry purchase/subscription tests.
-- **Hosted qualification:** the phase-11 qualification workflow and
-  hosted run are recorded here once the phase's tasks complete.
+  artifact/checkpoint stores. The Terraform module is validate-clean and
+  disabled by default; the hosted qualification validates it and runs
+  the full regression battery on the Compose dependency stack.
+- **Live store sandboxes:** Apple App Store Server API and Google Play
+  sandbox receipt verification remain unavailable locally (the Phase 06
+  pattern continues); fixture provider contracts carry
+  purchase/subscription tests and the hosted qualification runs the
+  Compose stack.
+- **MongoDB transactions:** the workstation has no MongoDB/Docker; the
+  Mongo simulation/experiment/monetization adapters expose documented
+  collections and `ensure_indexes`, while functional suites use the
+  in-memory adapters. Hosted qualification exercises the Compose stack.
+- **Hosted qualification:** the phase-11 qualification workflow is
+  checked in; its run URL/result is recorded in
+  `performance/hosted-qualification.json` after dispatch.
+- **Grafana/Prometheus live dashboards:** the simulation, experiment,
+  and monetization dashboard and alert definitions are checked in as
+  JSON and apply only with the production observability stack under the
+  ADR-0011 gate.

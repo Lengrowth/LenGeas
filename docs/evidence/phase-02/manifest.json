@@ -3,7 +3,7 @@
   "artifacts": [
     {
       "path": "infrastructure/terraform",
-      "sha256": "514600bed30d9b835fd3d29b0d4e690d95862fa5d9ff24a05c4daefa90bc02de"
+      "sha256": "2929c1f67191b6868d35e9e14a92564651c73517eca7163852314e4629366e6d"
     },
     {
       "path": "infrastructure/policies",
@@ -15,7 +15,7 @@
     },
     {
       "path": "docs/runbooks",
-      "sha256": "dc1e2a091f64485c98c9800232dd13bcf7fee2d9fb3b7c574093a9225e00377b"
+      "sha256": "d12898562baf2c2e39b5bb6f0138cba58c69ba1f6cf0f8af73fd0271f037aa70"
     },
     {
       "path": "docs/evidence/phase-02/tasks",
@@ -51,8 +51,8 @@
     "P02-T08",
     "P02-T09"
   ],
-  "end_utc": "2026-12-20T22:43:40.373461Z",
-  "final_commit": "bc863dfb5e45672586e6c5f31d3880df9389d60d",
+  "end_utc": "2026-12-21T04:22:41.139848Z",
+  "final_commit": "006197ad9d248de365e4bc3d4f3f4a02128f3728",
   "next_phase_prerequisites": [],
   "open_risks": [
     "Development runs on one t3.medium in one availability zone with no production availability or DR guarantee.",

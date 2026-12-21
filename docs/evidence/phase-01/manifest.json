@@ -55,11 +55,11 @@
     },
     {
       "path": "tools/dev",
-      "sha256": "85e7286880e06ea2b20cb80badb9228aa2f57df136a1378d72c543d4e19f47ef"
+      "sha256": "2781e01ba58d4446151b09e4bed3d0b78e6e0a870ec931e3206e6353c5e1d2bb"
     },
     {
       "path": "tests",
-      "sha256": "16c57f420507b211dbd348cfb76a36b7e91763d4dacdfe751fed63083a19a128"
+      "sha256": "3575f436f467065370dc9974ea9fdfd9028c5ed1d51fc6d2e63bc09f934574d8"
     },
     {
       "path": "docs/evidence/phase-01/operations/server-bundle-manifest.json",
@@ -82,7 +82,7 @@
     "P01-T07",
     "P01-T08"
   ],
-  "end_utc": "2026-12-20T22:43:39.430761Z",
+  "end_utc": "2026-12-21T04:22:40.223068Z",
   "final_commit": "31235eaa904c1cd45102e7c35fe702cbb5a10565",
   "next_phase_prerequisites": [],
   "open_risks": [

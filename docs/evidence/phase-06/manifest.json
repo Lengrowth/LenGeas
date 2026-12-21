@@ -19,11 +19,11 @@
     },
     {
       "path": "tools/dev/evidence.py",
-      "sha256": "0eb881898e57f2027fed0cba1fcad520d791582034ea5641c524cbb0e3f82d02"
+      "sha256": "5993235bc4f3713a4c82ab00065e0baf7e15729530bbad53f524048e17da6158"
     },
     {
       "path": "tools/dev/phase_gate.py",
-      "sha256": "b1e6b57bb0ba24c6b8a0666b1e34a5164c4edad60da2bcd1f7030c8749bfe933"
+      "sha256": "5185df77d16af395e83dbc074eb258c5924a3c0a4c66ad21d131900fddb9eff0"
     },
     {
       "path": "tools/dev/value_qualification.py",
@@ -55,7 +55,7 @@
     },
     {
       "path": "packages/domain/entitlements.py",
-      "sha256": "1d74f9ad983f6baf4330db4e78566eb43336dd29d151638d13c6c303c9e27bd7"
+      "sha256": "2eab9af45c58b33e8254d4bdb7667a49ae87080707ce04841b30695f9b5ce9a6"
     },
     {
       "path": "packages/domain/cross_game.py",
@@ -135,15 +135,15 @@
     },
     {
       "path": "docs/23-traceability-matrix.md",
-      "sha256": "18b5381986f227f5d280b707e851cf2eddaa043d9c8e56edf07183b064fdb29d"
+      "sha256": "95d257fffd7395368499f28acce234b0069173704940f9bb2ed4dc4bb4f2de48"
     },
     {
       "path": "docs/governance/requirement-register.yaml",
-      "sha256": "f63a5025cdcce898dd12b96592bf492bcd2ebbc573436b980dc7e8c3be1cbb5c"
+      "sha256": "034c6b7a28c2ff52dd885f700feed915e7ff4b90befc8d5295647f3e1191d902"
     },
     {
       "path": "docs/governance/requirements.yaml",
-      "sha256": "dde2aa7b1e42f79a55c32a606fcf6c96dc6e01616840053c474140fcca04166e"
+      "sha256": "10bcf5994d8c652dbdaf12efc804f1f3205a391106bbe44538b4c895af605961"
     },
     {
       "path": "docs/governance/traceability-matrix.generated.md",
@@ -250,8 +250,8 @@
     "P06-T07",
     "P06-T08"
   ],
-  "end_utc": "2026-12-20T22:43:45.496684Z",
-  "final_commit": "bc863dfb5e45672586e6c5f31d3880df9389d60d",
+  "end_utc": "2026-12-21T04:22:46.019707Z",
+  "final_commit": "006197ad9d248de365e4bc3d4f3f4a02128f3728",
   "next_phase_prerequisites": [
     "Phase 07 consumes the namespace state repository API, ledger transaction schema, item and entitlement handlers, provider configuration names, reconciliation task, and cross-game delivery contract documented in the Phase 06 handoff."
   ],
