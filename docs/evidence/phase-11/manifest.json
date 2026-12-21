@@ -147,7 +147,7 @@
     },
     {
       "path": "tests/property/phase11",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "062aa5d8eb7e010d4c0404f8e9c91faed53867d55036451cef860eb671a0e230"
     },
     {
       "path": "tests/contract/simulation",
@@ -155,7 +155,7 @@
     },
     {
       "path": "tests/integration/simulation",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "aeea64230c8d2dfa71ad5b90a02ffd80f636bb33cad363a9414292586494e572"
     },
     {
       "path": "tests/e2e/simulation",
@@ -163,15 +163,15 @@
     },
     {
       "path": "tests/security/simulation",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "e91c635a5661251465edd93d7c5c3e9acc99ace3bf80e68f85beff7d188fd143"
     },
     {
       "path": "tests/performance/phase11",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "5585dd31ee5ed4173690aa55cfb4c21139331cbfc14d3f7e58765e7861a14874"
     },
     {
       "path": "tests/determinism/phase11",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "sha256": "4e2b7bcd33420799737fc5be8d63898f50359dcba1b3aef397fdeaf0dbfb4746"
     },
     {
       "path": "docs/phases/11-simulation-experiments-monetization.md",
@@ -298,8 +298,8 @@
     "P11-T07",
     "P11-T08"
   ],
-  "end_utc": "2026-12-21T04:22:03.210807Z",
-  "final_commit": "006197ad9d248de365e4bc3d4f3f4a02128f3728",
+  "end_utc": "2026-12-21T04:25:38.549922Z",
+  "final_commit": "e5b5047f80947c4f7a5ef3a16908d8245107a550",
   "next_phase_prerequisites": [
     "Phase 12 consumes the simulation, experiment, monetization, and release-gate APIs and view models, run status and artifact digests, assertion/experiment state machines, saved analytics queries, monetization catalog/bounds, dashboards, and kill-switch operations documented in the Phase 11 handoff."
   ],
