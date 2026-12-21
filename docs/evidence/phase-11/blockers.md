@@ -39,14 +39,14 @@ acceptance is recorded.
   Mongo integration test. Functional suites use the in-memory adapters.
   Production composition must inject durable repositories and validate
   the new collections against Mongo before activation.
-- **Hosted qualification:** the phase-11 qualification workflow ran
-  successfully (run 50728003143 on commit e44605f); both the
-  simulation-domain and full-regression jobs passed with the Compose
-  dependency stack and Terraform validation. The independent review
-  corrections were verified locally on the review commit; the hosted
-  workflow was not re-dispatched from the workstation. Live production
-  simulation ECS capacity and provider sandboxes remain unavailable
-  under ADR-0011.
+- **Hosted qualification:** the phase-11 qualification workflow was
+  re-dispatched on the current review commit and passed (run 50779876058
+  on commit b142ec6); both the simulation-domain and full-regression jobs
+  passed with the Compose dependency stack, Terraform validation, and the
+  Phase 11 evidence + phase gate. The earlier successful run 50728003143
+  on commit e44605f is preserved under `historical_runs` in
+  `performance/hosted-qualification.json`. Live production simulation
+  ECS capacity and provider sandboxes remain unavailable under ADR-0011.
 - **Grafana/Prometheus live dashboards:** the simulation, experiment,
   and monetization dashboard and alert definitions are checked in as
   JSON and apply only with the production observability stack under the

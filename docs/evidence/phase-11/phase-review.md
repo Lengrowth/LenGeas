@@ -2,7 +2,7 @@
 
 - Phase document: `docs/phases/11-simulation-experiments-monetization.md`
 - Candidate commit: review fixes committed on `main`; see `manifest.json` `final_commit`
-- Manifest digest: `53de75b88ceab22c1222682fb844bd13bc849cb5e68e5a345f0c54f7085d6de3` (SHA-256 of the LF-normalized refreshed `manifest.json`)
+- Manifest digest: `a2a2608dbe01b94d1ed3a1806ca78774254d1fa577aa99966fa2a2abc7c7ac17` (SHA-256 of the LF-normalized refreshed `manifest.json`)
 - Reviewer: independent review agent; all responsibility roles are held by the repository owner
 - Review UTC: 2026-12-21T04:50:00Z
 
@@ -47,3 +47,5 @@ Open medium/low risks remaining (owner: repository owner): prior-phase acceptanc
 ## Decision
 
 `ready_for_owner_approval` — no open critical, high, or mandatory finding remains. The independent review fixed all findings on `main`, re-verified the Phase 11 suites (93 passed, 88.42% line coverage), regenerated the evidence manifest and test/coverage artifacts, and confirmed `task evidence PHASE=11` and `task phase:gate PHASE=11`. The repository owner must record acceptance of the prior phases (Phase 10 in particular) and then explicitly record Phase 11 as `accepted`; this review agent does not record acceptance. Acceptance authorizes only Phase 12.
+
+Post-review evidence refresh (2026-12-21): hosted qualification was re-dispatched on review commit `b142ec6` as run 50779876058 and both jobs passed; the historical run 50728003143 remains recorded in `performance/hosted-qualification.json`. No review finding or recommendation changed, and owner acceptance remains unrecorded.

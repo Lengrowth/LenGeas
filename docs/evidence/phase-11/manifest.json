@@ -251,7 +251,7 @@
     },
     {
       "path": "docs/evidence/phase-11/performance/hosted-qualification.json",
-      "sha256": "13a96bfa225de68abb9e45df4e5d3a020ace5e5650c021c70e534d8a78b77454"
+      "sha256": "1ef42ddbe600930dd5940bf5eca17a9c683a0f7e7ade6de14c0246d8cf4c2c52"
     },
     {
       "path": "docs/evidence/phase-11/operations/README.md",
@@ -263,7 +263,7 @@
     },
     {
       "path": "docs/evidence/phase-11/blockers.md",
-      "sha256": "1a20211a74aab630b43ea952853016df3936479241161146a1f69261e7f58e7d"
+      "sha256": "1d71d43b3735d7e52048ccbfb165bd615be4d18f24cc0e4693f2809a99cc096e"
     },
     {
       "path": "docs/evidence/phase-11/decisions.md",
@@ -271,11 +271,11 @@
     },
     {
       "path": "docs/evidence/phase-11/handoff.md",
-      "sha256": "2cc70bb92828659b8d894909177a3bf8078898a9dea9a0972c00751a7fb3969f"
+      "sha256": "b31ef432c48a1a88a373f056e60a1528e41d0f644b5365c31c743dd7bbe15055"
     },
     {
       "path": "docs/evidence/phase-11/commands.ndjson",
-      "sha256": "713c9153e7c798530835a922636d566a481b9899a66d5ac15e0da29cb01eeffa"
+      "sha256": "7a123fcac4728cf6605e56e17bc2b5c2ed79f0c07ef5969c6a48c24293c494cb"
     },
     {
       "path": "docs/evidence/phase-11/test-report.xml",
@@ -298,8 +298,8 @@
     "P11-T07",
     "P11-T08"
   ],
-  "end_utc": "2026-12-21T04:49:30.900708Z",
-  "final_commit": "abf243a9fd5276cf72ef1a24f9e221d028b72935",
+  "end_utc": "2026-12-21T10:27:28.859362Z",
+  "final_commit": "b142ec6a5c604a3925cbfb9d6d90996722c55fde",
   "next_phase_prerequisites": [
     "Phase 12 consumes the simulation, experiment, monetization, and release-gate APIs and view models, run status and artifact digests, assertion/experiment state machines, saved analytics queries, monetization catalog/bounds, dashboards, and kill-switch operations documented in the Phase 11 handoff."
   ],
@@ -333,11 +333,11 @@
     "task typecheck",
     "task phase:gate PHASE=11",
     "task evidence PHASE=11",
-    "GitHub Actions hosted qualification https://github.com/Lengrowth/LenGeas/actions/runs/50728003143: success on e44605f07c81b9df8afcdd86ca36da1510bc34d5"
+    "GitHub Actions hosted qualification https://github.com/Lengrowth/LenGeas/actions/runs/50779876058: success on b142ec6a5c604a3925cbfb9d6d90996722c55fde"
   ],
   "toolchain": {
     "celery": "5.6.0",
-    "hosted_qualification": "success; https://github.com/Lengrowth/LenGeas/actions/runs/50728003143",
+    "hosted_qualification": "success; https://github.com/Lengrowth/LenGeas/actions/runs/50779876058",
     "mongodb": "unavailable on workstation",
     "mypy": "1.18.2",
     "pyarrow": "26.0.1",

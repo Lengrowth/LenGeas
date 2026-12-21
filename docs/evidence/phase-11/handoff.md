@@ -143,10 +143,11 @@ durable history.
    chargeback probabilities are pinned in the specification digest and
    API but are not yet modeled in the local synthetic trajectory; live
    provider/network fault drills remain activation work.
-7. Hosted qualification evidence predates the review fixes (run
-   50728003143 on e44605f); local review verification passed, and the
-   owner should re-dispatch the qualification workflow on the review
-   commit before activation.
+7. Hosted qualification was re-dispatched on the current review commit
+   and passed (run 50779876058 on b142ec6); the earlier successful run
+   50728003143 on e44605f is preserved in
+   `performance/hosted-qualification.json`. Local review verification and
+   the hosted qualification both pass on the review commit.
 
 ## Credentials or external setup the next phase needs
 

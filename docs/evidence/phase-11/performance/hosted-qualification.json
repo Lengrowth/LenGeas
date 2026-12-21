@@ -1,7 +1,7 @@
 {
   "run_result": "success",
-  "run_url": "https://github.com/Lengrowth/LenGeas/actions/runs/50728003143",
-  "workflow_head_sha": "e44605f07c81b9df8afcdd86ca36da1510bc34d5",
+  "run_url": "https://github.com/Lengrowth/LenGeas/actions/runs/50779876058",
+  "workflow_head_sha": "b142ec6a5c604a3925cbfb9d6d90996722c55fde",
   "jobs": [
     {
       "name": "simulation-domain",
@@ -14,5 +14,25 @@
       "coverage": "task verify with the Compose dependency stack, Phase 11 Terraform simulation/msk validation, and the Phase 11 evidence + phase gate"
     }
   ],
-  "observed": "Both jobs passed on commit e44605f. The initial dispatch 50727702966 proved the simulation-domain suites, task verify, and Terraform validation green and failed only on the phase 11 evidence digest for test directories that were untracked when the manifest was generated locally; the manifest was regenerated over committed test artifacts before this successful re-dispatch."
+  "observed": "Both jobs passed on review commit b142ec6. This re-dispatch qualified the independent review fixes and refreshed evidence on the current review commit; the earlier successful run 50728003143 on commit e44605f is preserved under historical_runs.",
+  "historical_runs": [
+    {
+      "run_result": "success",
+      "run_url": "https://github.com/Lengrowth/LenGeas/actions/runs/50728003143",
+      "workflow_head_sha": "e44605f07c81b9df8afcdd86ca36da1510bc34d5",
+      "jobs": [
+        {
+          "name": "simulation-domain",
+          "conclusion": "success",
+          "coverage": "Phase 11 unit, property, contract, integration, e2e, security, performance, and determinism suites plus catalog/corpus validation, lint, and typecheck"
+        },
+        {
+          "name": "full-regression",
+          "conclusion": "success",
+          "coverage": "task verify with the Compose dependency stack, Phase 11 Terraform simulation/msk validation, and the Phase 11 evidence + phase gate"
+        }
+      ],
+      "observed": "Both jobs passed on commit e44605f. The initial dispatch 50727702966 proved the simulation-domain suites, task verify, and Terraform validation green and failed only on the phase 11 evidence digest for test directories that were untracked when the manifest was generated locally; the manifest was regenerated over committed test artifacts before this successful re-dispatch."
+    }
+  ]
 }
