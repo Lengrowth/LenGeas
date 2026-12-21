@@ -2,9 +2,9 @@
 
 - Phase document: `docs/phases/11-simulation-experiments-monetization.md`
 - Candidate commit: review fixes committed on `main`; see `manifest.json` `final_commit`
-- Manifest digest: pending manifest refresh (SHA-256 of `docs/evidence/phase-11/manifest.json`)
+- Manifest digest: `53de75b88ceab22c1222682fb844bd13bc849cb5e68e5a345f0c54f7085d6de3` (SHA-256 of the LF-normalized refreshed `manifest.json`)
 - Reviewer: independent review agent; all responsibility roles are held by the repository owner
-- Review UTC: 2026-12-21T08:50:00Z
+- Review UTC: 2026-12-21T04:50:00Z
 
 ## Prerequisites
 

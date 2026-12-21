@@ -39,31 +39,31 @@
     },
     {
       "path": "packages/domain/simulation_spec.py",
-      "sha256": "ee373dcbb59c135604fdf47d19c2322ffd41b5a233836ecd8bbff2b4e3c10cee"
+      "sha256": "326bfb42c8dd45786fbfa4dc6851fb4abffa6728efcf47ab16b29e151540d44e"
     },
     {
       "path": "packages/domain/balance_assertions.py",
-      "sha256": "abd45756dc66388126d70992cd381e7c9088fa2cf92193ba9518ce744b3e74b8"
+      "sha256": "4de5542613d97dce01612eaad81deafead4ce8895da68f2edad45bfe731d09ac"
     },
     {
       "path": "packages/domain/experiments.py",
-      "sha256": "426a876397fbf49174e9adc33443ac7bc2ba91016d115a0cc919945d9d4a115a"
+      "sha256": "0fe34aae7cf2782bc10b031672af07909a6c3c6823933cf054b793c666ffbb89"
     },
     {
       "path": "packages/domain/release_gate.py",
-      "sha256": "a6ee35c39aa8d82a8dfbb536a6a73b48dce357051c071cd7283911c3d400f8df"
+      "sha256": "a0738d5426e4a352150d0c1ab9808d0dddfb3a88d09043d45dc5794096f15f18"
     },
     {
       "path": "packages/domain/studio_views.py",
-      "sha256": "6bef322b4415d96ddd045d828d07f7aaaeab645c8c057035a7d2b876e26ca2c3"
+      "sha256": "5cec7672d3255e480d2097002d6f69c412cf453b12d087272e6ca611a1557d4a"
     },
     {
       "path": "packages/domain/monetization",
-      "sha256": "1dbaf351fdf137773fe6edee0faa2ef627cf4153466164cbdf9b1c99630cfaad"
+      "sha256": "eb5c0c9141824de38d323c373e3a04e851c0379658e4f6383228b28174c7e143"
     },
     {
       "path": "packages/domain/entitlements.py",
-      "sha256": "2eab9af45c58b33e8254d4bdb7667a49ae87080707ce04841b30695f9b5ce9a6"
+      "sha256": "ef19e760ee706b874b872963e4a95f5c276885f0b2e217d9d178ed0295648da0"
     },
     {
       "path": "packages/domain/publishing.py",
@@ -71,11 +71,11 @@
     },
     {
       "path": "packages/simulation",
-      "sha256": "5deaa61b95898990b06924f576cf6372d4d27cf49dcdf06117fbe5e36960219f"
+      "sha256": "adf3b7843c902e1d36cdcc118129f7b7914b0a72f01ce286cf9c4cb9d8e63793"
     },
     {
       "path": "packages/persistence/mongodb/simulation.py",
-      "sha256": "3b7a512489768cbc95a97d318116351b44438e54bb1a55c0993a14d35c458fa8"
+      "sha256": "29691afebaff0d79d7edf6e168eb69639bd13162a24beaf12b9a592b39f02564"
     },
     {
       "path": "packages/persistence/mongodb/experiments.py",
@@ -103,19 +103,19 @@
     },
     {
       "path": "apps/workers/simulation_runner.py",
-      "sha256": "14f2a31aae2de55da5fa00c34a7eb64700cc696dfb780c06da79858079c6cea5"
+      "sha256": "5d328738a433453a110af60b4e66ffec36e3835942a144058528d3d249e8a45b"
     },
     {
       "path": "apps/api/app/simulation_api.py",
-      "sha256": "76a9da0edc7ffadac6637f7c27f8018a07da2a897be36f67dd38afd00ad59e61"
+      "sha256": "edd0d52ac6f0bf3104a7d01ee08c9138329e24bcf43c4082f74877e0c0eb6373"
     },
     {
       "path": "apps/api/app/experiments_api.py",
-      "sha256": "d3915da391c546cb14dfc3b2bee85ff8594f80b54a1f08503568b1fa7376f606"
+      "sha256": "b7a16a5b945bb689ae753653248d58eb421487aac8239340726b9091bed31818"
     },
     {
       "path": "apps/api/app/monetization_api.py",
-      "sha256": "7a65600a1d2d6daf3713d67e42a7fa3eb7f3929c226c67b485535fc7adbc48a3"
+      "sha256": "8e967a607598facb2c79783ec6f013350f80c071396a9aff223dcba2e85d7787"
     },
     {
       "path": "apps/studio/src/phase11.ts",
@@ -143,7 +143,7 @@
     },
     {
       "path": "tests/unit/phase11",
-      "sha256": "a4e8b5dc8cd48cb3848d1b576e8fa87da7024dc8f8db7a10d02df7ebfe7515c8"
+      "sha256": "34e4ac0cd14c1887693232a94305a968667c5077f49c6f03b1afdb960edd8678"
     },
     {
       "path": "tests/property/phase11",
@@ -163,7 +163,7 @@
     },
     {
       "path": "tests/security/simulation",
-      "sha256": "e91c635a5661251465edd93d7c5c3e9acc99ace3bf80e68f85beff7d188fd143"
+      "sha256": "16d45bc1ea8fa3b0980bf9449455410dd5e1bd8f9116dbd317a2a11917b49c50"
     },
     {
       "path": "tests/performance/phase11",
@@ -191,7 +191,7 @@
     },
     {
       "path": "docs/reference/simulation-experiments-monetization-v1.md",
-      "sha256": "f338de973dce1acb78d920548058dc173b953c498a576c5e151c74287c0f83f8"
+      "sha256": "f78c7b23f08b5c35e82f9dde056c629febb007112572e5111ec6575dfb886b12"
     },
     {
       "path": "docs/runbooks/simulation-runs.md",
@@ -211,7 +211,7 @@
     },
     {
       "path": "docs/evidence/phase-11/tasks/P11-T01.md",
-      "sha256": "70d6d8b4735771507a63e2b9b740596974999e67a11a80f94d51079455f71e6f"
+      "sha256": "3ab2c6180bde4ecd89d125bd51cbae6614de79409a8eb8587481c2971cd9ab20"
     },
     {
       "path": "docs/evidence/phase-11/tasks/P11-T02.md",
@@ -235,11 +235,11 @@
     },
     {
       "path": "docs/evidence/phase-11/tasks/P11-T07.md",
-      "sha256": "6336fe7728e9238ec29d539bcae21ccc5999c11391050d2674f8c7e86d7316ef"
+      "sha256": "852c99c3907b78e08b9e75323b4b87471ea074578af0c08121949607ca7f2c00"
     },
     {
       "path": "docs/evidence/phase-11/tasks/P11-T08.md",
-      "sha256": "8b99ac9e2e8c1f1c84eada92f02448a88bdb3cee69d7755ce258c6d1b5233338"
+      "sha256": "e6db5073159bff75e433c2f61f9e0077be93e1cd996dc68d49847c268fcf60d3"
     },
     {
       "path": "docs/evidence/phase-11/security/README.md",
@@ -247,7 +247,7 @@
     },
     {
       "path": "docs/evidence/phase-11/performance/README.md",
-      "sha256": "34bd5b9f78144a9d32a4fbff5de9df0191b2713528a6639df433768c9f37a204"
+      "sha256": "8ca9e2fd234106597b74bd9fa6be621f6d9b40cd890b2235f62c7b7aad0c308c"
     },
     {
       "path": "docs/evidence/phase-11/performance/hosted-qualification.json",
@@ -255,7 +255,7 @@
     },
     {
       "path": "docs/evidence/phase-11/operations/README.md",
-      "sha256": "673183b57a314fc9e2196ff2266d74e9849956468c51abe0108fdf84d9c07cd1"
+      "sha256": "a812ed7df9bbe5e5d3da8838a7c31d7080271e279f328d8463e7871d3cd0ce57"
     },
     {
       "path": "docs/evidence/phase-11/operations/corpus-report.json",
@@ -263,27 +263,27 @@
     },
     {
       "path": "docs/evidence/phase-11/blockers.md",
-      "sha256": "af0cd1fecd7a6996fc5576a0a187a3078049ca256cd6f408fa247a79e17e3eeb"
+      "sha256": "1a20211a74aab630b43ea952853016df3936479241161146a1f69261e7f58e7d"
     },
     {
       "path": "docs/evidence/phase-11/decisions.md",
-      "sha256": "e7bcf0784601185595f5fdea2a79f22ccb0e1aff8617059443de61a2fcb0253f"
+      "sha256": "2078f0977ab31e64fe107a7b90fd5f9d4d663c591f55ea3c042b6c5f2b72ae61"
     },
     {
       "path": "docs/evidence/phase-11/handoff.md",
-      "sha256": "c52860c5ee93d92dfe0b6e94c6044fd8ad4624079ced99a553f46a2b4c0c48f8"
+      "sha256": "2cc70bb92828659b8d894909177a3bf8078898a9dea9a0972c00751a7fb3969f"
     },
     {
       "path": "docs/evidence/phase-11/commands.ndjson",
-      "sha256": "6ec4d471483435f06189910056c0037be23253610b51f6c340e525b545d60a7b"
+      "sha256": "713c9153e7c798530835a922636d566a481b9899a66d5ac15e0da29cb01eeffa"
     },
     {
       "path": "docs/evidence/phase-11/test-report.xml",
-      "sha256": "d20d4b004a637fdf22dd0d0275495ef052acecd00e926efc126dffde49c1a215"
+      "sha256": "79020050e441bdbdc2e1f004af155af8bf1f3b3ffa1d9c1d776383556331c8a7"
     },
     {
       "path": "docs/evidence/phase-11/coverage.json",
-      "sha256": "96790882b4fe241bc844a4822735d5f1e0169ae4cd36a4de13cada5aa4633d57"
+      "sha256": "2d00c6fe40a54ed2e4a239ec5558ee79897545e974324992ee34ceddd3918023"
     }
   ],
   "base_commit": "006197ad9d248de365e4bc3d4f3f4a02128f3728",
@@ -298,8 +298,8 @@
     "P11-T07",
     "P11-T08"
   ],
-  "end_utc": "2026-12-21T04:28:33.631503Z",
-  "final_commit": "e44605f07c81b9df8afcdd86ca36da1510bc34d5",
+  "end_utc": "2026-12-21T04:49:30.900708Z",
+  "final_commit": "abf243a9fd5276cf72ef1a24f9e221d028b72935",
   "next_phase_prerequisites": [
     "Phase 12 consumes the simulation, experiment, monetization, and release-gate APIs and view models, run status and artifact digests, assertion/experiment state machines, saved analytics queries, monetization catalog/bounds, dashboards, and kill-switch operations documented in the Phase 11 handoff."
   ],
