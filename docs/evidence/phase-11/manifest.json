@@ -251,7 +251,7 @@
     },
     {
       "path": "docs/evidence/phase-11/performance/hosted-qualification.json",
-      "sha256": "d16970af133be811e29438a156e35fbe3fe54c1458f1221ad801e7b7b7569157"
+      "sha256": "13a96bfa225de68abb9e45df4e5d3a020ace5e5650c021c70e534d8a78b77454"
     },
     {
       "path": "docs/evidence/phase-11/operations/README.md",
@@ -263,7 +263,7 @@
     },
     {
       "path": "docs/evidence/phase-11/blockers.md",
-      "sha256": "ccc1232bb90aa1dab54dc4801568144e2e7761bd5fdd36973f63b963c43c8cb9"
+      "sha256": "af0cd1fecd7a6996fc5576a0a187a3078049ca256cd6f408fa247a79e17e3eeb"
     },
     {
       "path": "docs/evidence/phase-11/decisions.md",
@@ -275,7 +275,7 @@
     },
     {
       "path": "docs/evidence/phase-11/commands.ndjson",
-      "sha256": "59ff833e1676d6dcbbaa0db9635d2f5a851ff50dca903589dc409e2aca95f2fa"
+      "sha256": "6ec4d471483435f06189910056c0037be23253610b51f6c340e525b545d60a7b"
     },
     {
       "path": "docs/evidence/phase-11/test-report.xml",
@@ -298,8 +298,8 @@
     "P11-T07",
     "P11-T08"
   ],
-  "end_utc": "2026-12-21T04:25:38.549922Z",
-  "final_commit": "e5b5047f80947c4f7a5ef3a16908d8245107a550",
+  "end_utc": "2026-12-21T04:28:33.631503Z",
+  "final_commit": "e44605f07c81b9df8afcdd86ca36da1510bc34d5",
   "next_phase_prerequisites": [
     "Phase 12 consumes the simulation, experiment, monetization, and release-gate APIs and view models, run status and artifact digests, assertion/experiment state machines, saved analytics queries, monetization catalog/bounds, dashboards, and kill-switch operations documented in the Phase 11 handoff."
   ],
@@ -333,11 +333,11 @@
     "task typecheck",
     "task phase:gate PHASE=11",
     "task evidence PHASE=11",
-    "GitHub Actions hosted qualification pending dispatch"
+    "GitHub Actions hosted qualification https://github.com/Lengrowth/LenGeas/actions/runs/50728003143: success on e44605f07c81b9df8afcdd86ca36da1510bc34d5"
   ],
   "toolchain": {
     "celery": "5.6.0",
-    "hosted_qualification": "pending",
+    "hosted_qualification": "success; https://github.com/Lengrowth/LenGeas/actions/runs/50728003143",
     "mongodb": "unavailable on workstation",
     "mypy": "1.18.2",
     "pyarrow": "26.0.1",

@@ -21,3 +21,4 @@
 {"command":"uv run --frozen python tools/dev/ci_checks.py openapi","result":"PASS","observed":"OpenAPI 3.1 document validates"}
 {"command":"task evidence PHASE=11","result":"PASS","observed":"Phase 11 evidence manifest verified (read-only)"}
 {"command":"task phase:gate PHASE=11","result":"PASS","observed":"Phase 11 is in_review with no blockers"}
+{"command":"GitHub Actions phase-11-qualification (run 50728003143)","result":"PASS","observed":"simulation-domain and full-regression (task verify with Compose stack, Phase 11 Terraform validation, evidence and gate) passed on commit e44605f07c81b9df8afcdd86ca36da1510bc34d5"}

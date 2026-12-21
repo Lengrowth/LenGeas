@@ -34,9 +34,11 @@ acceptance is recorded.
   Mongo simulation/experiment/monetization adapters expose documented
   collections and `ensure_indexes`, while functional suites use the
   in-memory adapters. Hosted qualification exercises the Compose stack.
-- **Hosted qualification:** the phase-11 qualification workflow is
-  checked in; its run URL/result is recorded in
-  `performance/hosted-qualification.json` after dispatch.
+- **Hosted qualification:** the phase-11 qualification workflow ran
+  successfully (run 50728003143 on commit e44605f); both the
+  simulation-domain and full-regression jobs passed with the Compose
+  dependency stack and Terraform validation. Live production simulation
+  ECS capacity and provider sandboxes remain unavailable under ADR-0011.
 - **Grafana/Prometheus live dashboards:** the simulation, experiment,
   and monetization dashboard and alert definitions are checked in as
   JSON and apply only with the production observability stack under the
