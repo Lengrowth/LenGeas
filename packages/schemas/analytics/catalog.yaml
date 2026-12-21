@@ -176,6 +176,10 @@ business_mappings:
     field_map:
       node_id: "payload:node_id"
       status: "literal:completed"
+  - business_event: monetization.offer_exposed.v1
+    analytics_event: offer_exposed
+    field_map:
+      offer_id: "payload:offer_id"
   - business_event: experiment.exposed.v1
     analytics_event: experiment_exposed
     field_map:

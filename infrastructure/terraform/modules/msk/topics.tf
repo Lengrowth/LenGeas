@@ -17,6 +17,7 @@ locals {
     liveops        = 90
     localization   = 90
     match          = 30
+    monetization   = 365
     notification   = 365
     privacy        = 365
     progression    = 365

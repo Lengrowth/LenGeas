@@ -26,6 +26,7 @@ domains:
   - liveops
   - localization
   - match
+  - monetization
   - notification
   - privacy
   - progression
@@ -464,6 +465,103 @@ events:
     payload_schema:
       match_id: string
       status: string
+  - type: monetization.ad_placement_created.v1
+    producer: monetization-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: economy_owner
+    dashboard: monetization
+    replay: outbox-replay
+    payload_schema:
+      placement_id: string
+      game_id: string
+      format: string
+  - type: monetization.ad_killed.v1
+    producer: monetization-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: economy_owner
+    dashboard: monetization
+    replay: outbox-replay
+    payload_schema:
+      placement_id: string
+      reason: string
+  - type: monetization.ad_decided.v1
+    producer: monetization-service
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 365
+    pii_class: pseudonymous
+    analytics: null
+    owner: economy_owner
+    dashboard: monetization
+    replay: outbox-replay
+    payload_schema:
+      placement_id: string
+      eligible: boolean
+      reason: string
+  - type: monetization.ad_outcome.v1
+    producer: monetization-service
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 365
+    pii_class: pseudonymous
+    analytics: null
+    owner: economy_owner
+    dashboard: monetization
+    replay: outbox-replay
+    payload_schema:
+      placement_id: string
+      outcome: string
+      reward_granted: boolean
+  - type: monetization.offer_created.v1
+    producer: monetization-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: economy_owner
+    dashboard: monetization
+    replay: outbox-replay
+    payload_schema:
+      offer_id: string
+      game_id: string
+      version: integer
+  - type: monetization.offer_killed.v1
+    producer: monetization-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: economy_owner
+    dashboard: monetization
+    replay: outbox-replay
+    payload_schema:
+      offer_id: string
+      reason: string
+  - type: monetization.offer_exposed.v1
+    producer: monetization-service
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 365
+    pii_class: pseudonymous
+    analytics: offer_exposed
+    owner: economy_owner
+    dashboard: monetization
+    replay: outbox-replay
+    payload_schema:
+      offer_id: string
+      country: string
+      price_amount: integer
+      currency: string
   - type: notification.requested.v1
     producer: notification-service
     consumers: [event-projector, analytics-ingest]
