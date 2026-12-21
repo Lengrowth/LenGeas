@@ -19,6 +19,7 @@ domains:
   - definition
   - economy
   - entitlement
+  - experiment
   - identity
   - integrity
   - inventory
@@ -206,6 +207,118 @@ events:
     replay: outbox-replay
     payload_schema:
       entitlement_id: string
+  - type: experiment.created.v1
+    producer: experiment-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: analytics_owner
+    dashboard: experiments
+    replay: outbox-replay
+    payload_schema:
+      experiment_id: string
+      layer: string
+      game_id: string
+  - type: experiment.started.v1
+    producer: experiment-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: analytics_owner
+    dashboard: experiments
+    replay: outbox-replay
+    payload_schema:
+      experiment_id: string
+      actor: string
+  - type: experiment.assigned.v1
+    producer: experiment-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: pseudonymous
+    analytics: null
+    owner: analytics_owner
+    dashboard: experiments
+    replay: outbox-replay
+    payload_schema:
+      experiment_id: string
+      variant: string
+      bucket: integer
+      secret_version: integer
+  - type: experiment.exposed.v1
+    producer: experiment-service
+    consumers: [event-projector, analytics-ingest]
+    partition: player
+    retention_days: 365
+    pii_class: pseudonymous
+    analytics: experiment_exposed
+    owner: analytics_owner
+    dashboard: experiments
+    replay: outbox-replay
+    payload_schema:
+      experiment_id: string
+      variant: string
+      layer: string
+      late: boolean
+  - type: experiment.guardrail_breached.v1
+    producer: experiment-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: analytics_owner
+    dashboard: experiments
+    replay: outbox-replay
+    payload_schema:
+      experiment_id: string
+      metric: string
+      observed: string
+  - type: experiment.stopped.v1
+    producer: experiment-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: analytics_owner
+    dashboard: experiments
+    replay: outbox-replay
+    payload_schema:
+      experiment_id: string
+      reason: string
+      automatic: boolean
+  - type: experiment.closed.v1
+    producer: experiment-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: analytics_owner
+    dashboard: experiments
+    replay: outbox-replay
+    payload_schema:
+      experiment_id: string
+      actor: string
+  - type: experiment.decided.v1
+    producer: experiment-service
+    consumers: [event-projector]
+    partition: player
+    retention_days: 365
+    pii_class: none
+    analytics: null
+    owner: analytics_owner
+    dashboard: experiments
+    replay: outbox-replay
+    payload_schema:
+      experiment_id: string
+      decision: string
+      actor: string
   - type: identity.guest_created.v1
     producer: platform-api
     consumers: [event-projector, analytics-ingest]

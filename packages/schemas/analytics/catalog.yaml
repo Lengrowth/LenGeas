@@ -176,6 +176,12 @@ business_mappings:
     field_map:
       node_id: "payload:node_id"
       status: "literal:completed"
+  - business_event: experiment.exposed.v1
+    analytics_event: experiment_exposed
+    field_map:
+      experiment_id: "payload:experiment_id"
+      variant: "payload:variant"
+      layer: "payload:layer"
   - business_event: quest.started.v1
     analytics_event: quest_event
     field_map:

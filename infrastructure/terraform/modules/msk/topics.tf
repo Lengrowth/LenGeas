@@ -10,6 +10,7 @@ locals {
     definition     = 30
     economy        = 730
     entitlement    = 365
+    experiment     = 365
     identity       = 365
     integrity      = 365
     inventory      = 730
