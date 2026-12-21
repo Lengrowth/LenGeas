@@ -162,3 +162,51 @@ tasks:
     dead_letter: false
     owner: platform_operations_owner
     runbook: docs/runbooks/notifications-delivery.md
+  - name: lengeas.simulation.start
+    queue: simulation
+    idempotency: task
+    idempotency_key: "simulation:{spec_digest}"
+    max_retries: 3
+    backoff_s: 5
+    backoff_max_s: 120
+    soft_time_limit_s: 30
+    time_limit_s: 60
+    dead_letter: true
+    owner: simulation_owner
+    runbook: docs/runbooks/simulation-runs.md
+  - name: lengeas.simulation.run_shard
+    queue: simulation
+    idempotency: task
+    idempotency_key: "simulation_shard:{spec_digest}:{shard_id}"
+    max_retries: 5
+    backoff_s: 10
+    backoff_max_s: 300
+    soft_time_limit_s: 900
+    time_limit_s: 960
+    dead_letter: true
+    owner: simulation_owner
+    runbook: docs/runbooks/simulation-runs.md
+  - name: lengeas.simulation.aggregate
+    queue: simulation
+    idempotency: task
+    idempotency_key: "simulation_aggregate:{spec_digest}"
+    max_retries: 3
+    backoff_s: 5
+    backoff_max_s: 120
+    soft_time_limit_s: 120
+    time_limit_s: 180
+    dead_letter: true
+    owner: simulation_owner
+    runbook: docs/runbooks/simulation-runs.md
+  - name: lengeas.simulation.cancel
+    queue: simulation
+    idempotency: task
+    idempotency_key: "simulation_cancel:{spec_digest}:{reason}"
+    max_retries: 1
+    backoff_s: 1
+    backoff_max_s: 5
+    soft_time_limit_s: 15
+    time_limit_s: 30
+    dead_letter: false
+    owner: simulation_owner
+    runbook: docs/runbooks/simulation-runs.md

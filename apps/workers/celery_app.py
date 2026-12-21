@@ -92,6 +92,10 @@ celery_app.conf.update(
         "lengeas.data_quality.daily": {"queue": "maintenance"},
         "lengeas.notifications.dispatch": {"queue": "email"},
         "lengeas.notifications.sweep": {"queue": "maintenance"},
+        "lengeas.simulation.start": {"queue": "simulation"},
+        "lengeas.simulation.run_shard": {"queue": "simulation"},
+        "lengeas.simulation.aggregate": {"queue": "simulation"},
+        "lengeas.simulation.cancel": {"queue": "simulation"},
     },
     beat_schedule={
         "outbox-replay": {
@@ -147,3 +151,4 @@ def _inject_traceparent(
 
 # Task registration for the canonical app happens through service modules.
 from apps.workers import outbox_publisher  # noqa: E402,F401
+from apps.workers import simulation_runner  # noqa: E402,F401
